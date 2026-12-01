@@ -114,7 +114,7 @@ function MeasurementChip({ className }: { className?: string }) {
         </svg>
         <p className="flex flex-col gap-0.5 text-[0.8125rem] leading-snug">
           <span className="font-display font-bold">
-            Fitted from two measurements
+            Proposed fitting: two measurements
           </span>
           <span className="text-ivory/70">Knuckle width · finger length</span>
         </p>
@@ -196,9 +196,9 @@ export function Hero() {
               className="sk-rise max-w-[34rem] text-lead text-ink-muted"
               style={d(0.22)}
             >
-              We’re designing affordable, personalised assistive tools to help
-              elderly people and individuals with limited hand strength regain
-              confidence with the everyday objects already in their homes.
+              Introducing thoughtfully designed, affordable assistive tools that
+              help elderly people and individuals with limited hand strength
+              regain confidence in everyday activities.
             </p>
 
             <div
@@ -234,7 +234,7 @@ export function Hero() {
                   className="mt-0.5 size-[1.1rem] shrink-0 text-forest"
                   strokeWidth={1.75}
                 />
-                <span className="leading-snug">Sized to each hand</span>
+                <span className="leading-snug">Designed to be sized to each hand</span>
               </li>
               <li className="flex items-start gap-3 sm:flex-col sm:gap-2.5">
                 <span
@@ -294,7 +294,7 @@ export function Hero() {
                     ) : (
                       <HeroScene
                         className="absolute inset-0 size-full"
-                        title="Illustration: an elderly woman holding a steel tumbler of chai by a clip-on handle"
+                        title="Concept illustration: an elderly woman holding a steel tumbler by a clip-on handle"
                       />
                     )}
                   </div>

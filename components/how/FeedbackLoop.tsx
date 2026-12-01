@@ -145,10 +145,10 @@ export function FeedbackLoop({ steps }: { steps: Step[] }) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={active}
-                initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: reduce ? 0 : -8 }}
-                transition={{ duration: reduce ? 0.01 : 0.3 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: reduce ? 0 : 0.3 }}
                 className="flex flex-col items-center gap-2"
               >
                 <span className="eyebrow text-marigold">Step {String(active + 1).padStart(2, "0")}</span>

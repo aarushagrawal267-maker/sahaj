@@ -29,7 +29,7 @@ const principles: { title: string; text: string; Icon: LucideIcon; appliesTo?: {
   },
   {
     title: "Gas-stove accessories",
-    text: "Gas-stove accessories require qualified appliance-safety assessment before any real-world use. We will not advertise any stove accessory as safe without it.",
+    text: "Gas-stove accessories require qualified appliance-safety assessment before any real-world use. We will not describe any stove accessory as suitable for real-world use without it.",
     Icon: Flame,
     appliesTo: { name: "Gas-Knob Lever", slug: "gas-knob-lever" },
   },
@@ -100,7 +100,7 @@ export default function SafetyPage() {
           <SectionHeading
             eyebrow="Our safety principles"
             title={<span id="principles-title">Six commitments we design within.</span>}
-            intro="These apply to every concept, whatever stage it has reached. They are the reason our products are described so carefully."
+            intro="These apply to every concept, whatever stage it has reached. They are the reason our concepts are described so carefully."
           />
           <ol className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-16">
             {principles.map((p, i) => (
@@ -254,7 +254,7 @@ export default function SafetyPage() {
                     design where it needs correcting.
                   </p>
                 </div>
-                <ButtonLink href="/contact?reason=general#contact-form" size="lg" arrow className="w-full shrink-0 sm:w-auto">
+                <ButtonLink href="/contact?reason=safety#contact-form" size="lg" arrow className="w-full shrink-0 sm:w-auto">
                   Raise a concern
                 </ButtonLink>
               </div>

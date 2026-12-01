@@ -92,9 +92,9 @@ function Stage({ id, object, mm }: { id: string; object: GripObject; mm: GripThi
         <AnimatePresence initial={false}>
           <motion.g
             key={object}
-            initial={{ opacity: 0, y: reduce ? 0 : -18 }}
+            initial={{ opacity: 0, y: -18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduce ? 0 : 18 }}
+            exit={{ opacity: 0, y: 18 }}
             transition={reduce ? INSTANT : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <GripObjectArt id={id} object={object} k={k} Scale={AnimatedScale} />

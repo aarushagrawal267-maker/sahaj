@@ -228,6 +228,26 @@ export function ProductSection({ product, position, tint }: { product: Product; 
                     </li>
                   ))}
                 </ol>
+                {p.priorArt && (
+                  <div
+                    role="note"
+                    aria-label="Existing work"
+                    className="mt-6 flex max-w-3xl flex-col gap-2.5 border-l-2 border-sage-deep pl-4 sm:flex-row sm:items-start sm:gap-4"
+                  >
+                    <Tag kind="research" className="shrink-0">
+                      Existing work
+                    </Tag>
+                    <p className="text-sm leading-relaxed text-pretty text-ink-muted">
+                      {p.priorArt}{" "}
+                      <Link
+                        href="/research#existing-work"
+                        className="font-semibold whitespace-nowrap text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
+                      >
+                        See existing work
+                      </Link>
+                    </p>
+                  </div>
+                )}
               </SpecRow>
 
               <SpecRow label="Relevant household object" rule={t.rule}>

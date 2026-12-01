@@ -397,7 +397,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
 
       <div className="flex flex-col-reverse items-stretch gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
-          We use your details only to reply to this message. We never sell or share them.
+          We use your details only to reply to this message. We never sell them or share them for marketing.
         </p>
         <button
           type="submit"

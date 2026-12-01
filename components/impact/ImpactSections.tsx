@@ -338,7 +338,7 @@ export function PilotFramework() {
             <div className="flex items-center gap-4 rounded-[var(--radius-card)] bg-cream px-6 py-5 ring-1 ring-line-strong/70">
               <span className="font-display text-4xl font-extrabold text-forest tabular-nums">
                 {collected}
-                <span className="text-ink-subtle">/{pilotMetrics.length}</span>
+                <span className="text-ink-muted">/{pilotMetrics.length}</span>
               </span>
               <span className="max-w-[11rem] text-sm leading-snug text-ink-muted">
                 measures with published results so far

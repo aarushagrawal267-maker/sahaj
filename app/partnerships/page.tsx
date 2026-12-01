@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 const offerings = [
   {
     title: "Individual adaptive accessories",
-    text: "Single tools — a stove-knob lever or a tumbler handle — made for one person and one household object.",
+    text: "Single tools — a Gas-Knob Lever or a Tumbler Handle — made for one person and one household object.",
   },
   {
     title: "Starter kits",
@@ -89,11 +89,11 @@ export default function PartnershipsPage() {
         }
       />
 
-      {/* Who we serve */}
+      {/* Who we aim to serve */}
       <section aria-labelledby="audiences-title" className="pb-20 md:pb-28">
         <div className="container-page flex flex-col gap-12 md:gap-16">
           <SectionHeading
-            eyebrow="Who we serve"
+            eyebrow="Who we aim to serve"
             title={<span id="audiences-title">Five groups, one shared aim: everyday tasks done with less struggle.</span>}
             intro="Independence at home is rarely a one-person project. These are the people and organisations we expect to design with, and for."
           />

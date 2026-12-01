@@ -126,7 +126,9 @@ export function ProblemEvidence() {
             </h2>
           </Reveal>
           <Reveal delay={0.08} className="flex flex-col gap-5 lg:col-span-5">
-            <Tag kind="research">Existing research</Tag>
+            <Tag kind="research" tone="dark">
+              Existing research
+            </Tag>
             <p className="text-lead text-ivory/80">
               The Longitudinal Ageing Study in India is the country&rsquo;s first nationally representative survey of
               people aged 45 and above. Its first wave, carried out in 2017&ndash;18, asked how people manage everyday
@@ -203,10 +205,9 @@ export function ProblemEvidence() {
 
         <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            {/* Same shape as <Tag kind="approach">, re-toned for the dark panel */}
-            <span className="inline-flex w-fit items-center rounded-full bg-ivory/10 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ivory uppercase ring-1 ring-ivory/20 ring-inset">
+            <Tag kind="approach" tone="dark">
               Our interpretation
-            </span>
+            </Tag>
             <p className="mt-5 max-w-[40ch] font-display text-display-md font-semibold text-ivory">
               Many of these activities happen at a household object: the gas knob, the medicine strip, the door bolt,
               the steel tumbler.

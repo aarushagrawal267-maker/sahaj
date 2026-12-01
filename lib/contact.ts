@@ -4,10 +4,11 @@
  */
 
 export const contactReasons = [
-  { value: "pilot", label: "Joining the pilot" },
+  { value: "pilot", label: "Registering for the pilot" },
   { value: "clinical", label: "Reviewing concepts (healthcare)" },
   { value: "partnership", label: "Partnering as an organisation" },
   { value: "design", label: "Designing or making with us" },
+  { value: "safety", label: "Raising a safety concern" },
   { value: "general", label: "Something else" },
 ] as const;
 

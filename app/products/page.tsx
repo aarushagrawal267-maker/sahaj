@@ -45,8 +45,8 @@ export default function ProductsPage() {
 
       <CTASection
         title="Help shape these designs."
-        text="We're looking for families, elderly participants and rehabilitation professionals to help evaluate these concepts."
-        primary={{ label: "Join the pilot", href: "/contact?reason=pilot#contact-form" }}
+        text="We’re looking for families, elderly participants and rehabilitation professionals to help evaluate these concepts."
+        primary={{ label: "Register for the pilot", href: "/contact?reason=pilot#contact-form" }}
         secondary={{ label: "Review as a professional", href: "/contact?reason=clinical#contact-form" }}
       />
     </>

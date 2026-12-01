@@ -164,7 +164,7 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                         <span
                           className={cn(
                             "font-display text-sm font-extrabold tabular-nums transition-colors",
-                            active === i ? "text-terracotta-ink" : "text-ink-subtle group-hover:text-forest",
+                            active === i ? "text-terracotta-ink" : "text-ink-muted group-hover:text-forest",
                           )}
                         >
                           {s.number}
@@ -172,7 +172,7 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                         <span
                           className={cn(
                             "text-sm leading-snug font-semibold text-balance transition-colors",
-                            active === i ? "text-forest" : "text-ink-subtle group-hover:text-forest",
+                            active === i ? "text-forest" : "text-ink-muted group-hover:text-forest",
                           )}
                         >
                           {s.title}
@@ -189,11 +189,11 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                 <motion.figure
                   key={active}
                   className="absolute inset-0 flex flex-col"
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.985 }}
+                  initial={{ opacity: 0, y: 18, scale: 0.985 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.99 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.99 }}
                   transition={{
-                    duration: reduce ? 0.01 : 0.45,
+                    duration: reduce ? 0 : 0.45,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >

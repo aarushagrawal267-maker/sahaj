@@ -53,7 +53,7 @@ export const productVisuals: Record<ProductSlug, Visuals> = {
     render: <TumblerHandle className={full} title="Concept render of a clip-on handle on a steel tumbler" />,
     diagram: {
       label: "How it attaches",
-      title: "A band below the rim, a handle away from the heat",
+      title: "A band below the rim, a handle set away from the wall",
       text: "The clip band is sized to the family’s own tumblers, leaving a gap between the fingers and the steel wall.",
       mobileMinWidth: "min-w-[34rem]",
       node: (

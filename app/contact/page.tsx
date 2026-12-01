@@ -25,7 +25,7 @@ const nextSteps = [
   },
   {
     title: "Nothing happens without your consent",
-    text: "For a pilot, we explain exactly what is involved, what is being tested and the risks, and ask for your consent before anything begins. You can stop at any time.",
+    text: "Before any pilot, we will explain exactly what is involved, what is being tested and the risks, and ask for your consent before anything begins. You can stop at any time.",
   },
 ];
 

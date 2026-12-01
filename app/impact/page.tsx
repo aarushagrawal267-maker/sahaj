@@ -42,12 +42,12 @@ export default function ImpactPage() {
         title="Help us measure what matters."
         text={
           <p>
-            Join the pilot as a family, or partner with us as an organisation, clinic or community group to help run and
+            Register for the pilot as a family, or partner with us as an organisation, clinic or community group to help run and
             review it.
           </p>
         }
         primary={{
-          label: "Join the pilot",
+          label: "Register for the pilot",
           href: "/contact?reason=pilot#contact-form",
         }}
         secondary={{

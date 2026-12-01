@@ -38,7 +38,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Get involved",
     items: [
-      { label: "Join the pilot", href: "/contact?reason=pilot#contact-form" },
+      { label: "Register for the pilot", href: "/contact?reason=pilot#contact-form" },
       { label: "Review our concepts", href: "/contact?reason=clinical#contact-form" },
       { label: "Partner with us", href: "/contact?reason=partnership#contact-form" },
       { label: "Design with us", href: "/contact?reason=design#contact-form" },

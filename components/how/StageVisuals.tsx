@@ -278,7 +278,7 @@ export function FeedbackPrompts({ className }: { className?: string }) {
   ];
   return (
     <div className={cn("flex flex-col gap-2.5", className)}>
-      <p className="eyebrow text-[0.6875rem] text-ink-muted">Questions we ask at every fitting</p>
+      <p className="eyebrow text-[0.6875rem] text-ink-muted">Questions we plan to ask at each fitting</p>
       <ul className="flex flex-col gap-2">
         {prompts.map((p, i) => (
           <li

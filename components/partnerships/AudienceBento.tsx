@@ -14,7 +14,7 @@ const audiences: Audience[] = [
   {
     key: "families",
     title: "Families",
-    text: "Adult children and family members looking for practical assistive solutions for elderly relatives — often from another city, often unsure where to start.",
+    text: "Adult children and family members looking for practical assistive solutions for elderly relatives — sometimes from another city, and not always sure where to start.",
     span: "lg:col-span-4",
     tone: "forest",
     Motif: FamiliesMotif,
@@ -60,7 +60,7 @@ const tones = {
   white: "bg-white/70 ring-1 ring-line",
 };
 
-/** "Who we serve" — editorial bento of five audiences with small drawn motifs. */
+/** "Who we aim to serve" — editorial bento of five audiences with small drawn motifs. */
 export function AudienceBento() {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">

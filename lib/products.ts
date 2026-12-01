@@ -73,6 +73,8 @@ export type Product = {
   accent: "terracotta" | "marigold";
   /** An extra note that must accompany the product wherever it appears. */
   importantNote?: string;
+  /** Acknowledges existing products or open designs that address the same need. */
+  priorArt?: string;
 };
 
 export const products: Product[] = [
@@ -120,7 +122,7 @@ export const products: Product[] = [
     problem:
       "The straight, smooth sides of a steel tumbler offer little to hold on to, and steel quickly takes on the heat of tea or warm water — difficult for anyone with weak or stiff fingers.",
     concept:
-      "A clip-on handle designed around compatible steel tumbler dimensions, with a carefully evaluated gap between the hand and the tumbler wall, so the tumbler can be held through a handle instead of a tight wrap of the fingers.",
+      "A clip-on handle designed around compatible steel tumbler dimensions, with a gap intended to keep the fingers away from the tumbler wall — a gap that still has to be evaluated through testing — so the tumbler can be held through a handle instead of a tight wrap of the fingers.",
     howItWorks: [
       { title: "Clip", text: "The band clips around a compatible tumbler below the rim." },
       { title: "Hold", text: "Fingers pass through a handle sized to the person’s hand." },
@@ -184,7 +186,7 @@ export const products: Product[] = [
     howItWorks: [
       { title: "Attach", text: "The attachment fits onto the bolt’s existing knob." },
       { title: "Grip", text: "A longer lever gives the whole hand something to hold." },
-      { title: "Slide", text: "Lift and slide the bolt with less pinch force." },
+      { title: "Slide", text: "Lift and slide the bolt, aiming for less pinch force." },
     ],
     personalisation: [
       "Fit matched to the bolt knob’s size",
@@ -214,7 +216,7 @@ export const products: Product[] = [
     howItWorks: [
       { title: "Seat", text: "The key’s head sits securely inside the holder." },
       { title: "Hold", text: "A broad, textured handle fills the hand." },
-      { title: "Turn", text: "The whole hand turns the key with less pinch force." },
+      { title: "Turn", text: "The whole hand turns the key, aiming for less pinch force." },
     ],
     personalisation: [
       "Key slot shaped to the key’s head",
@@ -229,6 +231,8 @@ export const products: Product[] = [
     stage: 0,
     status: "Design concept — early exploration; not yet prototyped or tested.",
     accent: "terracotta",
+    priorArt:
+      "Key turners already exist — for example in Makers Making Change’s open-source kit. Our focus is sizing to the person and to the padlock and almirah keys used in Indian homes.",
   },
   {
     slug: "thick-adaptive-grips",
@@ -259,6 +263,8 @@ export const products: Product[] = [
     stage: 0,
     status: "Design concept — early exploration; not yet prototyped or tested.",
     accent: "marigold",
+    priorArt:
+      "Thick-handled utensils are already sold in India. Our focus is a range of sleeve sizes that fit a family’s own spoons, pens and toothbrushes.",
   },
 ];
 

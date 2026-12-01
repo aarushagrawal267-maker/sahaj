@@ -62,7 +62,7 @@ export const stats: Stat[] = [
     suffix: " million",
     label: "people aged 60 and above projected by 2050",
     detail:
-      "The elderly share of India’s population is projected to rise to 19.5% by 2050 — roughly three times the 2011 number.",
+      "About 319 million people aged 60 and above would make up 19.5% of India’s population in 2050 — roughly three times the 103 million counted in 2011.",
     source: "Projection reported in the LASI Executive Summary",
     year: "Projected for 2050",
     sourceId: "lasi-executive-summary",

@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
         title="Because every hand is different."
         intro={
           <p>
-            Most aids come in one size. Our proposed method starts with the person and the object they want to use,
+            Many ready-made aids come in a single standard size. Our proposed method starts with the person and the object they want to use,
             takes two simple measurements, and adapts a parametric design to fit — then improves it with them, one print
             at a time.
           </p>
@@ -119,8 +119,8 @@ export default function HowItWorksPage() {
             title={<span id="feedback-title">Built through continuous feedback.</span>}
             intro={
               <p>
-                No design is finished on its first print. Each version goes back to the person it was made for, and what
-                they tell us changes the next one — the shape, the size, sometimes the whole idea. We would rather make
+                No design will be finished on its first print. Each version will go back to the person it was made for, and
+                what they tell us will change the next one — the shape, the size, sometimes the whole idea. We would rather make
                 five honest versions than one confident guess.
               </p>
             }
@@ -141,12 +141,12 @@ export default function HowItWorksPage() {
         title="Help us get the fit right."
         text={
           <p>
-            We are looking for families willing to try early prototypes, and occupational therapists, physiotherapists
+            We are looking for families willing to take part in a future supervised pilot, and occupational therapists, physiotherapists
             and designers willing to challenge how we measure and adapt.
           </p>
         }
         primary={{
-          label: "Join the pilot",
+          label: "Register for the pilot",
           href: "/contact?reason=pilot#contact-form",
         }}
         secondary={{

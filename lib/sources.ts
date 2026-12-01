@@ -71,7 +71,7 @@ export const sources: Source[] = [
     url: "https://icrc.org/en/document/developing-innovative-solutions-help-people-disabilities",
     kind: "Existing work in India",
     summary:
-      "An ICRC-led initiative in India to develop low-cost assistive devices, designed with persons with disabilities involved as challenge-setters, designers, users and judges.",
+      "A global ICRC-initiated project to create assistive devices for persons with disabilities in rural settings, in India and worldwide, with persons with disabilities involved as challenge-setters, designers, users and judges. 84 of its 138 entries came from India.",
     relevance:
       "It is earlier, important work on affordable assistive innovation in India — and a model for designing with users, not just for them.",
   },
@@ -82,7 +82,7 @@ export const sources: Source[] = [
     year: "Retail listing",
     url: "https://www.ableys.in/products/adaptive-utensils-for-elderly-ergonomic-easy-to-use-eating-tools-for-seniors",
     kind: "Existing market",
-    summary: "A set of adaptive eating utensils with thick, easy-grip handles, sold in India.",
+    summary: "A set of four adaptive eating utensils with wide, textured handles, sold in India.",
     relevance:
       "Adaptive products are already available to Indian families. We see Sahaj Kit as complementary: personalised sizing and adaptations for specific household objects.",
   },
@@ -100,7 +100,7 @@ export const sources: Source[] = [
     keyPoints: [
       "All twenty printed aids performed their mechanical functions; average savings exceeded 94% compared with commercial products (U.S. market).",
       "Parametric source files make it relatively straightforward to customise a design for a specific person.",
-      "The authors note that further study is needed to have the devices evaluated by patients, and that designs should be re-designed and tested where problems are found.",
+      "The authors note that further study is needed to have the devices evaluated by patients, and that designs should be redesigned and tested where problems are found.",
     ],
   },
 ];

@@ -57,15 +57,15 @@ function PillarCard({
 
 const comparison = [
   {
-    exists: "Open libraries of printable aids for widely shared objects: keys, bottles, pens, cutlery.",
-    focus: "Adaptations for objects specific to Indian homes: gas-stove knobs, steel tumblers, tower bolts, blister strips.",
+    exists: "Open libraries of printable aids for widely shared objects: keys, bottles, pens, toothbrushes.",
+    focus: "Adaptations for objects common in Indian homes: gas-stove knobs, steel tumblers, tower bolts, medicine strips.",
   },
   {
     exists: "Ready-made adaptive products, typically sold in a fixed range of sizes.",
     focus: "Dimensions set from a few simple measurements of the person’s hand and the object they use.",
   },
   {
-    exists: "Programmes such as the ICRC Enable Makeathon, which designed low-cost devices with persons with disabilities in India.",
+    exists: "Programmes such as the ICRC Enable Makeathon, a global project — with many entries from India — that involved persons with disabilities in creating assistive devices.",
     focus: "A long-term, reusable design library that can be printed and fitted close to where people live.",
   },
   {
@@ -137,7 +137,7 @@ export function OurInnovation() {
           >
             <p>
               The gas-stove knob, the steel tumbler, the tower bolt and the blister strip of tablets are part of daily
-              life in Indian homes, yet they are rarely the starting point for assistive design. We begin
+              life in Indian homes, and we have chosen to make them our starting point. We begin
               with the object exactly as it is found in the home, and design the adaptation around it.
             </p>
           </PillarCard>
@@ -211,7 +211,7 @@ export function OurInnovation() {
             className="lg:col-span-3"
             visual={
               <div className="mt-auto border-t border-line px-6 py-6 sm:px-8 md:px-10">
-                <p className="eyebrow text-ink-subtle">In the library today, as concepts</p>
+                <p className="eyebrow text-ink-subtle">Concepts that would seed the library</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {products.map((p) => (
                     <li key={p.slug} className="rounded-full bg-forest/[0.06] px-3 py-1.5 text-sm font-medium text-forest">
@@ -286,7 +286,7 @@ export function OurInnovation() {
               </h3>
             </div>
             <p className="max-w-[44ch] text-[0.9375rem] leading-relaxed text-ink-muted">
-              A comparison of approaches, not a test of products. Many existing projects also personalise their
+              Our reading of the sources above, not a market study or a test of products. Many existing projects also personalise their
               designs; our aim is to add a particular focus, not to replace them.
             </p>
           </Reveal>
@@ -298,9 +298,9 @@ export function OurInnovation() {
                   <p className="font-display text-xl font-bold text-forest">Valuable, and worth building on.</p>
                 </div>
                 <div data-tone="dark" className="flex flex-col gap-3 bg-forest px-10 py-7">
-                  <span className="inline-flex w-fit items-center rounded-full bg-ivory/10 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ivory uppercase ring-1 ring-ivory/20 ring-inset">
+                  <Tag kind="approach" tone="dark">
                     Where we are focusing
-                  </span>
+                  </Tag>
                   <p className="font-display text-xl font-bold text-ivory">What we hope to add.</p>
                 </div>
               </div>
