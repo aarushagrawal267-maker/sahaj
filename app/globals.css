@@ -125,8 +125,7 @@
     border-radius: 6px;
   }
 
-  :is([data-tone="dark"], .bg-forest, .bg-forest-deep, .bg-forest-soft, .bg-charcoal) :focus-visible,
-  :is(.bg-forest, .bg-forest-deep, .bg-forest-soft, .bg-charcoal):focus-visible {
+  :is([data-tone="dark"], .bg-forest, .bg-forest-deep, .bg-forest-soft, .bg-charcoal) :focus-visible {
     outline-color: var(--color-marigold);
   }
 

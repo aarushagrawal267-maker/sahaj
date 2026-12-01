@@ -301,7 +301,7 @@ export function Navbar() {
                             </span>
                           </span>
                           {active ? (
-                            <span className="shrink-0 rounded-full bg-marigold/15 px-2.5 py-1 font-sans text-[0.6875rem] font-semibold tracking-[0.08em] text-marigold uppercase">
+                            <span aria-hidden="true" className="shrink-0 rounded-full bg-marigold/15 px-2.5 py-1 font-sans text-[0.6875rem] font-semibold tracking-[0.08em] text-marigold uppercase">
                               You are here
                             </span>
                           ) : (

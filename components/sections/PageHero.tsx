@@ -138,7 +138,7 @@ export function PageHero({
           )}
         </div>
         {visual && (
-          <Reveal delay={0.15} className="lg:col-span-5">
+          <Reveal delay={0.15} className="mx-auto w-full max-w-xl lg:col-span-5 lg:max-w-none">
             {visual}
           </Reveal>
         )}
