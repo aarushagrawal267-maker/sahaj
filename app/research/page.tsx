@@ -11,7 +11,7 @@ import { ResearchContents } from "@/components/research/ResearchContents";
 export const metadata = pageMetadata({
   title: "Research & Innovation",
   description:
-    "The evidence behind Sahaj Kit: LASI data on everyday functional limitations among older Indians, the open-source and Indian work we learn from, and the design direction we are pursuing.",
+    "The evidence behind Sahaj Kit: LASI data on functional limitations among older Indians, the prior work we learn from, and our design direction.",
   path: "/research",
 });
 

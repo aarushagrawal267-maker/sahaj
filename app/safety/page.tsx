@@ -12,7 +12,7 @@ import { ClipboardCheck, Coffee, Flame, Pill, Stethoscope, UserRound, type Lucid
 export const metadata = pageMetadata({
   title: "Safety & Transparency",
   description:
-    "How Sahaj Kit approaches safety: where each assistive-product concept stands, the principles every design must meet, why a material rating is not proof of safety, and how to raise a concern.",
+    "Where each Sahaj Kit concept stands, the safety principles every design must meet, why a material rating is not proof of safety, and how to raise a concern.",
   path: "/safety",
 });
 

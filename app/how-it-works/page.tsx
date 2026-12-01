@@ -13,9 +13,9 @@ import { processSteps, feedbackLoop } from "@/lib/process";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "How It Works",
+  title: "How It Works: Measure, Adapt, 3D-Print",
   description:
-    "How Sahaj Kit proposes to personalise adaptive tools: understand the person, take two simple hand measurements, adapt a parametric design, then 3D-print and refine it with their feedback.",
+    "Our proposed method: understand the person, take two hand measurements, adapt a parametric design, then 3D-print and refine it with their feedback.",
   path: "/how-it-works",
 });
 

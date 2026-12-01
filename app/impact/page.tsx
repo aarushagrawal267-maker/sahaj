@@ -10,9 +10,9 @@ import {
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Our Impact",
+  title: "Our Impact Goals and Pilot Measures",
   description:
-    "The impact Sahaj Kit is designing towards — independence, dignity, accessibility, family support and inclusive design — and the pilot measures we propose. No results have been collected yet.",
+    "The independence, dignity and access outcomes Sahaj Kit is designing towards, and the pilot measures we propose. No results have been collected yet.",
   path: "/impact",
 });
 

@@ -12,9 +12,9 @@ import { TeamSection } from "@/components/about/TeamSection";
 import { AboutHeroVisual } from "@/components/about/AboutHeroVisual";
 
 export const metadata = pageMetadata({
-  title: "Our Mission",
+  title: "About Us: Our Story, Mission and Values",
   description:
-    "Why Sahaj Kit exists: our story, the meaning of the name, our mission, vision and values, and the long-term ambition behind our personalised, 3D-printed everyday adaptations.",
+    "Why Sahaj Kit exists: our story, what “Sahaj” means, and the mission, vision and values behind our personalised 3D-printed everyday adaptations.",
   path: "/about",
 });
 

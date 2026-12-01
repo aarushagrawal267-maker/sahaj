@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact & Pilot",
+  title: "Contact Us and Join the Pilot",
   description:
-    "Get in touch with Sahaj Kit — register interest in a pilot, review our assistive-product concepts as a healthcare professional, or explore a partnership or design collaboration.",
+    "Contact Sahaj Kit to register interest in a future pilot, review our concepts as a health professional, or explore a partnership or design collaboration.",
   path: "/contact",
 });
 

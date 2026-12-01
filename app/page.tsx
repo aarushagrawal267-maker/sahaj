@@ -10,7 +10,7 @@ import { ImpactSection } from "@/components/home/ImpactSection";
 
 export const metadata = pageMetadata({
   description:
-    "Sahaj Kit designs affordable, personalised 3D-printed tools — now at concept and prototype stage — to help elderly people and people with limited hand strength use everyday Indian household objects more independently.",
+    "Sahaj Kit is designing personalised, 3D-printed assistive tools to help older people with weak grip use everyday Indian household objects. Early concepts.",
   path: "/",
 });
 

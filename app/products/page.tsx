@@ -9,9 +9,9 @@ import { products } from "@/lib/products";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Products",
+  title: "Adaptive Design Concepts for Household Objects",
   description:
-    "Six adaptive design concepts for Indian household objects — gas-stove knobs, steel tumblers, blister packs, tower bolts, padlock keys and everyday handles. Early-stage concepts, not products for sale.",
+    "Six adaptive design concepts for Indian household objects: gas-stove knobs, steel tumblers, blister packs, tower bolts, padlocks and grips. Not for sale.",
   path: "/products",
 });
 

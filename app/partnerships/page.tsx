@@ -10,9 +10,9 @@ import { futureCategories } from "@/lib/products";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Partnerships",
+  title: "Partnerships and Proposed Roadmap",
   description:
-    "Sahaj Kit’s proposed business model: who we aim to serve, what we plan to offer, and a phased roadmap for building an accessible ecosystem of adaptive tools for Indian homes.",
+    "Partner with Sahaj Kit: who we aim to serve, what we plan to offer, and our phased roadmap for adaptive tools in Indian homes.",
   path: "/partnerships",
 });
 
