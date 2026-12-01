@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 /** The generated default share image (app/opengraph-image.tsx). */
 export const shareImage = {
-  url: "/opengraph-image",
+  url: `${site.url}/opengraph-image`,
   width: 1200,
   height: 630,
   alt: `${site.name} — ${site.tagline} Personalised, 3D-printed adaptive tools for everyday Indian household objects.`,

@@ -1,0 +1,2056 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAHAJ Daily-Living Aids</title>
+<meta name="description" content="SAHAJ makes 3D-printed daily-living aids designed for Indian homes, each sized to the person's hand.">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23F7F3EA'/%3E%3Cpath d='M32 9.5C29 7 25 6.5 21.5 7.2 16.5 8.3 14.5 12.5 16.2 16.2 17.8 19.8 20.5 23 24 23A9 9 0 1 1 16.2 27.5' fill='none' stroke='%231C2541' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   SAHAJ · design tokens
+   ========================================================= */
+:root{
+  --indigo:#1C2541;
+  --indigo-2:#252F52;
+  --ivory:#F7F3EA;
+  --paper:#FBF8F1;
+  --sand:#EFE8DA;
+  --marigold:#E8A33D;
+  --terracotta:#C8553D;
+  --steel:#B9BEC4;
+  --ink:#1C2541;
+  --ink-2:#4A5068;          /* 7.2:1 on ivory */
+  --on-dark:#F7F3EA;
+  --on-dark-2:#C9C8C6;      /* 8.8:1 on indigo */
+  --line:rgba(28,37,65,.14);
+  --line-dark:rgba(247,243,234,.16);
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px; --s7:56px; --s8:64px;
+  --s10:80px; --s12:96px; --s14:112px; --s16:128px;
+
+  --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --radius:24px;
+  --radius-lg:32px;
+  --shadow:0 1px 2px rgba(28,37,65,.06), 0 24px 64px -24px rgba(28,37,65,.18);
+  --wrap:1240px;
+  --nav-h:80px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:var(--sans);font-size:18px;line-height:1.7;font-weight:400;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600}
+p{margin:0}
+::selection{background:var(--marigold);color:var(--indigo)}
+
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;box-shadow:0 0 0 7px rgba(232,163,61,.5);border-radius:8px}
+.dark :focus-visible{outline-color:var(--marigold);box-shadow:none}
+
+.skip{position:absolute;left:var(--s2);top:-100px;z-index:200;background:var(--indigo);color:var(--ivory);padding:var(--s1) var(--s2);border-radius:999px;text-decoration:none;font-weight:600}
+.skip:focus{top:var(--s2)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--s5)}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--s2);font-size:16px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.eyebrow::before{content:"";width:32px;height:2px;background:var(--marigold);border-radius:2px}
+.dark .eyebrow{color:var(--on-dark)}
+.display{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.04}
+.h2{font-size:clamp(40px,5.2vw,72px)}
+.lede{font-size:clamp(19px,1.6vw,22px);color:var(--ink-2);max-width:40ch;line-height:1.65}
+.dark .lede{color:var(--on-dark-2)}
+.sec{padding:var(--s16) 0;position:relative}
+.sec-head{display:grid;gap:var(--s3);margin-bottom:var(--s10);max-width:820px}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 var(--s4);
+  border-radius:999px;border:1.5px solid var(--indigo);background:var(--indigo);color:var(--ivory);
+  font-weight:600;font-size:18px;letter-spacing:.01em;text-decoration:none;cursor:pointer;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);
+}
+.btn:hover{background:var(--marigold);border-color:var(--marigold);color:var(--indigo)}
+.btn:active{transform:scale(.98)}
+.btn--ghost{background:transparent;color:var(--indigo)}
+.btn--ghost:hover{background:var(--indigo);border-color:var(--indigo);color:var(--ivory)}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:hover{background:transparent;color:var(--indigo);border-color:var(--indigo)}
+
+/* =========================================================
+   Loader
+   ========================================================= */
+.loader{position:fixed;inset:0;z-index:300;background:var(--ivory);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-inner{display:grid;justify-items:center;gap:var(--s3)}
+.loader svg{width:112px;height:112px;color:var(--indigo)}
+.loader .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.7s var(--ease-io) .15s forwards}
+.loader .word{font-family:var(--sans);font-weight:600;letter-spacing:.5em;margin-right:-.5em;font-size:16px;opacity:0;animation:fadeUp .9s var(--ease) 1.15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* =========================================================
+   Nav
+   ========================================================= */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);transition:background .5s var(--ease),box-shadow .5s var(--ease),backdrop-filter .5s}
+.nav.scrolled{background:rgba(247,243,234,.92);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.brand{display:inline-flex;align-items:center;text-decoration:none;color:var(--indigo);border-radius:8px}
+.brand svg{height:40px;width:auto}
+.nav-links{display:flex;align-items:center;gap:var(--s4);list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-weight:600;font-size:17px;position:relative;padding:var(--s1) 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--marigold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav-links a:hover::after,.nav-links a[aria-current="true"]::after{transform:scaleX(1)}
+.nav .btn{min-height:48px;padding:0 var(--s3);font-size:17px}
+.menu-btn{display:none;width:48px;height:48px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:1.5px;background:var(--indigo);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--indigo);transition:transform .35s var(--ease)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.nav.open .menu-btn span{background:transparent}
+.nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 70% 55%, #FDFBF6 0%, var(--ivory) 45%, #EDE6D7 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:none}
+.hero canvas:active{cursor:grabbing}
+.hero .wrap{position:relative;z-index:2;pointer-events:none;padding-top:var(--nav-h)}
+.hero-copy{max-width:600px;pointer-events:auto;display:grid;gap:var(--s4)}
+.hero h1{font-size:clamp(52px,7.2vw,108px);line-height:.98}
+.hero h1 em{font-style:italic;font-weight:600}
+.hero .sub{font-size:clamp(20px,1.8vw,24px);color:var(--ink-2);max-width:30ch;line-height:1.55}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.hero-note{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink-2);font-weight:600;letter-spacing:.02em}
+.hero-note i{width:10px;height:10px;border-radius:50%;background:var(--marigold);box-shadow:0 0 0 4px rgba(232,163,61,.22)}
+.scroll-cue{position:absolute;left:50%;bottom:var(--s4);transform:translateX(-50%);z-index:2;display:grid;justify-items:center;gap:12px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);padding:var(--s1);border-radius:12px}
+.scroll-cue span{width:1.5px;height:48px;background:linear-gradient(var(--indigo),transparent);position:relative;overflow:hidden;opacity:.5}
+.scroll-cue span::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--marigold);animation:cue 2.4s var(--ease-io) infinite}
+@keyframes cue{to{top:100%}}
+
+/* =========================================================
+   Problem (dark)
+   ========================================================= */
+.dark{background:var(--indigo);color:var(--on-dark)}
+.problem{overflow:hidden}
+.problem::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-380px;border-radius:50%;border:1px solid var(--line-dark)}
+.problem::after{content:"";position:absolute;width:600px;height:600px;right:-150px;top:-230px;border-radius:50%;border:1px solid var(--line-dark)}
+.problem .sec-head{position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);position:relative;z-index:1}
+.stat{background:var(--indigo-2);border:1px solid var(--line-dark);border-radius:var(--radius-lg);padding:var(--s5) var(--s4) var(--s4);display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--s3);min-height:440px;transition:transform .6s var(--ease),border-color .6s var(--ease)}
+.stat:hover{transform:translateY(-4px);border-color:rgba(232,163,61,.55)}
+.stat-num{font-family:var(--serif);font-weight:600;font-size:clamp(64px,7vw,104px);line-height:.9;color:var(--marigold);letter-spacing:-.02em}
+.stat-num small{font-size:.42em;letter-spacing:0;margin-left:.12em;color:var(--on-dark)}
+.dots{display:flex;gap:10px;align-items:center;height:22px}
+.dots i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--on-dark-2)}
+.dots i.on{background:var(--marigold);border-color:var(--marigold)}
+.bar{height:22px;display:flex;align-items:center}
+.bar i{display:block;height:2px;width:100%;background:linear-gradient(90deg,var(--marigold),rgba(232,163,61,.15));border-radius:2px;transform-origin:left}
+.stat p{font-size:20px;line-height:1.55;color:var(--on-dark)}
+.stat cite{font-style:normal;font-size:16px;color:var(--on-dark-2);border-top:1px solid var(--line-dark);padding-top:var(--s2);line-height:1.5}
+.problem-foot{margin-top:var(--s8);display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:end;position:relative;z-index:1}
+.problem-foot p{font-size:20px;color:var(--on-dark-2);max-width:46ch}
+.tasks{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.tasks span{border:1px solid var(--line-dark);border-radius:999px;padding:8px 18px;font-size:17px;color:var(--on-dark)}
+
+/* =========================================================
+   Kit viewer
+   ========================================================= */
+.kit-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--s3);align-items:stretch}
+.stage{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:radial-gradient(90% 80% at 50% 42%, #FFFDF8 0%, #F4EFE4 60%, #E9E1D1 100%);box-shadow:inset 0 0 0 1px var(--line)}
+.kit-stage{min-height:640px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline:none}
+.stage canvas:active{cursor:grabbing}
+.stage canvas:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--indigo)}
+.stage-hint{position:absolute;top:var(--s3);left:var(--s3);font-size:15px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;pointer-events:none;display:flex;align-items:center;gap:10px;background:rgba(251,248,241,.8);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.stage-hint svg{width:18px;height:18px}
+.stage-ui{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s2);pointer-events:none}
+.stage-ui > *{pointer-events:auto}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:999px;background:rgba(251,248,241,.92);box-shadow:0 0 0 1px var(--line),0 8px 24px -12px rgba(28,37,65,.3);backdrop-filter:blur(8px)}
+.seg button{position:relative;z-index:1;min-height:48px;padding:0 var(--s3);border:0;background:transparent;border-radius:999px;font-weight:600;font-size:17px;cursor:pointer;white-space:nowrap;transition:color .45s var(--ease)}
+.seg button[aria-pressed="true"]{color:var(--ivory)}
+.seg .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--indigo);transition:transform .55s var(--ease)}
+.seg[data-state="with"] .pill{transform:translateX(100%)}
+.zoom{display:flex;gap:8px}
+.icon-btn{width:48px;height:48px;border-radius:50%;border:0;background:rgba(251,248,241,.92);box-shadow:0 0 0 1px var(--line),0 8px 24px -12px rgba(28,37,65,.3);display:grid;place-items:center;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.icon-btn:hover{background:var(--indigo);color:var(--ivory)}
+.icon-btn svg{width:20px;height:20px}
+
+/* hotspots */
+.hs-layer{position:absolute;inset:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.hs-layer.hidden{opacity:0}
+.hs-layer.hidden .hs{pointer-events:none}
+.hs{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;padding:0;cursor:pointer;pointer-events:auto;background:transparent;display:grid;place-items:center;will-change:transform}
+.hs::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 2px var(--ivory),0 6px 16px -4px rgba(28,37,65,.45);transition:transform .35s var(--ease)}
+.hs::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--marigold);animation:pulse 2.6s var(--ease) infinite}
+.hs svg{position:relative;width:14px;height:14px;color:var(--ivory);transition:transform .35s var(--ease)}
+.hs:hover::before,.hs[aria-expanded="true"]::before{transform:scale(1.12)}
+.hs[aria-expanded="true"] svg{transform:rotate(45deg)}
+.hs.back{opacity:.35}
+@keyframes pulse{0%{transform:scale(.7);opacity:.9}70%,100%{transform:scale(1.25);opacity:0}}
+.hs-pop{position:absolute;left:0;top:0;width:min(300px,calc(100% - 32px));background:var(--paper);color:var(--ink);border-radius:20px;padding:var(--s3);box-shadow:0 0 0 1px var(--line),0 24px 48px -16px rgba(28,37,65,.35);pointer-events:auto;opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .35s var(--ease);visibility:hidden}
+.hs-pop.open{opacity:1;transform:none;visibility:visible}
+.hs-pop h4{font-family:var(--serif);font-size:26px;line-height:1.15;margin-bottom:var(--s1)}
+.hs-pop p{font-size:17px;line-height:1.6;color:var(--ink-2)}
+
+.kit-panel{background:var(--paper);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.kit-count{font-size:16px;font-weight:600;letter-spacing:.18em;color:var(--ink-2)}
+.kit-count b{color:var(--ink)}
+.kit-name{font-family:var(--serif);font-size:clamp(38px,3.6vw,52px);line-height:1.02}
+.kit-helps{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:19px}
+.kit-helps svg{flex:none;width:24px;height:24px;margin-top:3px;color:var(--terracotta)}
+.kit-how{color:var(--ink-2);font-size:18px}
+.spec{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.spec li{display:flex;justify-content:space-between;gap:var(--s2);padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.spec li span:first-child{color:var(--ink-2)}
+.spec li span:last-child{font-weight:600;text-align:right}
+.kit-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;padding-top:var(--s1)}
+.kit-actions .btn{min-height:52px;font-size:17px}
+.swap-out{opacity:0;transform:translateY(8px)}
+.kit-panel .fadeable{transition:opacity .4s var(--ease),transform .4s var(--ease)}
+
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2);margin-top:var(--s3)}
+.chip{position:relative;display:grid;grid-template-rows:auto auto;gap:8px;padding:12px 12px var(--s2);border-radius:var(--radius);border:0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;transition:box-shadow .4s var(--ease),transform .4s var(--ease),background .4s var(--ease)}
+.chip:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line),0 18px 36px -20px rgba(28,37,65,.35)}
+.chip[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--indigo),0 18px 36px -20px rgba(28,37,65,.35);background:#fff}
+.chip .thumb{aspect-ratio:4/3;border-radius:16px;background:radial-gradient(80% 80% at 50% 45%,#FFFDF8,#EFE8DA);overflow:hidden;display:grid;place-items:center}
+.chip .thumb img{width:100%;height:100%;object-fit:cover}
+.chip .thumb .ph{width:40%;aspect-ratio:1;border-radius:50%;background:rgba(232,163,61,.25)}
+.chip-label{font-weight:600;font-size:16px;line-height:1.3;padding:0 4px}
+.chip-num{position:absolute;top:18px;left:20px;font-size:14px;font-weight:600;letter-spacing:.1em;color:var(--ink-2)}
+
+/* =========================================================
+   Fitting
+   ========================================================= */
+.fitting{background:var(--sand)}
+.fit-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s3);align-items:start}
+.card{background:var(--paper);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--line)}
+.fit-config{padding:var(--s2);display:grid;gap:var(--s2)}
+.fit-stage{aspect-ratio:16/10;min-height:320px;border-radius:24px}
+.size-badge{position:absolute;right:var(--s3);top:var(--s3);display:grid;justify-items:center;width:96px;height:96px;align-content:center;border-radius:50%;background:var(--indigo);color:var(--ivory);pointer-events:none;box-shadow:0 12px 32px -12px rgba(28,37,65,.5)}
+.size-badge b{font-family:var(--serif);font-size:46px;line-height:1;color:var(--marigold)}
+.size-badge span{font-size:13px;letter-spacing:.18em;font-weight:600;text-transform:uppercase}
+.fit-controls{padding:var(--s2) var(--s3) var(--s3);display:grid;gap:var(--s4)}
+.aid-pills{display:flex;flex-wrap:wrap;gap:8px}
+.aid-pills button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600;font-size:16px;cursor:pointer;transition:all .35s var(--ease)}
+.aid-pills button:hover{border-color:var(--indigo)}
+.aid-pills button[aria-checked="true"]{background:var(--indigo);border-color:var(--indigo);color:var(--ivory)}
+.field{display:grid;gap:12px}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+.field label{font-weight:600;font-size:18px}
+.field output{font-family:var(--serif);font-size:32px;line-height:1;font-weight:600}
+.field output small{font-family:var(--sans);font-size:16px;color:var(--ink-2);margin-left:4px}
+.field .range-scale{display:flex;justify-content:space-between;font-size:15px;color:var(--ink-2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--indigo) 0 var(--p),rgba(28,37,65,.16) var(--p) 100%)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(28,37,65,.16)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--indigo)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--indigo);border:5px solid var(--marigold);box-shadow:0 0 0 3px var(--paper),0 6px 14px -4px rgba(28,37,65,.5);transition:transform .25s var(--ease)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--indigo);border:5px solid var(--marigold);box-shadow:0 0 0 3px var(--paper)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]:focus-visible{outline:none;box-shadow:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--indigo)}
+input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--indigo)}
+.fit-result{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:center;padding:var(--s3);border-radius:20px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line)}
+.fit-result .big{font-family:var(--serif);font-size:72px;line-height:.9;width:96px;height:96px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--indigo)}
+.fit-result h3{font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.fit-result .name{font-family:var(--serif);font-size:30px;line-height:1.1}
+.fit-result .dims{font-size:17px;color:var(--ink-2);margin-top:6px}
+.fit-note{font-size:16px;color:var(--ink-2);line-height:1.6}
+.template{margin:0;padding:var(--s4);display:grid;gap:var(--s3);position:sticky;top:calc(var(--nav-h) + var(--s3))}
+.template svg{width:100%;height:auto;filter:drop-shadow(0 24px 32px rgba(28,37,65,.14))}
+.template figcaption{display:grid;gap:6px}
+.template figcaption b{font-family:var(--serif);font-size:26px;line-height:1.2}
+.template figcaption span{font-size:17px;color:var(--ink-2)}
+.steps{list-style:none;margin:var(--s10) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);counter-reset:st}
+.steps li{counter-increment:st;display:grid;gap:12px;padding-top:var(--s3);border-top:1.5px solid var(--indigo)}
+.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--serif);font-size:30px;line-height:1}
+.steps b{font-size:19px}
+.steps span{color:var(--ink-2);font-size:17px}
+
+/* =========================================================
+   Designed for Indian homes
+   ========================================================= */
+.homes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.home{background:var(--paper);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s2);display:grid;gap:var(--s3);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.home:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line),0 32px 64px -32px rgba(28,37,65,.35)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:radial-gradient(90% 90% at 50% 45%,#FFFDF8,#EEE7D8);border-radius:22px;padding:var(--s2) 12px 12px}
+.pair figure{margin:0;display:grid;gap:6px;justify-items:center}
+.pair .img{width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.pair .img img{width:100%;height:100%;object-fit:cover}
+.pair .img .ph{width:46%;aspect-ratio:1;border-radius:50%;background:rgba(28,37,65,.08)}
+.pair figcaption{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.pair figure:last-child figcaption{color:var(--ink)}
+.pair .arrow{width:28px;height:28px;color:var(--ink-2)}
+.home-body{padding:0 var(--s2) var(--s2);display:grid;gap:8px}
+.home-body h3{font-family:var(--serif);font-size:30px;line-height:1.1}
+.home-body p{color:var(--ink-2);font-size:18px}
+.credit{margin-top:var(--s8);font-size:17px;color:var(--ink-2);max-width:70ch}
+
+/* =========================================================
+   Made responsibly
+   ========================================================= */
+.resp{background:var(--sand)}
+.resp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.resp-item{display:grid;gap:var(--s2);align-content:start;padding:var(--s4);border-radius:var(--radius-lg);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.resp-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--indigo);color:var(--ivory)}
+.resp-icon svg{width:30px;height:30px}
+.resp-item h3{font-family:var(--serif);font-size:28px;line-height:1.12}
+.resp-item p{color:var(--ink-2);font-size:17px}
+.impact-row{margin-top:var(--s8);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.impact-row div{border-top:1.5px solid var(--indigo);padding-top:var(--s2);font-size:18px}
+.impact-row b{display:block;font-family:var(--serif);font-size:26px;line-height:1.2;margin-bottom:6px}
+.impact-row span{color:var(--ink-2)}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.footer{padding:var(--s14) 0 var(--s6)}
+.foot-top{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s8);align-items:end;padding-bottom:var(--s10);border-bottom:1px solid var(--line-dark)}
+.foot-logo svg{height:64px;width:auto;color:var(--ivory)}
+.foot-tag{font-family:var(--serif);font-size:clamp(40px,4.6vw,64px);line-height:1.04;margin-top:var(--s4)}
+.foot-tag em{color:var(--marigold);font-style:italic}
+.foot-meta{display:grid;gap:var(--s2);justify-items:start;font-size:18px;color:var(--on-dark-2)}
+.foot-meta strong{color:var(--on-dark);font-weight:600}
+.foot-meta .btn{background:var(--marigold);border-color:var(--marigold);color:var(--indigo);margin-top:var(--s1)}
+.foot-meta .btn:hover{background:var(--ivory);border-color:var(--ivory)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);padding-top:var(--s4);font-size:16px;color:var(--on-dark-2)}
+.foot-bottom nav{display:flex;gap:var(--s3);flex-wrap:wrap}
+.foot-bottom a{text-decoration:none}
+.foot-bottom a:hover{color:var(--marigold)}
+
+/* =========================================================
+   Reveal
+   ========================================================= */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar i{transform:scaleX(0);transition:transform 1.6s var(--ease) .4s}
+.js .in .bar i,.js .bar.in i{transform:scaleX(1)}
+
+/* fallback without WebGL */
+.no3d-msg{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:var(--s4);color:var(--ink-2);font-size:17px}
+.no-3d .no3d-msg{display:grid}
+.no-3d .stage canvas,.no-3d .hero canvas,.no-3d .stage-ui,.no-3d .stage-hint,.no-3d .size-badge{display:none}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width:1100px){
+  .wrap{padding:0 var(--s4)}
+  .nav-links{gap:var(--s3)}
+  .stats{grid-template-columns:1fr;}
+  .stat{min-height:0;grid-template-rows:auto auto auto auto}
+  .chips{grid-template-columns:repeat(3,1fr)}
+  .homes-grid{grid-template-columns:repeat(2,1fr)}
+  .resp-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  :root{--nav-h:72px}
+  .sec{padding:var(--s12) 0}
+  .sec-head{margin-bottom:var(--s6)}
+  .menu-btn{display:inline-flex}
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:var(--s2) var(--s4) var(--s4);background:rgba(247,243,234,.97);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line),0 24px 48px -24px rgba(28,37,65,.3);transform:translateY(-12px);opacity:0;visibility:hidden;transition:all .4s var(--ease)}
+  .nav.open .nav-links{transform:none;opacity:1;visibility:visible}
+  .nav.open{background:rgba(247,243,234,.97)}
+  .nav-links li{width:100%;border-bottom:1px solid var(--line)}
+  .nav-links a{display:block;padding:var(--s2) 0;font-size:20px}
+  .nav-links a::after{display:none}
+  .nav .wrap > .btn{display:none}
+  .kit-grid,.fit-grid{grid-template-columns:1fr}
+  .kit-stage{aspect-ratio:1/1;min-height:0}
+  .fit-stage{aspect-ratio:4/3;min-height:0}
+  .problem-foot{grid-template-columns:1fr}
+  .tasks{justify-content:flex-start}
+  .template{position:static}
+  .foot-top{grid-template-columns:1fr}
+  .impact-row{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:stretch;min-height:0}
+  .hero .wrap{order:1;padding-top:calc(var(--nav-h) + var(--s5))}
+  .hero canvas{position:relative;inset:auto;order:2;width:100%;height:58vh;min-height:340px;max-height:560px}
+  .scroll-cue{display:none}
+  .hero-copy{gap:var(--s3)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 var(--s2)}
+  .chips{grid-template-columns:repeat(6,minmax(132px,1fr));overflow-x:auto;padding:4px 4px var(--s2);margin-left:-4px;margin-right:-4px;scroll-snap-type:x mandatory}
+  .chip{scroll-snap-align:start}
+  .homes-grid,.resp-grid,.steps{grid-template-columns:1fr}
+  .kit-panel{padding:var(--s4) var(--s3)}
+  .stage-ui{left:12px;right:12px;bottom:12px}
+  .stage-hint{top:12px;left:12px;font-size:14px}
+  .seg button{padding:0 14px;font-size:15px}
+  .zoom .icon-btn{width:44px;height:44px}
+  .zoom #kitReset{display:none}
+  .fit-result{grid-template-columns:1fr;justify-items:start}
+  .size-badge{width:76px;height:76px;right:12px;top:12px}
+  .size-badge b{font-size:36px}
+  .hero-cta .btn{flex:1 1 auto}
+  .scroll-cue{display:none}
+  .zoom{display:none}
+  .hs-pop.dock{left:12px!important;right:12px;top:auto!important;bottom:76px;width:auto;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .reveal{opacity:1;transform:none}
+  .loader .draw{stroke-dashoffset:0}
+  .loader .word{opacity:1}
+  .hs::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Logo symbols (single source) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sahaj-mark" viewBox="0 0 48 48">
+      <path d="M32 9.5C29 7 25 6.5 21.5 7.2 16.5 8.3 14.5 12.5 16.2 16.2 17.8 19.8 20.5 23 24 23A9 9 0 1 1 16.2 27.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sahaj-full" viewBox="0 0 212 48">
+      <use href="#sahaj-mark" x="0" y="0" width="48" height="48"/>
+      <text x="62" y="31.5" fill="currentColor" font-family="Manrope, system-ui, sans-serif" font-weight="600" font-size="17" letter-spacing="8.5">SAHAJ</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1 · Loading screen -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg viewBox="0 0 48 48"><path class="draw" pathLength="1" d="M32 9.5C29 7 25 6.5 21.5 7.2 16.5 8.3 14.5 12.5 16.2 16.2 17.8 19.8 20.5 23 24 23A9 9 0 1 1 16.2 27.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="word">SAHAJ</div>
+  </div>
+</div>
+
+<!-- 2 · Navigation -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="SAHAJ home">
+      <svg viewBox="0 0 212 48" role="img" aria-hidden="true"><use href="#sahaj-full"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#kit">The Kit</a></li>
+      <li><a href="#fitting">Fitting</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#impact">Impact</a></li>
+    </ul>
+    <a class="btn" href="#kit">Explore the kit</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 3 · Hero -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <canvas id="heroCanvas" tabindex="-1" role="img" aria-label="A marigold SAHAJ lever fitted over the knob of a steel gas stove. The lever turns a quarter turn and the burner lights with a blue flame."></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow reveal">Introducing SAHAJ</div>
+      <h1 class="display reveal" id="heroTitle" style="--d:.08s">Independence, <em>shaped</em> to every hand.</h1>
+      <p class="sub reveal" style="--d:.16s">Daily-living aids designed for Indian homes.</p>
+      <div class="hero-cta reveal" style="--d:.24s">
+        <a class="btn" href="#kit">Explore the kit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="#fitting">How fitting works</a>
+      </div>
+      <div class="hero-note reveal" style="--d:.32s"><i aria-hidden="true"></i>Gas-knob lever · 70 mm arm · heat-resistant PETG</div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#impact">Scroll<span aria-hidden="true"></span></a>
+</section>
+
+<!-- 4 · The problem -->
+<section class="sec dark problem" id="impact" aria-labelledby="needTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal">The need</div>
+      <h2 class="display h2 reveal" id="needTitle" style="--d:.08s">The smallest actions decide the whole day.</h2>
+      <p class="lede reveal" style="--d:.16s">Arthritis, stroke and age weaken the grip and stiffen the fingers. A gas knob, a hot tumbler, a blister pack or a door bolt can quietly take away independence.</p>
+    </header>
+    <div class="stats">
+      <article class="stat reveal">
+        <div class="stat-num">1<small>in</small> 4</div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <p>About 1 in 4 Indians over 60 struggle with at least one basic daily task.</p>
+        <cite>Longitudinal Ageing Study in India, 2017–18</cite>
+      </article>
+      <article class="stat reveal" style="--d:.1s">
+        <div class="stat-num">1<small>in</small> 2</div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+        <p>Nearly 1 in 2 struggle with tasks like cooking or taking medicines.</p>
+        <cite>Longitudinal Ageing Study in India, 2017–18</cite>
+      </article>
+      <article class="stat reveal" style="--d:.2s">
+        <div class="stat-num">319<small>million</small></div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p>India's over-60 population is projected to reach about 319 million by 2050.</p>
+        <cite>Population projection for 2050</cite>
+      </article>
+    </div>
+    <div class="problem-foot">
+      <p class="reveal">SAHAJ starts with the objects these tasks depend on, and makes each one easier to use again.</p>
+      <div class="tasks reveal" style="--d:.1s" aria-label="Everyday tasks the kit addresses">
+        <span>Lighting the stove</span><span>Holding hot tea</span><span>Taking tablets</span><span>Opening the door</span><span>Turning a key</span><span>Eating &amp; writing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · The kit -->
+<section class="sec" id="kit" aria-labelledby="kitTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal">The kit</div>
+      <h2 class="display h2 reveal" id="kitTitle" style="--d:.08s">Six helpers. Each made for one everyday object.</h2>
+      <p class="lede reveal" style="--d:.16s">Select an aid, turn it in your hand, and switch between the bare object and the object with SAHAJ.</p>
+    </header>
+
+    <div class="kit-grid">
+      <div class="stage kit-stage reveal" id="kitStage">
+        <canvas id="kitCanvas" tabindex="0" role="img" aria-label="Interactive 3D view. Use arrow keys to rotate and plus or minus to zoom."></canvas>
+        <div class="hs-layer hidden" id="hsLayer"></div>
+        <div class="stage-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 4 0 1 0 16 0 8 4 0 1 0-16 0"/><path d="M17 8.5l3 3.5-3.6 2.4"/></svg>
+          <span>Drag to rotate · Scroll or pinch to zoom</span>
+        </div>
+        <div class="stage-ui">
+          <div class="seg" id="aidToggle" data-state="with" role="group" aria-label="Show the object with or without the SAHAJ aid">
+            <span class="pill" aria-hidden="true"></span>
+            <button type="button" data-v="without" aria-pressed="false">Without SAHAJ</button>
+            <button type="button" data-v="with" aria-pressed="true">With SAHAJ</button>
+          </div>
+          <div class="zoom">
+            <button class="icon-btn" type="button" id="kitZoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+            <button class="icon-btn" type="button" id="kitZoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
+            <button class="icon-btn" type="button" id="kitReset" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+          </div>
+        </div>
+        <div class="no3d-msg">Interactive 3D needs WebGL, which isn't available in this browser.</div>
+      </div>
+
+      <aside class="kit-panel reveal" style="--d:.1s" aria-live="polite" aria-atomic="false">
+        <div class="kit-count fadeable" id="kitCount"><b>01</b> / 06</div>
+        <h3 class="kit-name fadeable" id="kitName">Gas-knob lever</h3>
+        <div class="kit-helps fadeable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="kitHelps">Turning the gas stove on and off</span></div>
+        <p class="kit-how fadeable" id="kitHow"></p>
+        <ul class="spec fadeable" id="kitSpec"></ul>
+        <div class="kit-actions">
+          <button class="btn" type="button" id="kitReplay">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Play demo</button>
+          <a class="btn btn--ghost" href="#fitting">Size it to a hand</a>
+        </div>
+        <p class="sr-only" id="kitLive"></p>
+      </aside>
+    </div>
+
+    <div class="chips" id="chips" role="radiogroup" aria-label="Choose an aid"></div>
+  </div>
+</section>
+
+<!-- 6 · Fitted to your hand -->
+<section class="sec fitting" id="fitting" aria-labelledby="fitTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal">Fitted to your hand</div>
+      <h2 class="display h2 reveal" id="fitTitle" style="--d:.08s">Two measurements. One aid that fits.</h2>
+      <p class="lede reveal" style="--d:.16s">A grip that suits one hand is too thick or too thin for another. So every SAHAJ aid is printed to the size of the person who will use it.</p>
+    </header>
+
+    <div class="fit-grid">
+      <div class="card fit-config reveal">
+        <div class="stage fit-stage" id="fitStage">
+          <canvas id="fitCanvas" tabindex="0" role="img" aria-label="3D preview of the selected aid, resized to the measurements below."></canvas>
+          <div class="size-badge" aria-hidden="true"><b id="badgeSize">M</b><span>Size</span></div>
+          <div class="no3d-msg">Interactive 3D needs WebGL, which isn't available in this browser.</div>
+        </div>
+        <div class="fit-controls">
+          <div class="aid-pills" id="fitPills" role="radiogroup" aria-label="Aid to preview"></div>
+          <div class="field">
+            <div class="field-top"><label for="handW">Hand width across the knuckles</label><output id="handWOut" for="handW">80<small>mm</small></output></div>
+            <input type="range" id="handW" min="60" max="100" step="1" value="80" aria-describedby="handWScale">
+            <div class="range-scale" id="handWScale"><span>60 mm</span><span>100 mm</span></div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="fingerL">Index-finger length</label><output id="fingerLOut" for="fingerL">70<small>mm</small></output></div>
+            <input type="range" id="fingerL" min="55" max="85" step="1" value="70" aria-describedby="fingerLScale">
+            <div class="range-scale" id="fingerLScale"><span>55 mm</span><span>85 mm</span></div>
+          </div>
+          <div class="fit-result" aria-live="polite">
+            <div class="big" id="sizeBig" aria-hidden="true">M</div>
+            <div>
+              <h3>Recommended size</h3>
+              <div class="name" id="sizeName">Medium (M)</div>
+              <div class="dims" id="sizeDims">Lever arm 70 × 18 mm</div>
+            </div>
+          </div>
+          <p class="fit-note">Grip thickness is then chosen with the printed circles on the template. Our sizing rule is a working prototype, and we are asking occupational therapists and physiotherapists to review it.</p>
+        </div>
+      </div>
+
+      <figure class="card template reveal" style="--d:.1s">
+        <svg id="templateSvg" viewBox="0 0 210 297" role="img" aria-labelledby="tplTitle tplDesc">
+          <title id="tplTitle">SAHAJ paper fitting template</title>
+          <desc id="tplDesc">An A4 sheet with a hand outline, a line across the knuckles for hand width, a line along the index finger for its length, and three grip circles of 20, 28 and 36 millimetres.</desc>
+          <defs>
+            <g id="handShapes"></g>
+          </defs>
+          <rect x="1" y="1" width="208" height="295" rx="3" fill="#FFFDF8" stroke="rgba(28,37,65,.18)" stroke-width=".6"/>
+          <g stroke="#1C2541" stroke-width=".4" opacity=".6">
+            <path d="M6 12V6h6M198 6h6v6M204 285v6h-6M12 291H6v-6"/>
+          </g>
+          <g font-family="Manrope, system-ui, sans-serif" fill="#1C2541">
+            <use href="#sahaj-mark" x="12" y="11" width="13" height="13" color="#1C2541"/>
+            <text x="28" y="19.6" font-size="5.6" font-weight="600" letter-spacing="1.6">SAHAJ</text>
+            <text x="28" y="25.4" font-size="3.6" fill="#4A5068">Fitting template · print at 100%</text>
+            <text x="198" y="19.6" font-size="3.6" fill="#4A5068" text-anchor="end">Lay the hand flat,</text>
+            <text x="198" y="24.6" font-size="3.6" fill="#4A5068" text-anchor="end">fingers together.</text>
+          </g>
+          <g id="handDraw">
+            <use href="#handShapes" class="hand-stroke" fill="none" stroke="#1C2541" stroke-width="2.2" stroke-linejoin="round"/>
+            <use href="#handShapes" class="hand-fill" fill="#FFFDF8" stroke="none"/>
+          </g>
+          <g id="measures" font-family="Manrope, system-ui, sans-serif"></g>
+          <g id="circles" font-family="Manrope, system-ui, sans-serif"></g>
+          <g font-family="Manrope, system-ui, sans-serif" fill="#4A5068">
+            <path d="M16 276h45" stroke="#1C2541" stroke-width=".8"/>
+            <path d="M16 273v6M61 273v6" stroke="#1C2541" stroke-width=".8"/>
+            <text x="16" y="286" font-size="3.6">Check: this line measures 50 mm</text>
+          </g>
+        </svg>
+        <figcaption>
+          <b>The paper template</b>
+          <span>Printed at home or collected from a clinic. The outline updates as you move the sliders.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <ol class="steps">
+      <li class="reveal"><b>Print the template</b><span>Families print it at home, or get one from a clinic.</span></li>
+      <li class="reveal" style="--d:.08s"><b>Measure two things</b><span>Hand width across the knuckles and the length of the index finger.</span></li>
+      <li class="reveal" style="--d:.16s"><b>Try the circles</b><span>Printed circles show which thickness the person can grip comfortably.</span></li>
+      <li class="reveal" style="--d:.24s"><b>Print to size</b><span>Each aid arrives with a safety tip and a simple practice routine.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 · Designed for Indian homes -->
+<section class="sec" id="design" aria-labelledby="designTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal">Designed for Indian homes</div>
+      <h2 class="display h2 reveal" id="designTitle" style="--d:.08s">Made for the objects in your home, not someone else's.</h2>
+      <p class="lede reveal" style="--d:.16s">Most aids sold abroad are made for Western cookers, mugs and door knobs. SAHAJ starts from gas-stove knobs, steel tumblers, tower bolts and padlock keys.</p>
+    </header>
+    <div class="homes-grid" id="homesGrid"></div>
+    <p class="credit reveal">We build on open assistive-technology work, including the free designs shared by Makers Making Change and earlier maker workshops in Bengaluru. What SAHAJ adds is a library designed for Indian objects and a simple way to size each aid.</p>
+  </div>
+</section>
+
+<!-- 8 · Made responsibly -->
+<section class="sec resp" id="responsibly" aria-labelledby="respTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal">Made responsibly</div>
+      <h2 class="display h2 reveal" id="respTitle" style="--d:.08s">Safe near the stove. Kind to the hand.</h2>
+    </header>
+    <div class="resp-grid">
+      <article class="resp-item reveal">
+        <div class="resp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c2.5 4 6 6.5 6 11.5a6 6 0 0 1-12 0c0-2.8 1.4-4.6 3-6 .3 2.2 1.2 3.4 2.6 3.9C15 10.4 15 7 16 4z"/><path d="M8 27h16"/></svg></div>
+        <h3>Heat-resistant PETG</h3>
+        <p>Printed in PETG plastic, not common PLA, which softens at about 55–60°C. Every aid is checked with very hot water.</p>
+      </article>
+      <article class="resp-item reveal" style="--d:.08s">
+        <div class="resp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21c3-1 5-4 9-4s6 3 9 4"/><path d="M16 17V7"/><circle cx="16" cy="7" r="2.4"/><path d="M5 26c4-2 7-3 11-3s7 1 11 3"/></svg></div>
+        <h3>Short, snag-free levers</h3>
+        <p>Short, smooth and rounded, so a lever won't catch a dupatta or a sleeve, and never blocks the view of the flame.</p>
+      </article>
+      <article class="resp-item reveal" style="--d:.16s">
+        <div class="resp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 27V14.5a2 2 0 0 1 4 0V12a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-5"/><path d="M10 19l-2.6-2.6a2 2 0 0 0-2.8 2.8L10 25"/><path d="M4 7h10M4 5v4M14 5v4"/></svg></div>
+        <h3>Sized to each hand</h3>
+        <p>Two measurements and a set of printed circles decide the size of every aid, so it fits the hand that holds it.</p>
+      </article>
+      <article class="resp-item reveal" style="--d:.24s">
+        <div class="resp-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="3.5"/><circle cx="22" cy="11" r="3"/><path d="M4 26c0-4.4 3.1-8 7-8s7 3.6 7 8"/><path d="M17.5 19.5c1.2-1 2.7-1.5 4.5-1.5 3.3 0 6 3 6 7"/></svg></div>
+        <h3>Built and tested with elders</h3>
+        <p>We watch elders use their own stoves, tumblers and doors, test each aid with them, and reshape it around what they tell us.</p>
+      </article>
+    </div>
+    <div class="impact-row">
+      <div class="reveal"><b>Independence</b><span>Doing daily tasks again without waiting for help.</span></div>
+      <div class="reveal" style="--d:.08s"><b>Dignity</b><span>Aids that look like colourful kitchen tools, not hospital equipment.</span></div>
+      <div class="reveal" style="--d:.16s"><b>Within reach</b><span>Simple printed parts, designed for families who can't pay for imported aids.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 9 · Footer -->
+<footer class="footer dark" aria-label="Footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo"><svg viewBox="0 0 212 48" role="img" aria-label="SAHAJ"><use href="#sahaj-full"/></svg></div>
+        <p class="foot-tag display">Independence, <em>shaped</em> to every hand.</p>
+      </div>
+      <div class="foot-meta">
+        <p>Daily-living aids designed for Indian homes.</p>
+        <p><strong>A student startup from [SCHOOL NAME] · [TEAM NAMES]</strong></p>
+        <p>Built for India's Future Tycoons 2026</p>
+        <a class="btn" href="#kit">Explore the kit</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SAHAJ</span>
+      <nav aria-label="Footer">
+        <a href="#kit">The Kit</a><a href="#fitting">Fitting</a><a href="#design">Design</a><a href="#impact">Impact</a><a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+'use strict';
+document.documentElement.classList.add('js');
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+/* =========================================================
+   Product content (design facts only; no invented claims)
+   ========================================================= */
+var PRODUCTS = [
+  { id:'gas', name:'Gas-knob lever', short:'Gas-knob lever',
+    helps:'Turning the gas stove on and off',
+    how:'Fits over the knob and adds a short lever, so a push of the palm turns it instead of a pinch. It still allows the push-and-turn that many Indian stoves need.',
+    spec:[['Cap wall','3 mm'],['Lever arm','70 × 18 mm'],['Push-and-turn','Still works']],
+    home:{ obj:'Gas-stove knob', line:'Made for the push-and-turn knobs of Indian gas stoves, not Western cooker dials.' },
+    dims:function(s){ return 'Lever arm ' + r(70*s) + ' × ' + r(18*s) + ' mm'; } },
+  { id:'tumbler', name:'Tumbler handle', short:'Tumbler handle',
+    helps:'Holding hot tea or water in a steel tumbler',
+    how:'A C-shaped clip holds the tumbler on small pads, leaving an air gap, and adds a ribbed loop handle, so fingers never touch the hot steel.',
+    spec:[['Fits','Steel tumbler, 72 mm rim'],['Contact','Small pads + air gap'],['Grip','Ribbed loop handle']],
+    home:{ obj:'Steel tumbler', line:'Aids abroad assume a mug with a handle. Our clip-on gives the steel tumbler one.' },
+    dims:function(s){ return 'Handle opening ' + r(30*s) + ' × ' + r(36*s) + ' mm'; } },
+  { id:'popper', name:'Tablet popper', short:'Tablet popper',
+    helps:'Getting tablets out of blister packs',
+    how:'Slide the strip into the slot and press the dome with your palm. The tablet pushes through the foil and drops into the tray.',
+    spec:[['Press','Palm-sized dome'],['Holds','A blister strip in a slot'],['Catches','Tablet in a front tray']],
+    home:{ obj:'Blister strip', line:'One push of the palm replaces two fingertips pinching at foil.' },
+    dims:function(s){ return 'Dome diameter ' + r(62*s) + ' mm'; } },
+  { id:'bolt', name:'Tower-bolt lever', short:'Tower-bolt lever',
+    helps:'Opening and closing door bolts',
+    how:'Clips onto the bolt’s small knob and adds a 60 mm paddle, so the whole hand can lift and slide the bolt.',
+    spec:[['Paddle','60 mm'],['Fitting','Clips onto the knob'],['Door','No changes needed']],
+    home:{ obj:'Tower bolt', line:'Tower bolts have tiny knobs made for fingertips. The paddle makes them a palm push.' },
+    dims:function(s){ return 'Paddle ' + r(60*s) + ' × ' + r(20*s) + ' mm'; } },
+  { id:'padlock', name:'Padlock-key turner', short:'Key turner',
+    helps:'Turning small keys',
+    how:'Holds the key inside a wide winged handle, so the whole hand turns it instead of two pinching fingers.',
+    spec:[['Holds','The padlock key'],['Wings','Wide, with thumb dishes'],['Turn','Whole hand, not a pinch']],
+    home:{ obj:'Padlock key', line:'Made for the small keys of the brass padlocks on Indian doors and cupboards.' },
+    dims:function(s){ return 'Wing span ' + r(88*s) + ' mm'; } },
+  { id:'grips', name:'Thick grips', short:'Thick grips',
+    helps:'Spoons, pens, toothbrushes',
+    how:'Slip-on sleeves in three thicknesses. The printed circles on the template show which one the hand can hold comfortably.',
+    spec:[['Diameters','20 · 28 · 36 mm'],['Fits','Spoon, pen, toothbrush'],['Fitting','Slips on']],
+    home:{ obj:'Spoon, pen & brush', line:'Each sleeve is chosen with the printed circles, so it suits the hand that holds it.' },
+    dims:function(s){ return 'Sleeves Ø ' + r(20*s) + ' · ' + r(28*s) + ' · ' + r(36*s) + ' mm'; } }
+];
+function r(v){ return Math.round(v); }
+
+/* =========================================================
+   Generic UI: nav, menu, reveals, chips, grid
+   ========================================================= */
+var nav = $('#nav'), menuBtn = $('#menuBtn');
+function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 24); }
+window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+menuBtn.addEventListener('click', function () {
+  var open = !nav.classList.contains('open');
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+$$('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.focus(); } });
+
+// active link highlighting
+var secIds = ['kit','fitting','design','impact'];
+if ('IntersectionObserver' in window) {
+  var linkObs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var a = $('.nav-links a[href="#' + e.target.id + '"]');
+      if (a) a.setAttribute('aria-current', e.isIntersecting ? 'true' : 'false');
+    });
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  secIds.forEach(function (id) { var el = document.getElementById(id); if (el) linkObs.observe(el); });
+}
+
+function observeReveals(root) {
+  var els = $$('.reveal:not(.in)', root);
+  if (!('IntersectionObserver' in window) || RM) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { rootMargin:'0px 0px -8% 0px', threshold:.08 });
+  els.forEach(function (e) { obs.observe(e); });
+}
+
+// chips
+var chipsEl = $('#chips');
+PRODUCTS.forEach(function (p, i) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.setAttribute('role','radio');
+  b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+  b.tabIndex = i === 0 ? 0 : -1; b.dataset.i = i;
+  b.innerHTML = '<span class="thumb"><span class="ph"></span></span><span class="chip-label">' + p.name + '</span>';
+  chipsEl.appendChild(b);
+});
+// fitting pills
+var pillsEl = $('#fitPills');
+PRODUCTS.forEach(function (p, i) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('role','radio'); b.dataset.i = i;
+  b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+  b.tabIndex = i === 0 ? 0 : -1; b.textContent = p.short;
+  pillsEl.appendChild(b);
+});
+// homes grid
+var homesEl = $('#homesGrid');
+PRODUCTS.forEach(function (p, i) {
+  var a = document.createElement('article');
+  a.className = 'home reveal'; a.style.setProperty('--d', (i % 3) * .08 + 's');
+  a.innerHTML =
+    '<div class="pair">' +
+      '<figure><div class="img" data-thumb="bare-' + i + '"><span class="ph"></span></div><figcaption>The object</figcaption></figure>' +
+      '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+      '<figure><div class="img" data-thumb="aid-' + i + '"><span class="ph"></span></div><figcaption>With SAHAJ</figcaption></figure>' +
+    '</div>' +
+    '<div class="home-body"><h3>' + p.name + '</h3><p>' + p.home.line + '</p></div>';
+  homesEl.appendChild(a);
+});
+
+// roving tabindex radio groups
+function radioGroup(el, onPick) {
+  var items = function () { return $$('[role=radio]', el); };
+  function pick(i, focus) {
+    items().forEach(function (b, j) { b.setAttribute('aria-checked', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+    if (focus) items()[i].focus();
+    onPick(i);
+  }
+  el.addEventListener('click', function (e) { var b = e.target.closest('[role=radio]'); if (b) pick(+b.dataset.i, false); });
+  el.addEventListener('keydown', function (e) {
+    var list = items(), cur = list.indexOf(document.activeElement); if (cur < 0) return;
+    var n = list.length, next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % n;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (cur - 1 + n) % n;
+    else if (e.key === 'Home') next = 0; else if (e.key === 'End') next = n - 1;
+    if (next !== null) { e.preventDefault(); pick(next, true); }
+  });
+  return { set:function (i) { items().forEach(function (b, j) { b.setAttribute('aria-checked', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; }); } };
+}
+
+/* =========================================================
+   Kit panel text
+   ========================================================= */
+function renderPanel(i, animate) {
+  var p = PRODUCTS[i];
+  var fill = function () {
+    $('#kitCount').innerHTML = '<b>0' + (i + 1) + '</b> / 06';
+    $('#kitName').textContent = p.name;
+    $('#kitHelps').textContent = p.helps;
+    $('#kitHow').textContent = p.how;
+    $('#kitSpec').innerHTML = p.spec.map(function (s) { return '<li><span>' + s[0] + '</span><span>' + s[1] + '</span></li>'; }).join('');
+  };
+  var els = $$('.kit-panel .fadeable');
+  if (!animate || RM) { fill(); return; }
+  els.forEach(function (e) { e.classList.add('swap-out'); });
+  setTimeout(function () { fill(); els.forEach(function (e, k) { setTimeout(function () { e.classList.remove('swap-out'); }, k * 40); }); }, 260);
+}
+renderPanel(0, false);
+
+/* =========================================================
+   Fitting: sliders + template SVG
+   ========================================================= */
+var SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, parent) {
+  var e = document.createElementNS(SVGNS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function sizeFrom(W, L) {
+  var w = (W - 60) / 40, l = (L - 55) / 30;
+  var score = .6 * w + .4 * l;
+  var s = .85 + .3 * score;
+  var label = score < 1 / 3 ? 'S' : score < 2 / 3 ? 'M' : 'L';
+  return { s:s, label:label };
+}
+var SIZE_NAMES = { S:'Small', M:'Medium', L:'Large' };
+function drawTemplate(W, L) {
+  var shapes = $('#handShapes'); shapes.innerHTML = '';
+  var meas = $('#measures'); meas.innerHTML = '';
+  var S = .9, cx = 96;
+  var palmW = W * S, palmH = W * S * 1.02, palmTop = 122, palmX = cx - palmW / 2;
+  var gap = palmW * .018, fw = (palmW - gap * 5) / 4;
+  var lens = [L, L * 1.1, L * 1.03, L * .82].map(function (v) { return v * S; });
+  var drops = [3, 0, 1.5, 9];
+  var idxX = 0;
+  for (var i = 0; i < 4; i++) {
+    var x = palmX + gap + i * (fw + gap);
+    var top = palmTop + drops[i] - lens[i];
+    if (i === 0) idxX = x;
+    svgEl('rect', { x:x.toFixed(2), y:top.toFixed(2), width:fw.toFixed(2), height:(lens[i] + fw * 1.2).toFixed(2), rx:(fw / 2).toFixed(2) }, shapes);
+  }
+  svgEl('rect', { x:palmX.toFixed(2), y:palmTop.toFixed(2), width:palmW.toFixed(2), height:palmH.toFixed(2), rx:(palmW * .2).toFixed(2) }, shapes);
+  var wristW = palmW * .7;
+  svgEl('rect', { x:(cx - wristW / 2).toFixed(2), y:(palmTop + palmH - 14).toFixed(2), width:wristW.toFixed(2), height:'40', rx:'8' }, shapes);
+  var tw = fw * 1.12, th = L * .78 * S + tw, bx = palmX + tw * .55, by = palmTop + palmH * .62;
+  svgEl('rect', { x:(bx - tw / 2).toFixed(2), y:(by - th).toFixed(2), width:tw.toFixed(2), height:th.toFixed(2), rx:(tw / 2).toFixed(2), transform:'rotate(-36 ' + bx.toFixed(2) + ' ' + by.toFixed(2) + ')' }, shapes);
+
+  var ink = '#1C2541', acc = '#C8553D';
+  // knuckle width line
+  var ky = palmTop + 12;
+  svgEl('path', { d:'M' + palmX.toFixed(2) + ' ' + ky + 'H' + (palmX + palmW).toFixed(2), stroke:acc, 'stroke-width':'.9', 'stroke-dasharray':'2 1.6' }, meas);
+  svgEl('path', { d:'M' + palmX.toFixed(2) + ' ' + (ky - 4) + 'v8M' + (palmX + palmW).toFixed(2) + ' ' + (ky - 4) + 'v8', stroke:acc, 'stroke-width':'.9' }, meas);
+  var t1 = svgEl('text', { x:cx, y:ky + 12, 'text-anchor':'middle', 'font-size':'4.4', fill:ink, 'font-weight':'600' }, meas); t1.textContent = 'Hand width';
+  var t2 = svgEl('text', { x:cx, y:ky + 18.5, 'text-anchor':'middle', 'font-size':'4.4', fill:'#4A5068' }, meas); t2.textContent = W + ' mm';
+  // index finger line
+  var fx = idxX - 5, fy0 = palmTop + drops[0], fy1 = fy0 - lens[0];
+  svgEl('path', { d:'M' + fx.toFixed(2) + ' ' + fy0.toFixed(2) + 'V' + fy1.toFixed(2), stroke:acc, 'stroke-width':'.9', 'stroke-dasharray':'2 1.6' }, meas);
+  svgEl('path', { d:'M' + (fx - 3).toFixed(2) + ' ' + fy0.toFixed(2) + 'h6M' + (fx - 3).toFixed(2) + ' ' + fy1.toFixed(2) + 'h6', stroke:acc, 'stroke-width':'.9' }, meas);
+  var my = (fy0 + fy1) / 2, tx = fx - 4.5;
+  var t3 = svgEl('text', { x:tx.toFixed(2), y:my.toFixed(2), 'text-anchor':'middle', 'font-size':'4.4', fill:ink, 'font-weight':'600', transform:'rotate(-90 ' + tx.toFixed(2) + ' ' + my.toFixed(2) + ')' }, meas);
+  t3.textContent = 'Index finger · ' + L + ' mm';
+}
+function drawCircles() {
+  var g = $('#circles');
+  var ds = [20, 28, 36], ys = [70, 118, 176];
+  var lab = svgEl('text', { x:182, y:48, 'text-anchor':'middle', 'font-size':'4', fill:'#1C2541', 'font-weight':'600', 'letter-spacing':'.4' }, g); lab.textContent = 'GRIP CIRCLES';
+  ds.forEach(function (d, i) {
+    svgEl('circle', { cx:182, cy:ys[i], r:(d / 2 * .9).toFixed(2), fill:'rgba(232,163,61,.18)', stroke:'#1C2541', 'stroke-width':'.7' }, g);
+    var t = svgEl('text', { x:182, y:ys[i] + d / 2 * .9 + 7, 'text-anchor':'middle', 'font-size':'4', fill:'#4A5068' }, g); t.textContent = 'Ø ' + d + ' mm';
+  });
+  var hint = svgEl('text', { x:182, y:214, 'text-anchor':'middle', 'font-size':'3.4', fill:'#4A5068' }, g); hint.textContent = 'Which can you';
+  var hint2 = svgEl('text', { x:182, y:219, 'text-anchor':'middle', 'font-size':'3.4', fill:'#4A5068' }, g); hint2.textContent = 'hold comfortably?';
+}
+drawCircles();
+
+var fitState = { W:80, L:70, s:1, label:'M', idx:0 };
+var onSizeChange = null;
+function setRangeFill(input) {
+  var p = (input.value - input.min) / (input.max - input.min) * 100;
+  input.style.setProperty('--p', p + '%');
+}
+function updateFit() {
+  var W = +$('#handW').value, L = +$('#fingerL').value;
+  var res = sizeFrom(W, L);
+  fitState.W = W; fitState.L = L; fitState.s = res.s; fitState.label = res.label;
+  $('#handWOut').innerHTML = W + '<small>mm</small>';
+  $('#fingerLOut').innerHTML = L + '<small>mm</small>';
+  $('#handW').setAttribute('aria-valuetext', W + ' millimetres');
+  $('#fingerL').setAttribute('aria-valuetext', L + ' millimetres');
+  $('#sizeBig').textContent = res.label;
+  $('#badgeSize').textContent = res.label;
+  $('#sizeName').textContent = SIZE_NAMES[res.label] + ' (' + res.label + ')';
+  $('#sizeDims').textContent = PRODUCTS[fitState.idx].dims(res.s);
+  setRangeFill($('#handW')); setRangeFill($('#fingerL'));
+  drawTemplate(W, L);
+  if (onSizeChange) onSizeChange(res.s);
+}
+$('#handW').addEventListener('input', updateFit);
+$('#fingerL').addEventListener('input', updateFit);
+updateFit();
+
+observeReveals(document);
+
+/* =========================================================
+   Loader
+   ========================================================= */
+var loaderStart = performance.now();
+var loaderEl = $('#loader');
+function hideLoader(cb) {
+  var minT = RM ? 250 : 1900;
+  var wait = Math.max(0, minT - (performance.now() - loaderStart));
+  setTimeout(function () { loaderEl.classList.add('done'); if (cb) setTimeout(cb, RM ? 0 : 350); }, wait);
+}
+
+/* =========================================================
+   3D
+   ========================================================= */
+function webglOK() {
+  try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
+  catch (e) { return false; }
+}
+if (typeof THREE === 'undefined' || !webglOK()) {
+  document.documentElement.classList.add('no-3d');
+  hideLoader();
+  return;
+}
+
+var MM = .01;
+var UP = new THREE.Vector3(0, 1, 0);
+function col(h) { return new THREE.Color(h).convertSRGBToLinear(); }
+function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function seg(a, s, e) { return clamp01((a - s) / (e - s)); }
+function smooth(t) { return t * t * (3 - 2 * t); }
+function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+function easeIn(t) { return t * t * t; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function now() { return performance.now() / 1000; }
+
+/* ---------- Tweens ---------- */
+var Tweens = {
+  list: [],
+  add: function (o) { o.t = -(o.delay || 0); if (RM) { o.dur = 0; o.t = 0; } this.list.push(o); return o; },
+  kill: function (tag) { this.list.forEach(function (o) { if (o.tag === tag) o.killed = true; }); this.list = this.list.filter(function (o) { return !o.killed; }); },
+  active: function () { return this.list.length > 0; },
+  update: function (dt) {
+    var snap = this.list.slice();
+    for (var i = 0; i < snap.length; i++) {
+      var o = snap[i]; if (o.killed) continue;
+      o.t += dt;
+      if (o.t < 0) continue;
+      var k = o.dur > 0 ? clamp01(o.t / o.dur) : 1;
+      o.update((o.ease || easeIO)(k));
+      if (k >= 1) o.finished = true;
+    }
+    this.list = this.list.filter(function (o) { return !o.finished && !o.killed; });
+    for (i = 0; i < snap.length; i++) { o = snap[i]; if (o.finished && !o.killed && !o.doneCalled) { o.doneCalled = true; if (o.done) o.done(); } }
+  }
+};
+
+/* ---------- Procedural textures ---------- */
+function canvasTex(w, h, draw) { var c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
+function woodTexture(base, darkRGB) {
+  var c = canvasTex(512, 512, function (x, w, h) {
+    x.fillStyle = base; x.fillRect(0, 0, w, h);
+    var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (var i = 0; i < 150; i++) {
+      var x0 = rnd() * w, a = .035 + rnd() * .12;
+      x.strokeStyle = 'rgba(' + darkRGB + ',' + a + ')'; x.lineWidth = .6 + rnd() * 2.6;
+      x.beginPath();
+      for (var y = 0; y <= h; y += 16) {
+        var xx = x0 + Math.sin(y * .011 + i) * 7 + Math.sin(y * .047 + i * 3) * 1.6;
+        if (y === 0) x.moveTo(xx, y); else x.lineTo(xx, y);
+      }
+      x.stroke();
+    }
+  });
+  var t = new THREE.CanvasTexture(c);
+  t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 190, 1 / 190); t.anisotropy = 4;
+  return t;
+}
+function blobTexture() {
+  var c = canvasTex(256, 256, function (x) {
+    var g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(28,37,65,.42)'); g.addColorStop(.42, 'rgba(28,37,65,.16)'); g.addColorStop(1, 'rgba(28,37,65,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  });
+  var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+var TEX = { wood: woodTexture('#9A6643', '58,32,16'), woodDark: woodTexture('#74482C', '40,20,8'), blob: blobTexture() };
+
+/* ---------- Materials (one set per model, so models can fade independently) ---------- */
+function makeMats() {
+  var all = [];
+  function P(o, flags) {
+    var m = new THREE.MeshPhysicalMaterial(o);
+    m.userData.baseOpacity = m.opacity; m.userData.baseTransparent = m.transparent;
+    if (flags) for (var k in flags) m.userData[k] = flags[k];
+    all.push(m); return m;
+  }
+  function B(o, flags) {
+    var m = new THREE.MeshBasicMaterial(o);
+    m.userData.baseOpacity = m.opacity; m.userData.baseTransparent = m.transparent;
+    if (flags) for (var k in flags) m.userData[k] = flags[k];
+    all.push(m); return m;
+  }
+  var M = {
+    // albedo is deepened so that, after studio lighting and tone mapping, it reads as brand marigold #E8A33D on screen
+    aid: P({ color:col('#D9871E'), roughness:.55, metalness:0, clearcoat:.25, clearcoatRoughness:.5, envMapIntensity:.45 }, { aid:true }),
+    steel: P({ color:col('#B9BEC4'), metalness:1, roughness:.35 }),
+    steelDS: P({ color:col('#B9BEC4'), metalness:1, roughness:.3, side:THREE.DoubleSide }),
+    chrome: P({ color:col('#D6DADF'), metalness:1, roughness:.16 }),
+    knob: P({ color:col('#15161A'), roughness:.36, clearcoat:.8, clearcoatRoughness:.2 }),
+    glass: P({ color:col('#0E0F13'), roughness:.1, clearcoat:1, clearcoatRoughness:.04 }),
+    brass: P({ color:col('#C39A48'), metalness:1, roughness:.3 }),
+    enamel: P({ color:col('#26272B'), roughness:.5, clearcoat:.4 }),
+    wood: P({ map:TEX.wood, roughness:.62, clearcoat:.15, clearcoatRoughness:.6 }),
+    woodDark: P({ map:TEX.woodDark, roughness:.62, clearcoat:.15, clearcoatRoughness:.6 }),
+    foil: P({ color:col('#D3D7DC'), metalness:1, roughness:.25, side:THREE.DoubleSide }),
+    blister: P({ color:col('#FFFFFF'), roughness:.05, transparent:true, opacity:.3, clearcoat:1, depthWrite:false }),
+    tablet: P({ color:col('#F5F2EA'), roughness:.65 }),
+    tea: P({ color:col('#8E5A31'), roughness:.12, clearcoat:.8 }),
+    white: P({ color:col('#F1EEE8'), roughness:.42, clearcoat:.4 }),
+    indigo: P({ color:col('#1C2541'), roughness:.38, clearcoat:.5 }),
+    bristle: P({ color:col('#CFE0EE'), roughness:.7 }),
+    dark: P({ color:col('#0D0E12'), roughness:.7 }),
+    blob: B({ map:TEX.blob, transparent:true, depthWrite:false }),
+    flame: B({ color:col('#3D8CFF'), transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }, { dynamic:true }),
+    flameCore: B({ color:col('#CFE6FF'), transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }, { dynamic:true }),
+    steam: B({ color:col('#FFFFFF'), transparent:true, opacity:0, depthWrite:false }, { dynamic:true })
+  };
+  M._all = all;
+  return M;
+}
+
+/* ---------- Geometry helpers ---------- */
+function V2(x, y) { return new THREE.Vector2(x, y); }
+function mesh(geo, mat, noShadow) { var m = new THREE.Mesh(geo, mat); m.castShadow = !noShadow; m.receiveShadow = !noShadow; return m; }
+function rrShape(w, h, r) {
+  var s = new THREE.Shape(), x = -w / 2, y = -h / 2; r = Math.max(.05, Math.min(r, w / 2, h / 2));
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+// RoundedBox made from an extruded rounded-rect shape with a bevel
+function rbox(w, h, d, r, b) {
+  if (b === undefined) b = Math.min(1.5, d / 4, r);
+  var s = rrShape(w - 2 * b, h - 2 * b, Math.max(.05, r - b));
+  var g = new THREE.ExtrudeGeometry(s, { depth:Math.max(.01, d - 2 * b), bevelEnabled:b > 0, bevelThickness:b, bevelSize:b, bevelSegments:4, curveSegments:10 });
+  g.center();
+  return g;
+}
+function lathe(pts, segs, axisZ) {
+  var g = new THREE.LatheGeometry(pts.map(function (p) { return V2(p[0], p[1]); }), segs || 64);
+  if (axisZ) g.rotateX(Math.PI / 2);
+  return g;
+}
+// shallow concave dish facing +y, rim at y = 0
+function dishGeo(rad, depth) {
+  var pts = [];
+  for (var i = 0; i <= 12; i++) { var rr = rad * (1 - i / 12); pts.push([rr, -depth * (1 - (rr / rad) * (rr / rad))]); }
+  return lathe(pts, 40);
+}
+function addBlob(model, w, d, x, z) {
+  var b = new THREE.Mesh(new THREE.PlaneGeometry(w, d), model.M.blob);
+  b.rotation.x = -Math.PI / 2; b.position.set(x || 0, .4, z || 0); b.renderOrder = -1;
+  model.root.add(b);
+}
+function applyAlpha(m) {
+  var all = m.M._all;
+  for (var i = 0; i < all.length; i++) {
+    var mat = all[i]; if (mat.userData.dynamic) continue;
+    var a = m.fade * (mat.userData.aid ? m.aidAlpha : 1);
+    mat.opacity = mat.userData.baseOpacity * a;
+    var tr = a < .999 || mat.userData.baseTransparent;
+    if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
+  }
+  if (m.aid) m.aid.visible = m.aidAlpha > .001;
+  m.root.visible = m.fade > .001;
+}
+function newModel() {
+  var M = makeMats();
+  var root = new THREE.Group();
+  return { M:M, root:root, fade:1, aidAlpha:1, hotspots:[], size:1, a:0 };
+}
+function finalize(m) {
+  m.root.scale.setScalar(MM);
+  m.setFade = function (a) { m.fade = a; applyAlpha(m); };
+  m.setFade(1);
+  return m;
+}
+
+/* =========================================================
+   MODEL 1 · Gas-knob lever (hero product)
+   ========================================================= */
+function buildGas() {
+  var m = newModel(), M = m.M, root = m.root;
+  var body = mesh(rbox(300, 80, 240, 16, 3), M.steel); body.position.set(0, 40, -120); root.add(body);
+  var top = mesh(rbox(306, 6, 246, 18, 2), M.glass); top.position.set(0, 83, -120); root.add(top);
+  var trim = mesh(rbox(290, 2.4, 2, 1, .5), M.chrome); trim.position.set(0, 72, .8); root.add(trim);
+  // burner
+  var burner = new THREE.Group(); burner.position.set(40, 86, -118); root.add(burner);
+  var tray = mesh(new THREE.CylinderGeometry(56, 58, 2, 72), M.steel); tray.position.y = 1; burner.add(tray);
+  var ring1 = mesh(new THREE.CylinderGeometry(36, 39, 9, 72), M.brass); ring1.position.y = 6.5; burner.add(ring1);
+  var capB = mesh(new THREE.CylinderGeometry(26, 29, 5, 72), M.enamel); capB.position.y = 13.5; burner.add(capB);
+  var pr = mesh(new THREE.TorusGeometry(84, 3, 12, 120), M.enamel); pr.rotation.x = Math.PI / 2; pr.position.y = 4; burner.add(pr);
+  for (var i = 0; i < 4; i++) {
+    var g = new THREE.Group(); g.rotation.y = -(i * Math.PI / 2 + Math.PI / 4); burner.add(g);
+    var bar = mesh(rbox(46, 7, 7, 2, 1), M.enamel); bar.position.set(62, 26, 0); g.add(bar);
+    var leg = mesh(rbox(7, 24, 7, 2, 1), M.enamel); leg.position.set(84, 15, 0); g.add(leg);
+  }
+  // flame ring
+  var flame = new THREE.Group(); flame.position.y = 12; burner.add(flame);
+  var coneG = new THREE.ConeGeometry(2.7, 15, 10, 1, true); coneG.translate(0, 7.5, 0);
+  var coreG = new THREE.ConeGeometry(1.5, 7, 8, 1, true); coreG.translate(0, 3.5, 0);
+  var cones = [], N = 32, q = new THREE.Quaternion();
+  for (i = 0; i < N; i++) {
+    var a = i / N * Math.PI * 2;
+    var dir = new THREE.Vector3(Math.cos(a) * .55, 1, Math.sin(a) * .55).normalize();
+    q.setFromUnitVectors(UP, dir);
+    var c = new THREE.Mesh(coneG, M.flame); c.position.set(Math.cos(a) * 30, 0, Math.sin(a) * 30); c.quaternion.copy(q); flame.add(c); cones.push(c);
+    var k = new THREE.Mesh(coreG, M.flameCore); k.position.copy(c.position); k.quaternion.copy(q); flame.add(k); cones.push(k);
+  }
+  var glow = new THREE.Mesh(new THREE.TorusGeometry(30, 2.4, 8, 72), M.flame); glow.rotation.x = Math.PI / 2; flame.add(glow);
+  var light = new THREE.PointLight(0x5aa0ff, 0, 2.4, 2); light.position.set(0, 24, 0); burner.add(light);
+  flame.visible = false;
+  // knob
+  var kx = -62, ky = 40;
+  var bezel = mesh(new THREE.TorusGeometry(25, 1.6, 12, 72), M.chrome); bezel.position.set(kx, ky, .6); root.add(bezel);
+  var offDot = mesh(new THREE.CylinderGeometry(1.6, 1.6, 1, 16).rotateX(Math.PI / 2), M.dark); offDot.position.set(kx, ky + 32, .5); root.add(offDot);
+  var onBar = mesh(rbox(6, 2.4, 1, 1, .2), M.dark); onBar.position.set(kx - 33, ky, .5); root.add(onBar);
+  var knob = new THREE.Group(); knob.position.set(kx, ky, 0); root.add(knob);
+  knob.add(mesh(lathe([[0, 0], [19, 0], [20, 1.2], [20, 18.6], [18.8, 20], [0, 20]], 64, true), M.knob));
+  var ridge = mesh(rbox(8, 34, 7, 3, 1.2), M.knob); ridge.position.set(0, 0, 22.5); knob.add(ridge);
+  // SAHAJ aid: cap (3 mm wall, open back) + 70 mm lever with thumb dish
+  var aid = new THREE.Group(); knob.add(aid); m.aid = aid;
+  var cap = mesh(lathe([[0, 26.5], [20.3, 26.5], [20.3, 5], [20.8, 4], [22.8, 4], [23.3, 5], [23.3, 27.5], [23, 28.8], [21.3, 29.5], [0, 29.5]], 72, true), M.aid);
+  aid.add(cap);
+  var arm = new THREE.Group(); aid.add(arm);
+  var s = new THREE.Shape(); s.moveTo(-7.8, 0); s.lineTo(-7.8, 61); s.absarc(0, 61, 7.8, Math.PI, 0, true); s.lineTo(7.8, 0); s.lineTo(-7.8, 0);
+  var hole = new THREE.Path(); hole.absarc(0, 58, 5.6, 0, Math.PI * 2, true); s.holes.push(hole);
+  var armM = mesh(new THREE.ExtrudeGeometry(s, { depth:5, bevelEnabled:true, bevelThickness:1.2, bevelSize:1.2, bevelSegments:4, curveSegments:28 }), M.aid);
+  armM.position.z = 23.3; arm.add(armM);
+  var dish = mesh(dishGeo(6.2, 2.4).rotateX(Math.PI / 2), M.aid); dish.position.set(0, 58, 29.5); arm.add(dish);
+  addBlob(m, 380, 330, 0, -110);
+
+  m.hotspots = [
+    { obj:arm, p:[0, 60, 32], title:'Thumb dish', text:'A shallow dish at the tip guides the palm, so the knob turns with a push instead of a pinch.' },
+    { obj:aid, p:[17, -17, 29], title:'Push-and-turn still works', text:'The cap slips over the knob with a 3 mm wall. Press it and the knob still pushes in to light the stove.' },
+    { obj:arm, p:[-9, 32, 29], title:'Short and snag-free', text:'A 70 mm arm, 18 mm wide, with a rounded end. Designed to stay clear of the flame and not catch a dupatta or sleeve.' }
+  ];
+  m.view = { theta:-.42, phi:1.1, radius:6.4, target:[-.22, .5, -.62] };
+  m.actionDur = 2.8;
+  m.setAid = function (p) {
+    var e = easeIO(p);
+    aid.position.z = 80 * (1 - e); aid.rotation.z = -.6 * (1 - e);
+    m.aidAlpha = clamp01(p * 2.2); applyAlpha(m);
+  };
+  m.flameT = 0;
+  m.setAction = function (a) {
+    m.a = a;
+    var push = smooth(seg(a, 0, .14)) * (1 - smooth(seg(a, .8, .96)));
+    var turn = easeIO(seg(a, .12, .78));
+    knob.rotation.z = turn * Math.PI / 2;
+    knob.position.z = -3.5 * push;
+    m.flameT = smooth(seg(a, .5, .88));
+  };
+  m.tick = function (t) {
+    var f = m.flameT * m.fade;
+    flame.visible = f > .005;
+    if (!flame.visible) { light.intensity = 0; return false; }
+    for (var i = 0; i < cones.length; i++) {
+      var fl = RM ? 1 : .84 + .16 * Math.sin(t * 17 + i * 2.3) + .06 * Math.sin(t * 31 + i);
+      cones[i].scale.set(1, Math.max(.001, m.flameT * fl), 1);
+    }
+    M.flame.opacity = .78 * f; M.flameCore.opacity = .5 * f;
+    light.intensity = 1.4 * f;
+    return true;
+  };
+  m.setSize = function (sz) { m.size = sz; arm.scale.set(sz, sz, 1); };
+  return finalize(m);
+}
+
+/* =========================================================
+   MODEL 2 · Tumbler handle
+   ========================================================= */
+function buildTumbler() {
+  var m = newModel(), M = m.M, root = m.root;
+  var content = new THREE.Group(); root.add(content);
+  var tumbler = mesh(lathe([[0, 0], [27.5, 0], [29.6, .5], [30.2, 2.2], [36, 97], [35.1, 97.8], [34.6, 96.8], [28.8, 3.6], [0, 3.6]], 96), M.steel);
+  content.add(tumbler);
+  var rim = mesh(new THREE.TorusGeometry(35.6, 1.9, 14, 120).rotateX(Math.PI / 2), M.chrome); rim.position.y = 97.6; content.add(rim);
+  var groove = mesh(new THREE.TorusGeometry(30.75, .5, 8, 96).rotateX(Math.PI / 2), M.chrome); groove.position.y = 10; content.add(groove);
+  var tea = mesh(new THREE.CircleGeometry(33.3, 64).rotateX(-Math.PI / 2), M.tea); tea.position.y = 80; content.add(tea);
+  // steam
+  var steam = new THREE.Group(); steam.position.y = 84; content.add(steam);
+  var wisps = [];
+  for (var i = 0; i < 3; i++) {
+    var pts = [];
+    for (var j = 0; j <= 8; j++) pts.push(new THREE.Vector3(Math.sin(j * .9 + i * 2) * 6 + (i - 1) * 10, j * 8, Math.cos(j * .7 + i) * 5));
+    var w = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 1.4, 8, false), M.steam);
+    steam.add(w); wisps.push(w);
+  }
+  function rOut(y) { return 30.2 + 5.8 * (y - 2.2) / 94.8; }
+  // aid
+  var aid = new THREE.Group(); content.add(aid); m.aid = aid;
+  var gap = 5, tube = 2.4, y1 = 30, y2 = 72;
+  var R1 = rOut(y1) + gap + tube, R2 = rOut(y2) + gap + tube;
+  var open = 145 * Math.PI / 180;
+  [[R1, y1], [R2, y2]].forEach(function (rr) {
+    var R = rr[0], y = rr[1];
+    var g = new THREE.TorusGeometry(R, tube, 14, 120, Math.PI * 2 * 290 / 360);
+    g.rotateX(Math.PI / 2); g.rotateY(open); g.scale(1, 2.5, 1);
+    var ring = mesh(g, M.aid); ring.position.y = y; aid.add(ring);
+    [open, -open].forEach(function (ph) {
+      var e = mesh(new THREE.SphereGeometry(tube, 16, 12).scale(1, 2.5, 1), M.aid);
+      e.position.set(R * Math.cos(ph), y, R * Math.sin(ph)); aid.add(e);
+    });
+    var rin = rOut(y);
+    [60, -60, 120, -120].forEach(function (deg) {
+      var ph = deg * Math.PI / 180, len = R - tube - rin + 1.2;
+      var pad = mesh(new THREE.CylinderGeometry(2.6, 2.6, len, 16).rotateZ(Math.PI / 2), M.aid);
+      var rm = (rin + R - tube) / 2;
+      pad.position.set(rm * Math.cos(ph), y, rm * Math.sin(ph)); pad.rotation.y = -ph; aid.add(pad);
+    });
+  });
+  var spine = mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(R1 + 1.5, y1, 0), new THREE.Vector3(R2 + 1.5, y2, 0)), 4, 4.2, 16), M.aid);
+  aid.add(spine);
+  var hx = 42, hy = 51;
+  var handle = new THREE.Group(); handle.position.set(hx, hy, 0); aid.add(handle);
+  var curve = new THREE.CatmullRomCurve3([
+    [R2 + 1.5, 70], [56, 79], [70, 72], [75, 55], [73, 36], [60, 25], [R1 + 1.5, 31]
+  ].map(function (p) { return new THREE.Vector3(p[0] - hx, p[1] - hy, 0); }));
+  handle.add(mesh(new THREE.TubeGeometry(curve, 120, 5.2, 18, false), M.aid));
+  for (var t = .34; t <= .66; t += .04) {
+    var rib = mesh(new THREE.TorusGeometry(5.6, 1.05, 8, 24), M.aid);
+    rib.position.copy(curve.getPointAt(t));
+    rib.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), curve.getTangentAt(t));
+    handle.add(rib);
+  }
+  addBlob(m, 210, 190, 20, 0);
+
+  m.hotspots = [
+    { obj:aid, p:[0, 72, 37], title:'An air gap', text:'The clip touches the tumbler only on small pads, leaving a 5 mm air gap, so fingers stay off the hot steel.' },
+    { obj:aid, p:[R1 * Math.cos(open), 30, R1 * Math.sin(open) + 3], title:'C-shaped clip', text:'Two open rings spring around a standard steel tumbler, then lift off for washing.' },
+    { obj:handle, p:[34, 4, 6], title:'Ribbed loop handle', text:'A full loop for the whole hand, with ribs that help a weak grip hold on.' }
+  ];
+  m.view = { theta:.4, phi:1.2, radius:3.6, target:[.14, .52, 0] };
+  m.actionDur = 3.4;
+  m.setAid = function (p) {
+    var e = easeIO(p);
+    aid.position.x = 110 * (1 - e); aid.rotation.y = .5 * (1 - e);
+    m.aidAlpha = clamp01(p * 2.2); applyAlpha(m);
+  };
+  m.setAction = function (a) {
+    m.a = a;
+    var lift = smooth(seg(a, 0, .28)) * (1 - smooth(seg(a, .72, 1)));
+    var tilt = smooth(seg(a, .24, .46)) * (1 - smooth(seg(a, .54, .76)));
+    content.position.y = 34 * lift; content.rotation.z = .26 * tilt;
+  };
+  m.tick = function (t) {
+    var o = .14 * m.fade;
+    M.steam.opacity = o;
+    if (RM) return false;
+    for (var i = 0; i < wisps.length; i++) {
+      wisps[i].rotation.y = t * .25 + i * 2.1;
+      wisps[i].scale.y = .9 + .15 * Math.sin(t * .9 + i);
+    }
+    return true;
+  };
+  m.setSize = function (sz) { m.size = sz; handle.scale.set(sz, sz, 1); };
+  return finalize(m);
+}
+
+/* =========================================================
+   MODEL 3 · Tablet popper
+   ========================================================= */
+function buildPopper() {
+  var m = newModel(), M = m.M, root = m.root;
+  var aid = new THREE.Group(); root.add(aid); m.aid = aid;
+  var base = mesh(rbox(116, 8, 98, 16, 2), M.aid); base.position.set(0, 4, 9); aid.add(base);
+  var trayRing = mesh(new THREE.TorusGeometry(13, 1, 10, 48).rotateX(Math.PI / 2), M.aid); trayRing.position.set(0, 8.4, 44); aid.add(trayRing);
+  var backRail = mesh(rbox(116, 12, 12, 3, 1), M.aid); backRail.position.set(0, 14, -25); aid.add(backRail);
+  [-35, 35].forEach(function (x) { var fr = mesh(rbox(46, 12, 12, 3, 1), M.aid); fr.position.set(x, 14, 25); aid.add(fr); });
+  var pillar = mesh(rbox(32, 26, 14, 4, 1.2), M.aid); pillar.position.set(0, 35.5, -25); aid.add(pillar);
+  var beam = mesh(rbox(32, 9, 58, 4.5, 1.5), M.aid); beam.position.set(0, 52, -4); aid.add(beam);
+  var domeG = new THREE.Group(); aid.add(domeG);
+  var rod = mesh(new THREE.CylinderGeometry(4, 4, 38, 20), M.aid); rod.position.y = 44; domeG.add(rod);
+  var pusher = mesh(new THREE.CylinderGeometry(6.5, 6.5, 3, 28), M.aid); pusher.position.y = 26.5; domeG.add(pusher);
+  var cap = new THREE.Group(); cap.position.y = 62; domeG.add(cap);
+  var dp = [[0, 0], [29, 0], [31, 1.5]];
+  for (var i = 1; i <= 14; i++) { var an = i / 14 * Math.PI / 2; dp.push([31 * Math.cos(an), 1.5 + 21 * Math.sin(an)]); }
+  dp[dp.length - 1][0] = 0;
+  cap.add(mesh(lathe(dp, 72), M.aid));
+  var capRing = mesh(new THREE.TorusGeometry(30.2, 1.2, 10, 72).rotateX(Math.PI / 2), M.aid); capRing.position.y = 5; cap.add(capRing);
+  // blister strip
+  var strip = new THREE.Group(); root.add(strip);
+  strip.add(mesh(new THREE.BoxGeometry(128, .6, 44), M.foil));
+  strip.children[0].position.y = 20.3;
+  var bubbleG = new THREE.SphereGeometry(8, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+  var tabletG = lathe([[0, 0], [5, 0], [6, .8], [6, 2.4], [5, 3.2], [0, 3.2]], 32);
+  var bubble0 = null;
+  [-48, -24, 0, 24, 48].forEach(function (x) {
+    var b = mesh(bubbleG, M.blister, true); b.position.set(x, 20.6, 0); b.scale.y = .55; strip.add(b);
+    if (x === 0) bubble0 = b;
+    else { var tb = mesh(tabletG, M.tablet); tb.position.set(x, 20.7, 0); strip.add(tb); }
+  });
+  var tablet = mesh(tabletG, M.tablet); root.add(tablet);
+  var flapPivot = new THREE.Group(); flapPivot.position.set(0, 20, -5.5); strip.add(flapPivot);
+  var flap = mesh(new THREE.CircleGeometry(5.5, 24).rotateX(-Math.PI / 2), M.foil, true); flap.position.z = 5.5; flapPivot.add(flap); flap.visible = false;
+  addBlob(m, 190, 170, 0, 8);
+
+  m.hotspots = [
+    { obj:cap, p:[0, 23, 0], title:'A dome for the palm', text:'Press down with the flat of the hand. No fingertip strength is needed.' },
+    { obj:aid, p:[-30, 22, -25], title:'Strip slot', text:'The blister strip slides under the bridge, so the dome lines up over one tablet at a time.' },
+    { obj:aid, p:[0, 12, 46], title:'Catch tray', text:'The tablet rolls forward into a tray instead of onto the floor.' }
+  ];
+  m.view = { theta:.62, phi:1.0, radius:3.3, target:[0, .3, .08] };
+  m.actionDur = 3.2;
+  var stripY = 0, tabletState = { y:22.3, z:0, rot:0 };
+  function placeTablet() { tablet.position.set(0, stripY + tabletState.y, tabletState.z); tablet.rotation.x = tabletState.rot; }
+  m.setAid = function (p) {
+    var e = easeIO(p);
+    aid.position.y = 110 * (1 - e);
+    stripY = -20 * (1 - e); strip.position.y = stripY;
+    m.aidAlpha = clamp01(p * 2.2); applyAlpha(m);
+    placeTablet();
+  };
+  m.setAction = function (a) {
+    m.a = a;
+    var press = smooth(seg(a, 0, .26)) * (1 - smooth(seg(a, .58, .82)));
+    var push = smooth(seg(a, .04, .26));
+    domeG.position.y = -8 * press;
+    bubble0.scale.y = .55 * (1 - .78 * push);
+    flap.visible = push > .3; flapPivot.rotation.x = 1.3 * push;
+    var fall = easeIn(seg(a, .26, .4)), slide = easeOut(seg(a, .4, .78));
+    if (a < .26) { tabletState.y = 22.3 - 5.5 * push; tabletState.z = 0; tabletState.rot = 0; }
+    else { tabletState.y = lerp(16.8, 9.6 - stripY, fall); tabletState.z = 44 * slide; tabletState.rot = slide * Math.PI * 1.5; }
+    placeTablet();
+  };
+  m.setSize = function (sz) { m.size = sz; cap.scale.set(sz, sz, sz); };
+  return finalize(m);
+}
+
+/* =========================================================
+   MODEL 4 · Tower-bolt lever
+   ========================================================= */
+function buildBolt() {
+  var m = newModel(), M = m.M, root = m.root;
+  var door = mesh(rbox(150, 196, 36, 3, 1.5), M.wood); door.position.set(-75, 98, -18); root.add(door);
+  var frame = mesh(rbox(66, 196, 50, 3, 1.5), M.woodDark); frame.position.set(39, 98, -25); root.add(frame);
+  var by = 112, bz = 8;
+  var plate = mesh(rbox(112, 34, 2.4, 5, .8), M.steel); plate.position.set(-63, by, 1.2); root.add(plate);
+  [[-114, 12], [-114, -12], [-12, 12], [-12, -12]].forEach(function (p) {
+    var sc = mesh(new THREE.CylinderGeometry(2.6, 2.6, 1.2, 20).rotateX(Math.PI / 2), M.chrome); sc.position.set(p[0], by + p[1], 2.8); root.add(sc);
+  });
+  [-100, -16].forEach(function (x) { var st = mesh(rbox(14, 22, 15, 3, 1), M.steel); st.position.set(x, by, bz); root.add(st); });
+  var kp = mesh(rbox(30, 34, 2.4, 5, .8), M.steel); kp.position.set(32, by, 1.2); root.add(kp);
+  var keeper = mesh(rbox(22, 22, 15, 3, 1), M.steel); keeper.position.set(32, by, bz); root.add(keeper);
+  [-40, -70].forEach(function (kx) {
+    [-7.5, 7.5].forEach(function (dx) { var n = mesh(rbox(4, 9, 6, 1, .5), M.steel); n.position.set(kx + dx, by - 15, 4); root.add(n); });
+  });
+  var rodG = new THREE.Group(); rodG.position.set(-40, by, bz); root.add(rodG);
+  rodG.add(mesh(new THREE.CylinderGeometry(5.5, 5.5, 140, 32).rotateZ(Math.PI / 2), M.chrome));
+  [-70, 70].forEach(function (x) { var e = mesh(new THREE.SphereGeometry(5.5, 24, 12).scale(.45, 1, 1), M.chrome); e.position.x = x; rodG.add(e); });
+  var stub = mesh(new THREE.CylinderGeometry(3.6, 3.6, 16, 20).rotateX(Math.PI / 2), M.chrome); stub.position.z = 13.5; rodG.add(stub);
+  var ball = mesh(new THREE.SphereGeometry(6, 24, 16), M.chrome); ball.position.z = 22; rodG.add(ball);
+  // aid: clip + 60 mm paddle
+  var aid = new THREE.Group(); rodG.add(aid); m.aid = aid;
+  var clip = mesh(rbox(18, 18, 18, 7, 2), M.aid); clip.position.z = 22; aid.add(clip);
+  var paddle = new THREE.Group(); paddle.position.z = 28; aid.add(paddle);
+  var ps = new THREE.Shape(); ps.moveTo(-9, 2); ps.quadraticCurveTo(-9, 0, -7, 0); ps.lineTo(7, 0); ps.quadraticCurveTo(9, 0, 9, 2);
+  ps.lineTo(9, 51); ps.absarc(0, 51, 9, 0, Math.PI, false); ps.lineTo(-9, 2);
+  var ph = new THREE.Path(); ph.absarc(0, 46, 5.6, 0, Math.PI * 2, true); ps.holes.push(ph);
+  var pg = new THREE.ExtrudeGeometry(ps, { depth:3.4, bevelEnabled:true, bevelThickness:1, bevelSize:1, bevelSegments:4, curveSegments:28 });
+  pg.rotateX(Math.PI / 2); pg.translate(0, 2.7, 0);
+  paddle.add(mesh(pg, M.aid));
+  var pdish = mesh(dishGeo(6.2, 1.8), M.aid); pdish.position.set(0, 2.7, 46); paddle.add(pdish);
+  addBlob(m, 300, 120, -40, 10);
+
+  m.hotspots = [
+    { obj:paddle, p:[0, 4, 56], title:'A 60 mm paddle', text:'Turns a fingertip pinch on a tiny knob into a push of the whole hand.' },
+    { obj:aid, p:[9, 9, 24], title:'Clips onto the knob', text:'Snaps over the bolt’s small knob. No screws, and no changes to the door.' },
+    { obj:root, p:[32, by + 14, 16], title:'Lift, slide, lower', text:'The same three moves as before, made with the palm instead of the fingertips.' }
+  ];
+  m.view = { theta:.5, phi:1.12, radius:5.0, target:[-.36, .98, .12] };
+  m.actionDur = 3.2;
+  var down = 60 * Math.PI / 180;
+  m.setAid = function (p) {
+    var e = easeIO(p);
+    aid.position.z = 90 * (1 - e);
+    m.aidAlpha = clamp01(p * 2.2); applyAlpha(m);
+  };
+  m.setAction = function (a) {
+    m.a = a;
+    var lift = smooth(seg(a, 0, .26)) * (1 - smooth(seg(a, .74, 1)));
+    var slide = easeIO(seg(a, .24, .76));
+    rodG.rotation.x = down * (1 - lift);
+    rodG.position.x = -40 - 30 * slide;
+  };
+  m.setSize = function (sz) { m.size = sz; paddle.scale.set(sz, 1, sz); };
+  return finalize(m);
+}
+
+/* =========================================================
+   MODEL 5 · Padlock-key turner
+   ========================================================= */
+function buildPadlock() {
+  var m = newModel(), M = m.M, root = m.root;
+  var lock = new THREE.Group(); lock.rotation.x = -Math.PI / 2; lock.position.y = 12; root.add(lock);
+  lock.add(mesh(rbox(58, 48, 24, 12, 3), M.brass));
+  var seam = mesh(rbox(58.6, 1.2, 24.6, 12, .3), M.brass); seam.position.y = 10; lock.add(seam);
+  var ks = new THREE.Shape(); ks.absarc(0, 2.4, 3.3, -.35, Math.PI + .35, false); ks.lineTo(-1.8, -6); ks.lineTo(1.8, -6); ks.lineTo(3.1, 1.3);
+  var kh = mesh(new THREE.ExtrudeGeometry(ks, { depth:.6, bevelEnabled:false, curveSegments:20 }), M.dark, true); kh.position.set(0, -6, 11.9); lock.add(kh);
+  [-16, 16].forEach(function (x) { var h = mesh(new THREE.CircleGeometry(4.8, 24).rotateX(-Math.PI / 2), M.dark, true); h.position.set(x, 24.05, 0); lock.add(h); });
+  // shackle (pivots on left leg)
+  var shackle = new THREE.Group(); shackle.position.set(-16, 0, 0); lock.add(shackle);
+  var sp = [];
+  for (var y = 12; y <= 36; y += 4) sp.push(new THREE.Vector3(0, y, 0));
+  for (var i = 1; i < 16; i++) { var an = Math.PI - i / 16 * Math.PI; sp.push(new THREE.Vector3(16 + 16 * Math.cos(an), 36 + 16 * Math.sin(an), 0)); }
+  for (y = 36; y >= 20; y -= 4) sp.push(new THREE.Vector3(32, y, 0));
+  shackle.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp, false, 'centripetal'), 96, 4.4, 18, false), M.chrome));
+  // key
+  var key = new THREE.Group(); key.position.set(0, -6, 12); lock.add(key);
+  key.add(mesh(new THREE.BoxGeometry(2.6, 7, 14).translate(0, 0, -7), M.steel));
+  key.add(mesh(new THREE.BoxGeometry(3.6, 6.4, 10).translate(0, 0, 5), M.steel));
+  var aid = new THREE.Group(); key.add(aid); m.aid = aid;
+  var hub = mesh(new THREE.CylinderGeometry(9, 10, 7, 32).rotateX(Math.PI / 2), M.aid); hub.position.z = 8; aid.add(hub);
+  var wings = new THREE.Group(); wings.position.z = 12; aid.add(wings);
+  var w = new THREE.Shape();
+  w.moveTo(-36, -16); w.quadraticCurveTo(-44, -16, -44, -8); w.lineTo(-44, 8); w.quadraticCurveTo(-44, 16, -36, 16);
+  w.bezierCurveTo(-20, 16, -12, 11, 0, 11); w.bezierCurveTo(12, 11, 20, 16, 36, 16);
+  w.quadraticCurveTo(44, 16, 44, 8); w.lineTo(44, -8); w.quadraticCurveTo(44, -16, 36, -16);
+  w.bezierCurveTo(20, -16, 12, -11, 0, -11); w.bezierCurveTo(-12, -11, -20, -16, -36, -16);
+  [-30, 30].forEach(function (x) { var h = new THREE.Path(); h.absarc(x, 0, 7, 0, Math.PI * 2, true); w.holes.push(h); });
+  wings.add(mesh(new THREE.ExtrudeGeometry(w, { depth:9, bevelEnabled:true, bevelThickness:2, bevelSize:2, bevelSegments:5, curveSegments:28 }), M.aid));
+  [-30, 30].forEach(function (x) { var d = mesh(dishGeo(7.6, 2.6).rotateX(Math.PI / 2), M.aid); d.position.set(x, 0, 11); wings.add(d); });
+  addBlob(m, 150, 150, 0, -6);
+
+  m.hotspots = [
+    { obj:wings, p:[42, 0, 13], title:'Wide wings', text:'An 88 mm span turns a fingertip twist into a turn of the whole hand.' },
+    { obj:aid, p:[0, 12, 22], title:'Key held inside', text:'The key sits inside the handle, so there is nothing small to pinch.' },
+    { obj:shackle, p:[16, 56, 0], title:'A quarter turn opens it', text:'Turn the handle and the shackle springs open, just as it would with the key alone.' }
+  ];
+  m.view = { theta:.85, phi:.95, radius:4.0, target:[0, .14, -.12] };
+  m.actionDur = 3.0;
+  m.setAid = function (p) {
+    var e = easeIO(p);
+    aid.position.z = 70 * (1 - e); aid.rotation.z = .8 * (1 - e);
+    m.aidAlpha = clamp01(p * 2.2); applyAlpha(m);
+  };
+  m.setAction = function (a) {
+    m.a = a;
+    key.rotation.z = -Math.PI / 2 * easeIO(seg(a, 0, .46));
+    shackle.position.y = 11 * easeOut(seg(a, .44, .62));
+    shackle.rotation.y = -1.2 * easeIO(seg(a, .6, 1));
+  };
+  m.setSize = function (sz) { m.size = sz; wings.scale.set(sz, sz, 1); };
+  return finalize(m);
+}
+
+/* =========================================================
+   MODEL 6 · Thick grips
+   ========================================================= */
+function sleeveGeo(d, len, holeR) {
+  var R = d / 2, pts = [[holeR, len], [holeR, 0], [R - 2.4, 0], [R - .5, .7], [R, 2.4]];
+  var n = 24;
+  for (var i = 1; i < n; i++) { var y = 2.4 + (len - 4.8) * i / n; pts.push([R - .55 * (.5 - .5 * Math.cos(i / n * Math.PI * 2 * 6)), y]); }
+  pts.push([R, len - 2.4], [R - .5, len - .7], [R - 2.4, len], [holeR, len]);
+  var g = lathe(pts, 48);
+  g.rotateZ(-Math.PI / 2);
+  return g;
+}
+function buildGrips() {
+  var m = newModel(), M = m.M, root = m.root;
+  var aid = new THREE.Group(); m.aid = aid;
+  var items = [];
+  // spoon
+  var spoon = new THREE.Group();
+  var ss = new THREE.Shape(); ss.moveTo(-86, -6.5); ss.lineTo(18, -3.6); ss.quadraticCurveTo(30, -3.6, 34, -8); ss.lineTo(34, 8);
+  ss.quadraticCurveTo(30, 3.6, 18, 3.6); ss.lineTo(-86, 6.5); ss.absarc(-86, 0, 6.5, Math.PI / 2, Math.PI * 1.5, false);
+  var stem = new THREE.ExtrudeGeometry(ss, { depth:2.2, bevelEnabled:true, bevelThickness:.5, bevelSize:.5, bevelSegments:2, curveSegments:16 });
+  stem.rotateX(-Math.PI / 2); stem.translate(0, -1.1, 0);
+  spoon.add(mesh(stem, M.steel));
+  var bowl = mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(25, 7.5, 17), M.steelDS); bowl.position.x = 57; spoon.add(bowl);
+  // toothbrush
+  var brush = new THREE.Group();
+  brush.add(mesh(new THREE.CylinderGeometry(4.6, 5.4, 150, 32).rotateZ(Math.PI / 2).translate(-15, 0, 0), M.white));
+  var head = mesh(rbox(30, 5, 12, 4, 1.2), M.white); head.position.set(70, 0, 0); brush.add(head);
+  var bristleG = new THREE.CylinderGeometry(1.1, 1.1, 9, 8);
+  for (var bx = 0; bx < 7; bx++) for (var bz = 0; bz < 3; bz++) {
+    var bt = mesh(bristleG, M.bristle); bt.position.set(60 + bx * 3.4, 7, -3.4 + bz * 3.4); brush.add(bt);
+  }
+  // pen
+  var pen = new THREE.Group();
+  pen.add(mesh(new THREE.CylinderGeometry(5, 5, 130, 32).rotateZ(Math.PI / 2).translate(-15, 0, 0), M.indigo));
+  pen.add(mesh(new THREE.ConeGeometry(5, 14, 32).rotateZ(-Math.PI / 2).translate(57, 0, 0), M.steel));
+  var pcap = mesh(new THREE.SphereGeometry(5, 24, 12).scale(.5, 1, 1), M.indigo); pcap.position.x = -80; pen.add(pcap);
+  var pclip = mesh(rbox(40, 2, 3, 1, .4), M.steel); pclip.position.set(-58, 6, 0); pen.add(pclip);
+
+  var defs = [
+    { g:spoon, d:36, z:-56, axis:18, bare:8.2, start:-86, len:80, hole:5.6, label:'Ø 36 mm', text:'The thickest sleeve, for the weakest grip or the stiffest fingers.' },
+    { g:brush, d:28, z:0, axis:14, bare:5.4, start:-88, len:80, hole:5.4, label:'Ø 28 mm', text:'The middle size, for a hand that can close part of the way.' },
+    { g:pen, d:20, z:52, axis:10, bare:5, start:-76, len:72, hole:5.1, label:'Ø 20 mm', text:'The slimmest sleeve, for writing with a little more control.' }
+  ];
+  var sleeves = [];
+  defs.forEach(function (d) {
+    var grp = new THREE.Group(); grp.position.set(0, d.axis, d.z); root.add(grp);
+    grp.add(d.g);
+    var sl = mesh(sleeveGeo(d.d, d.len, d.hole), M.aid); sl.position.x = d.start; grp.add(sl);
+    d.grp = grp; d.sl = sl; sleeves.push(sl); items.push(d);
+    m.hotspots.push({ obj:sl, p:[d.len * .5, d.d / 2 + 1.5, 0], title:d.label, text:d.text });
+  });
+  m.aid = null; m.sleeves = sleeves;
+  addBlob(m, 230, 200, -5, 0);
+  m.view = { theta:.42, phi:.98, radius:4.6, target:[-.05, .1, 0] };
+  m.actionDur = 2.8;
+  m.setAid = function (p) {
+    var e = easeIO(p);
+    items.forEach(function (d, i) {
+      var ei = easeIO(clamp01(p * 1.4 - i * .2));
+      d.sl.position.x = d.start - 170 * (1 - ei);
+      d.grp.position.y = lerp(d.bare, d.axis, ei);
+    });
+    m.aidAlpha = clamp01(p * 2.2); applyAlpha(m);
+    sleeves.forEach(function (s) { s.visible = m.aidAlpha > .001; });
+    void e;
+  };
+  m.setAction = function (a) {
+    m.a = a;
+    items.forEach(function (d, i) {
+      var k = Math.sin(Math.PI * seg(a, i * .18, i * .18 + .55));
+      d.grp.position.y = d.axis + 16 * k;
+      d.grp.rotation.x = .3 * k;
+    });
+  };
+  m.setSize = function (sz) { m.size = sz; sleeves.forEach(function (s) { s.scale.set(1, sz, sz); }); };
+  return finalize(m);
+}
+
+var BUILDERS = [buildGas, buildTumbler, buildPopper, buildBolt, buildPadlock, buildGrips];
+
+/* =========================================================
+   Environment (procedural gradient studio via PMREM)
+   ========================================================= */
+function buildEnvScene() {
+  var s = new THREE.Scene();
+  var g = new THREE.SphereGeometry(20, 48, 24);
+  var pos = g.attributes.position, cols = [];
+  var top = new THREE.Color(1, .985, .96), mid = new THREE.Color(.9, .87, .82), bot = new THREE.Color(.36, .34, .33);
+  for (var i = 0; i < pos.count; i++) {
+    var y = pos.getY(i) / 20;
+    var c = y > 0 ? mid.clone().lerp(top, Math.pow(y, .7)) : mid.clone().lerp(bot, Math.min(1, -y * 1.7));
+    cols.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors:true, side:THREE.BackSide })));
+  function panel(w, h, x, y, z, k) {
+    var p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color:new THREE.Color(k, k * .985, k * .95), side:THREE.DoubleSide }));
+    p.position.set(x, y, z); p.lookAt(0, 0, 0); s.add(p);
+  }
+  panel(16, 9, 0, 17, 3, 3.2);
+  panel(5, 15, -16, 5, 7, 2.2);
+  panel(5, 15, 15, 6, -8, 1.8);
+  panel(12, 4, 5, 2, 17, 1.1);
+  return s;
+}
+
+/* =========================================================
+   Stage: renderer + camera + lights + custom controls
+   ========================================================= */
+function Stage(canvas, opts) {
+  opts = opts || {};
+  var self = this;
+  this.canvas = canvas; this.opts = opts;
+  var r = this.renderer = new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:true, preserveDrawingBuffer:!!opts.preserve, powerPreference:'high-performance' });
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  r.outputEncoding = THREE.sRGBEncoding;
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .92;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.setClearColor(0x000000, 0);
+  var sc = this.scene = new THREE.Scene();
+  var pm = new THREE.PMREMGenerator(r);
+  this.envRT = pm.fromScene(buildEnvScene(), .04);
+  sc.environment = this.envRT.texture; pm.dispose();
+  this.camera = new THREE.PerspectiveCamera(opts.fov || 30, 1, .05, 80);
+  var key = new THREE.DirectionalLight(0xfff0dc, 1.5); key.position.set(2.6, 5.2, 3.4);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+  var kc = key.shadow.camera; kc.left = -3.2; kc.right = 3.2; kc.top = 3.2; kc.bottom = -3.2; kc.near = .5; kc.far = 20;
+  key.shadow.bias = -.0004; key.shadow.normalBias = .02;
+  var fill = new THREE.DirectionalLight(0xdfe8ff, .45); fill.position.set(-4, 2.5, 2);
+  var rim = new THREE.DirectionalLight(0xffffff, .8); rim.position.set(-1.5, 3.5, -5);
+  var hemi = new THREE.HemisphereLight(0xfff8ee, 0xd6cdbd, .3);
+  sc.add(key, key.target, fill, rim, hemi);
+  var floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.ShadowMaterial({ opacity:.14, color:col('#1C2541') }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+
+  this.cur = { theta:.6, phi:1.1, radius:5, target:new THREE.Vector3() };
+  this.goal = { theta:.6, phi:1.1, radius:5, target:new THREE.Vector3() };
+  this.limits = { rMin:2, rMax:9 };
+  this.swingAmp = opts.swingAmp === undefined ? .42 : opts.swingAmp;
+  this.swingPhase = 0; this.swingSpeed = opts.swingSpeed || .38;
+  this.lastInteract = -100; this.visible = true; this.dirty = true;
+  this.w = 0; this.h = 0;
+  this.pointers = new Map(); this.pinch = null; this.engaged = false;
+  this.models = [];
+  if (opts.interactive !== false) this.bindControls();
+  if ('IntersectionObserver' in window && opts.observe !== false) {
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.dirty = true; }, { rootMargin:'120px' }).observe(canvas);
+  }
+}
+Stage.prototype.add = function (m) { this.scene.add(m.root); this.models.push(m); };
+Stage.prototype.setView = function (v, instant) {
+  var g = this.goal, c = this.cur;
+  var d = v.theta - c.theta; d = Math.atan2(Math.sin(d), Math.cos(d));
+  g.theta = c.theta + d; g.phi = v.phi; g.radius = v.radius; g.target.set(v.target[0], v.target[1], v.target[2]);
+  this.limits.rMin = v.radius * .55; this.limits.rMax = v.radius * 1.6;
+  this.home = v;
+  if (instant) { c.theta = g.theta; c.phi = g.phi; c.radius = g.radius; c.target.copy(g.target); }
+  this.dirty = true;
+};
+Stage.prototype.interact = function () { this.lastInteract = now(); this.dirty = true; };
+Stage.prototype.zoomBy = function (f) {
+  this.goal.radius = Math.min(this.limits.rMax, Math.max(this.limits.rMin, this.goal.radius * f)); this.interact();
+};
+Stage.prototype.bindControls = function () {
+  var self = this, cv = this.canvas;
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    self.pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
+    self.engaged = true; self.interact();
+    if (self.onPointerDown) self.onPointerDown(e);
+  });
+  cv.addEventListener('pointermove', function (e) {
+    var p = self.pointers.get(e.pointerId); if (!p) return;
+    if (self.pointers.size === 1) {
+      self.goal.theta -= (e.clientX - p.x) * .0068;
+      self.goal.phi = Math.min(1.5, Math.max(.32, self.goal.phi - (e.clientY - p.y) * .005));
+    } else if (self.pointers.size === 2) {
+      p.x = e.clientX; p.y = e.clientY;
+      var pts = Array.from(self.pointers.values());
+      var dd = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (self.pinch && self.opts.zoom !== false) self.zoomBy(self.pinch / dd);
+      self.pinch = dd;
+    }
+    p.x = e.clientX; p.y = e.clientY;
+    self.interact();
+  });
+  var up = function (e) { self.pointers.delete(e.pointerId); if (self.pointers.size < 2) self.pinch = null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', function () { if (!self.pointers.size) self.engaged = false; });
+  cv.addEventListener('wheel', function (e) {
+    if (self.opts.zoom === false) return;
+    if (!self.engaged && !e.ctrlKey) return; // let the page scroll until the viewer is engaged
+    e.preventDefault();
+    self.zoomBy(Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0012)));
+  }, { passive:false });
+  cv.addEventListener('keydown', function (e) {
+    var used = true;
+    if (e.key === 'ArrowLeft') self.goal.theta += .18;
+    else if (e.key === 'ArrowRight') self.goal.theta -= .18;
+    else if (e.key === 'ArrowUp') self.goal.phi = Math.max(.32, self.goal.phi - .1);
+    else if (e.key === 'ArrowDown') self.goal.phi = Math.min(1.5, self.goal.phi + .1);
+    else if ((e.key === '+' || e.key === '=') && self.opts.zoom !== false) self.zoomBy(.88);
+    else if ((e.key === '-' || e.key === '_') && self.opts.zoom !== false) self.zoomBy(1.14);
+    else used = false;
+    if (used) { e.preventDefault(); self.interact(); }
+  });
+};
+Stage.prototype.resize = function () {
+  var w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+  if (!w || !h || (w === this.w && h === this.h)) return;
+  this.w = w; this.h = h;
+  this.renderer.setSize(w, h, false);
+  this.camera.aspect = w / h;
+  if (this.opts.offset) { var o = this.opts.offset(w, h); this.camera.setViewOffset(w, h, o[0], o[1], w, h); }
+  this.camera.updateProjectionMatrix();
+  this.dirty = true;
+};
+Stage.prototype.updateCamera = function (dt, t) {
+  var c = this.cur, g = this.goal, k = 1 - Math.exp(-dt * 5.5);
+  if (!RM && this.swingAmp > 0 && this.pointers.size === 0 && t - this.lastInteract > 3.5) this.swingPhase += dt * this.swingSpeed;
+  c.theta += (g.theta - c.theta) * k; c.phi += (g.phi - c.phi) * k; c.radius += (g.radius - c.radius) * k;
+  c.target.lerp(g.target, k);
+  var moving = Math.abs(g.theta - c.theta) + Math.abs(g.phi - c.phi) + Math.abs(g.radius - c.radius) + c.target.distanceTo(g.target) > 1e-4;
+  var theta = c.theta + this.swingAmp * Math.sin(this.swingPhase);
+  var asp = this.camera.aspect || 1;
+  var fitK = this.opts.fit ? this.opts.fit(asp) : (asp < 1 ? Math.min(1.7, 1 / Math.pow(asp, .85)) : 1);
+  var rr = c.radius * fitK;
+  this.camera.position.set(c.target.x + rr * Math.sin(c.phi) * Math.sin(theta), c.target.y + rr * Math.cos(c.phi), c.target.z + rr * Math.sin(c.phi) * Math.cos(theta));
+  this.camera.lookAt(c.target);
+  return moving;
+};
+Stage.prototype.frame = function (dt, t) {
+  if (!this.visible) return;
+  this.resize();
+  var moving = this.updateCamera(dt, t);
+  var anim = false;
+  for (var i = 0; i < this.models.length; i++) { var m = this.models[i]; if (m.root.visible && m.tick) anim = m.tick(t, dt) || anim; }
+  if (RM && !this.dirty && !moving && !Tweens.active()) return;
+  this.dirty = false;
+  this.renderer.render(this.scene, this.camera);
+  if (this.afterRender) this.afterRender();
+};
+
+/* =========================================================
+   Viewer: swaps products, toggles aid, plays demos, hotspots
+   ========================================================= */
+function Viewer(stage, opts) {
+  this.stage = stage; this.opts = opts || {};
+  this.models = BUILDERS.map(function (b) { var m = b(); m.setAid(1); m.setAction(0); m.setFade(0); stage.add(m); return m; });
+  this.idx = -1; this.aidOn = true; this.size = 1;
+  if (this.opts.hotspots) this.hs = new Hotspots(this.opts.hotspots, stage);
+}
+Viewer.prototype.current = function () { return this.models[this.idx]; };
+Viewer.prototype.select = function (i, instant) {
+  if (i === this.idx) return;
+  var self = this, prev = this.models[this.idx], next = this.models[i];
+  Tweens.kill(this.tag('swap')); Tweens.kill(this.tag('act')); Tweens.kill(this.tag('aid'));
+  this.models.forEach(function (m) { if (m !== prev && m !== next) { m.setFade(0); } });
+  if (prev && !instant) {
+    var p0 = prev, f0 = prev.fade;
+    Tweens.add({ tag:this.tag('swap'), dur:.42, ease:easeIn, update:function (k) { p0.setFade(f0 * (1 - k)); p0.root.scale.setScalar(MM * (1 - .06 * k)); },
+      done:function () { p0.setFade(0); p0.root.scale.setScalar(MM); } });
+  } else if (prev) { prev.setFade(0); }
+  this.idx = i;
+  next.setSize(this.size);
+  next.setAid(this.aidOn ? 1 : 0); next.setAction(0);
+  this.stage.setView(next.view, !!instant);
+  if (this.hs) this.hs.setModel(next, false);
+  if (instant) { next.setFade(1); next.root.rotation.y = 0; next.root.scale.setScalar(MM); this.afterShow(); return; }
+  next.setFade(0);
+  Tweens.add({ tag:this.tag('swap'), delay:.24, dur:.95, ease:easeOut,
+    update:function (k) { next.setFade(k); next.root.scale.setScalar(MM * (.94 + .06 * k)); next.root.rotation.y = -.45 * (1 - k); self.stage.dirty = true; },
+    done:function () { self.afterShow(); } });
+};
+Viewer.prototype.tag = function (s) { return (this.opts.name || 'v') + ':' + s; };
+Viewer.prototype.afterShow = function () {
+  if (this.hs) this.hs.setModel(this.current(), this.aidOn);
+  if (this.aidOn && this.opts.autoplay !== false) this.play(.35);
+};
+Viewer.prototype.play = function (delay) {
+  var m = this.current(), self = this; if (!m || !this.aidOn) return;
+  Tweens.kill(this.tag('act'));
+  m.setAction(0);
+  Tweens.add({ tag:this.tag('act'), delay:delay || 0, dur:m.actionDur, ease:function (k) { return k; }, update:function (k) { m.setAction(k); self.stage.dirty = true; } });
+};
+Viewer.prototype.setAid = function (on) {
+  if (on === this.aidOn) return;
+  this.aidOn = on;
+  var m = this.current(), self = this; if (!m) return;
+  Tweens.kill(this.tag('act')); Tweens.kill(this.tag('aid'));
+  if (this.hs) this.hs.setModel(m, false);
+  var a0 = m.a;
+  if (!on) {
+    var back = a0 > .001 ? .6 : 0;
+    if (back) Tweens.add({ tag:this.tag('aid'), dur:back, update:function (k) { m.setAction(a0 * (1 - k)); } });
+    Tweens.add({ tag:this.tag('aid'), delay:back, dur:1.0, update:function (k) { m.setAid(1 - k); self.stage.dirty = true; } });
+  } else {
+    m.setAction(0);
+    Tweens.add({ tag:this.tag('aid'), dur:1.1, update:function (k) { m.setAid(k); self.stage.dirty = true; },
+      done:function () { if (self.hs) self.hs.setModel(m, true); if (self.opts.autoplay !== false) self.play(.2); } });
+  }
+};
+Viewer.prototype.setSize = function (s) {
+  this.size = s;
+  var m = this.current(); if (m) m.setSize(s);
+  this.stage.dirty = true;
+};
+
+/* ---------- Hotspots (HTML overlay projected from 3D) ---------- */
+function Hotspots(layer, stage) {
+  var self = this;
+  this.layer = layer; this.stage = stage; this.items = []; this.active = -1; this.model = null;
+  this.pop = document.createElement('div'); this.pop.className = 'hs-pop'; this.pop.id = 'hsPop'; this.pop.setAttribute('role', 'dialog'); this.pop.setAttribute('aria-modal', 'false');
+  this.pop.innerHTML = '<h4></h4><p></p>';
+  layer.parentNode.appendChild(this.pop);
+  this.v = new THREE.Vector3(); this.c = new THREE.Vector3(); this.tmp = new THREE.Vector3();
+  stage.afterRender = function () { self.update(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.active >= 0) { var b = self.items[self.active] && self.items[self.active].el; self.close(); if (b) b.focus(); } });
+  document.addEventListener('pointerdown', function (e) { if (self.active >= 0 && !e.target.closest('.hs') && !e.target.closest('.hs-pop')) self.close(); });
+}
+Hotspots.prototype.setModel = function (m, show) {
+  var self = this;
+  if (m !== this.model) {
+    this.close();
+    this.layer.innerHTML = ''; this.items = [];
+    this.model = m;
+    m.hotspots.forEach(function (h, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hs';
+      b.setAttribute('aria-label', h.title); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'hsPop');
+      b.innerHTML = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>';
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (self.active === i) self.close(); else self.open(i); });
+      self.layer.appendChild(b);
+      self.items.push({ el:b, h:h });
+    });
+  }
+  this.shown = !!show;
+  this.layer.classList.toggle('hidden', !show);
+  this.layer.setAttribute('aria-hidden', show ? 'false' : 'true');
+  this.items.forEach(function (it) { it.el.tabIndex = show ? 0 : -1; });
+  if (!show) this.close();
+  this.stage.dirty = true;
+};
+Hotspots.prototype.open = function (i) {
+  this.close();
+  this.active = i;
+  var it = this.items[i];
+  it.el.setAttribute('aria-expanded', 'true');
+  this.pop.querySelector('h4').textContent = it.h.title;
+  this.pop.querySelector('p').textContent = it.h.text;
+  this.pop.classList.add('open');
+  this.pop.classList.toggle('dock', this.stage.w < 600);
+  this.stage.lastInteract = now() + 6; // pause the gentle swing while reading
+  this.stage.dirty = true;
+};
+Hotspots.prototype.close = function () {
+  if (this.active >= 0 && this.items[this.active]) this.items[this.active].el.setAttribute('aria-expanded', 'false');
+  this.active = -1; this.pop.classList.remove('open');
+};
+Hotspots.prototype.update = function () {
+  if (!this.model || !this.shown) return;
+  var cam = this.stage.camera, w = this.stage.w, h = this.stage.h;
+  var center = this.c.set(cam.position.x - this.stage.cur.target.x, cam.position.y - this.stage.cur.target.y, cam.position.z - this.stage.cur.target.z).normalize();
+  for (var i = 0; i < this.items.length; i++) {
+    var it = this.items[i], p = it.h.p;
+    var v = this.v.set(p[0], p[1], p[2]);
+    it.h.obj.localToWorld(v);
+    var facing = this.tmp.copy(v).sub(this.stage.cur.target).normalize().dot(center);
+    v.project(cam);
+    var x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
+    it.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    it.el.classList.toggle('back', facing < -.25);
+    if (i === this.active && !this.pop.classList.contains('dock')) {
+      var pw = this.pop.offsetWidth, ph = this.pop.offsetHeight;
+      var px = x + 30, py = y - ph / 2;
+      if (px + pw > w - 16) px = x - 30 - pw;
+      px = Math.max(16, Math.min(w - pw - 16, px)); py = Math.max(16, Math.min(h - ph - 88, py));
+      this.pop.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
+    }
+  }
+};
+
+/* =========================================================
+   Thumbnails: render each model to an image (bare + with aid)
+   ========================================================= */
+function makeThumbs(cb) {
+  var cv = document.createElement('canvas');
+  cv.width = 640; cv.height = 480; cv.style.width = '640px'; cv.style.height = '480px';
+  var st = new Stage(cv, { interactive:false, preserve:true, observe:false, swingAmp:0 });
+  st.renderer.setPixelRatio(1); st.renderer.setSize(640, 480, false);
+  st.camera.aspect = 640 / 480; st.camera.updateProjectionMatrix(); st.w = 640; st.h = 480;
+  st.resize = function () {};
+  var i = 0;
+  function step() {
+    if (i >= BUILDERS.length) { st.renderer.dispose(); if (st.renderer.forceContextLoss) st.renderer.forceContextLoss(); if (cb) cb(); return; }
+    var m = BUILDERS[i]();
+    st.scene.add(m.root);
+    var v = m.view;
+    st.setView({ theta:v.theta, phi:v.phi, radius:v.radius * 1.02, target:v.target }, true);
+    m.setAction(0);
+    m.setAid(0); st.updateCamera(0, 0); st.renderer.render(st.scene, st.camera);
+    var bare = cv.toDataURL('image/png');
+    m.setAid(1); st.renderer.render(st.scene, st.camera);
+    var withAid = cv.toDataURL('image/png');
+    st.scene.remove(m.root);
+    setThumb('bare-' + i, bare, PRODUCTS[i].home.obj);
+    setThumb('aid-' + i, withAid, PRODUCTS[i].name + ' with SAHAJ');
+    var chip = $$('.chip')[i];
+    if (chip) chip.querySelector('.thumb').innerHTML = '<img alt="" src="' + withAid + '">';
+    i++;
+    setTimeout(step, 30);
+  }
+  step();
+}
+function setThumb(key, src, alt) {
+  var el = document.querySelector('[data-thumb="' + key + '"]');
+  if (el) el.innerHTML = '<img src="' + src + '" alt="' + alt + '">';
+}
+
+/* =========================================================
+   Boot
+   ========================================================= */
+var stages = [];
+var last = performance.now();
+function loop(tms) {
+  var real = Math.max(0, (tms - last) / 1000); last = tms;
+  var dt = Math.min(.05, real);
+  Tweens.update(Math.min(1, real)); // timelines follow real time, even on slow devices
+  var t = tms / 1000;
+  for (var i = 0; i < stages.length; i++) stages[i].frame(dt, t);
+  requestAnimationFrame(loop);
+}
+
+try {
+  // Hero
+  var heroStage = new Stage($('#heroCanvas'), {
+    zoom:false, swingAmp:.34, swingSpeed:.3,
+    offset:function (w, h) { return w > 900 ? [-w * .24, -h * .04] : [w * .1, -h * .04]; },
+    fit:function (asp) { return asp > 1.25 ? 1 : Math.min(1.9, 1.15 / Math.pow(asp, .6)); }
+  });
+  var heroModel = buildGas();
+  heroStage.add(heroModel);
+  heroModel.setAid(1); heroModel.setAction(0);
+  heroStage.setView({ theta:.6, phi:1.12, radius:8.2, target:[-.2, .5, -.6] }, true);
+  stages.push(heroStage);
+  requestAnimationFrame(function (t) { last = t; requestAnimationFrame(loop); });
+
+  hideLoader(function () {
+    Tweens.add({ delay:.2, dur:heroModel.actionDur, ease:function (k) { return k; }, update:function (k) { heroModel.setAction(k); heroStage.dirty = true; } });
+    setTimeout(initBelowFold, RM ? 0 : 250);
+  });
+} catch (err) {
+  console.error(err);
+  document.documentElement.classList.add('no-3d');
+  hideLoader();
+}
+
+function initBelowFold() {
+  try {
+    // Kit viewer
+    var kitStage = new Stage($('#kitCanvas'), { swingAmp:.45 });
+    var kit = new Viewer(kitStage, { name:'kit', hotspots:$('#hsLayer') });
+    stages.push(kitStage);
+    kit.select(0, true);
+    var toggle = $('#aidToggle'), replay = $('#kitReplay');
+    function setToggle(on) {
+      toggle.dataset.state = on ? 'with' : 'without';
+      $$('button', toggle).forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.v === 'with') === on)); });
+      replay.disabled = !on;
+    }
+    toggle.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var on = b.dataset.v === 'with';
+      setToggle(on); kit.setAid(on);
+      $('#kitLive').textContent = PRODUCTS[kit.idx].name + (on ? ', with SAHAJ' : ', bare object without SAHAJ');
+    });
+    replay.addEventListener('click', function () { kit.play(0); });
+    $('#kitZoomIn').addEventListener('click', function () { kitStage.zoomBy(.85); });
+    $('#kitZoomOut').addEventListener('click', function () { kitStage.zoomBy(1.18); });
+    $('#kitReset').addEventListener('click', function () { kitStage.setView(kit.current().view); kitStage.swingPhase = 0; });
+
+    // Fitting viewer
+    var fitStage = new Stage($('#fitCanvas'), { swingAmp:.4 });
+    var fit = new Viewer(fitStage, { name:'fit', autoplay:false });
+    stages.push(fitStage);
+    fit.size = fitState.s;
+    fit.select(0, true);
+    onSizeChange = function (s) { fit.setSize(s); };
+    var pills = radioGroup(pillsEl, function (i) {
+      fitState.idx = i; fit.select(i); $('#sizeDims').textContent = PRODUCTS[i].dims(fitState.s);
+    });
+
+    radioGroup(chipsEl, function (i) {
+      kit.select(i); renderPanel(i, true);
+      $('#kitLive').textContent = 'Showing ' + PRODUCTS[i].name;
+      fitState.idx = i; fit.select(i); pills.set(i); $('#sizeDims').textContent = PRODUCTS[i].dims(fitState.s);
+    });
+
+    makeThumbs();
+  } catch (err) {
+    console.error(err);
+  }
+}
+})();
+</script>
+</body>
+</html>

@@ -3,15 +3,9 @@ import { ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { footerNav } from "@/lib/navigation";
 import { site } from "@/lib/site";
+import { CurrentYear } from "@/components/layout/CurrentYear";
 
-/** Cached at build/revalidation time so the footer stays fully static. */
-async function getYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
-
-export async function Footer() {
-  const year = await getYear();
+export function Footer() {
   return (
     <footer data-tone="dark" className="grain relative overflow-hidden bg-forest-deep text-ivory">
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-50" />
@@ -75,7 +69,7 @@ export async function Footer() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-ivory/10 pt-8 text-sm text-ivory/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.name}. {site.supportingTagline}
+            © <CurrentYear /> {site.name}. {site.supportingTagline}
           </p>
           <p>Designed with care in India.</p>
         </div>

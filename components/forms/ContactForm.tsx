@@ -11,7 +11,7 @@ import {
   type ContactFieldErrors,
   type ContactPayload,
 } from "@/lib/contact";
-import { site } from "@/lib/site";
+import { basePath, site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 type Field = keyof ContactPayload;
@@ -114,7 +114,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
     setStatus("submitting");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`${basePath}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ ...result.data, website: values.website }),
@@ -135,7 +135,8 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
         return;
       }
       setStatus(
-        res.status === 503 && body.error === "not_configured"
+        // 404/405: no API on static hosting (e.g. GitHub Pages) — the form is not connected.
+        (res.status === 503 && body.error === "not_configured") || res.status === 404 || res.status === 405
           ? "not_configured"
           : res.status === 429
             ? "rate_limited"

@@ -5,6 +5,12 @@
  * (see `.env.example`) or in your hosting provider's dashboard.
  */
 
+/**
+ * Optional path prefix when the site is served from a sub-path
+ * (e.g. GitHub Pages project sites: "/sahaj"). Empty for normal hosting.
+ */
+export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+
 export const site = {
   name: "Sahaj Kit",
   legalName: "Sahaj Kit",

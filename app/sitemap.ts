@@ -7,6 +7,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/how-it-works", priority: 0.8, changeFrequency: "monthly" },
   { path: "/impact", priority: 0.8, changeFrequency: "monthly" },
   { path: "/research", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/3d-model", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.7, changeFrequency: "yearly" },
   { path: "/partnerships", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
