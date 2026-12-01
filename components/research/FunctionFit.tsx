@@ -131,9 +131,9 @@ export function FunctionFit() {
                 data-tone="dark"
                 className="flex h-full flex-col gap-8 rounded-[calc(var(--radius-panel)-0.75rem)] bg-forest p-6 text-ivory sm:p-8 md:p-10"
               >
-                <span className="inline-flex w-fit items-center rounded-full bg-ivory/10 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ivory uppercase ring-1 ring-ivory/20 ring-inset">
+                <Tag kind="approach" tone="dark">
                   Our interpretation
-                </span>
+                </Tag>
                 <p className="font-display text-display-md font-semibold text-ivory">
                   An assistive device is not successful just because it is technically functional.
                 </p>

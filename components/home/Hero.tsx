@@ -300,7 +300,7 @@ export function Hero() {
                   </div>
                 </div>
               </div>
-              <p className="-mx-6 mt-3 text-center text-xs text-ink-subtle sm:mx-0">
+              <p className="-mx-6 mt-3 text-center text-xs text-ink-muted sm:mx-0">
                 {photo ? "Photograph" : "Illustration"} · products shown are
                 design concepts
               </p>
