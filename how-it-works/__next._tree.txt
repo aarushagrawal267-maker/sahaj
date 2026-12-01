@@ -1,0 +1,7 @@
+:HL["/sahaj/_next/static/chunks/0yz_4kb31nmm_.css","style"]
+:HL["/sahaj/_next/static/chunks/0szwlop-0tg89.css","style"]
+:HL["/sahaj/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/sahaj/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"how-it-works","h":64,"c":"$Q2"}]]
+0:{"b":"HKsKIvcfgMxVKHzOpLsU8","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
