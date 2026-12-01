@@ -1058,7 +1058,7 @@ async function main() {
     durationSeconds: Number(seconds),
     summary: { checks: everything.length, failingChecks, failures, warnings, passed: failures === 0 },
     pages: pageResults,
-    metadataRoutes: assetResults.map(({ sitemapPaths: _s, ...r }) => r),
+    metadataRoutes: assetResults.map((r) => { const copy = { ...r }; delete copy.sitemapPaths; return copy; }),
     interactions: interactionResults,
     internalLinks: {
       ...linkResult,
