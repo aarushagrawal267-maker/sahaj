@@ -4,7 +4,7 @@ const horizons = [
   {
     when: "Now",
     title: "Design concepts",
-    text: "Concepts and prototype concepts for six everyday objects, shared openly so they can be questioned.",
+    text: "Concepts and prototype concepts for six everyday objects, described openly on this site so they can be questioned.",
     state: "current",
   },
   {

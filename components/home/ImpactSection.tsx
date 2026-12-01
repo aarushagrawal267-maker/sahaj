@@ -217,7 +217,7 @@ export function ImpactSection() {
                       None yet.
                     </p>
                     <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
-                      Our pilot hasn’t begun measuring outcomes. When it does,
+                      No pilot has started yet. When one does,
                       we’ll publish what we find here — including what didn’t
                       work.
                     </p>

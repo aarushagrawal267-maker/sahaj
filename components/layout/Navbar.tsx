@@ -236,10 +236,10 @@ export function Navbar() {
             aria-label="Site menu"
             data-tone="dark"
             className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-forest pr-[var(--scrollbar-compensation,0px)] text-ivory xl:hidden"
-            initial={reduce ? { opacity: 0 } : { clipPath: clipFrom }}
-            animate={reduce ? { opacity: 1 } : { clipPath: clipTo }}
-            exit={reduce ? { opacity: 0 } : { clipPath: clipFrom }}
-            transition={{ duration: reduce ? 0.15 : 0.6, ease: EASE }}
+            initial={{ clipPath: clipFrom }}
+            animate={{ clipPath: clipTo }}
+            exit={{ clipPath: clipFrom }}
+            transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE }}
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
               <div className="blueprint-dark absolute inset-0 opacity-60" />
@@ -270,9 +270,9 @@ export function Navbar() {
                     return (
                       <motion.li
                         key={item.href}
-                        initial={reduce ? false : { opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: reduce ? 0 : 0.14 + i * 0.04, duration: 0.5, ease: EASE }}
+                        transition={reduce ? { duration: 0 } : { delay: 0.14 + i * 0.04, duration: 0.5, ease: EASE }}
                         className="border-b border-ivory/10"
                       >
                         <Link
@@ -318,9 +318,9 @@ export function Navbar() {
               </nav>
 
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: reduce ? 0 : 0.42, duration: 0.5, ease: EASE }}
+                transition={reduce ? { duration: 0 } : { delay: 0.42, duration: 0.5, ease: EASE }}
                 className="mt-auto flex flex-col gap-6 lg:col-span-5 lg:mt-0"
               >
                 <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8 md:rounded-[var(--radius-card)] md:bg-ivory/[0.06] md:p-8 md:ring-1 md:ring-ivory/10 lg:flex-col lg:items-stretch lg:justify-start lg:gap-5">
@@ -330,8 +330,8 @@ export function Navbar() {
                       Pilot programme
                     </p>
                     <p className="text-[0.9375rem] leading-relaxed text-ivory/75">
-                      Register interest in our first small pilot. We explain exactly what is involved and ask for
-                      consent before anything begins.
+                      Register interest in our first small pilot. Before it begins, we will explain exactly what is
+                      involved and ask for your consent.
                     </p>
                   </div>
                   <Link

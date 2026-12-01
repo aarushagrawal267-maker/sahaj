@@ -22,7 +22,7 @@ const C = {
 
 const HEADLINE = site.tagline; // "Everyday independence, thoughtfully redesigned."
 const SUPPORT = "Personalised, 3D-printed adaptive tools for everyday Indian household objects.";
-const EYEBROW = "Assistive technology · Prototype concepts";
+const EYEBROW = "Assistive technology · Design & prototype concepts";
 
 type FontSpec = { name: string; data: ArrayBuffer; weight: 400 | 500 | 600 | 700 | 800; style: "normal" };
 

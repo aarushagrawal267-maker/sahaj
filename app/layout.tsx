@@ -82,7 +82,7 @@ const structuredData = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${dmSans.variable} antialiased`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${manrope.variable} ${dmSans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

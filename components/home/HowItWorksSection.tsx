@@ -216,7 +216,7 @@ export function HowItWorksSection() {
       <ProductIllustration
         slug="tumbler-handle"
         className="block h-auto w-full"
-        title="Conceptual render of a 3D-printed tumbler handle, ready to be tried and improved"
+        title="Conceptual render of a tumbler handle concept, to be printed, tried and improved"
       />
     </div>,
   ];

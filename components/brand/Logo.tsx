@@ -39,8 +39,8 @@ export function Logo({
             tone === "dark" ? "text-ivory" : "text-forest",
           )}
         >
-          <span className="font-extrabold">SAHAJ</span>
-          <span className={cn("ml-1.5 font-medium", tone === "dark" ? "text-marigold" : "text-terracotta-ink")}>KIT</span>
+          <span className="font-extrabold">SAHAJ</span>{" "}
+          <span className={cn("font-medium", tone === "dark" ? "text-marigold" : "text-terracotta-ink")}>KIT</span>
         </span>
       )}
     </span>

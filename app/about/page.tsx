@@ -26,8 +26,8 @@ export default function AboutPage() {
         title="We believe independence deserves better design."
         intro={
           <p>
-            Sahaj Kit is an early-stage Indian assistive-technology venture. We design small, personalised tools that
-            help people with reduced grip or hand mobility keep using the everyday objects in their homes, on their own
+            Sahaj Kit is an early-stage Indian assistive-technology venture. We design small, personalised tools
+            intended to help people with reduced grip or hand mobility keep using the everyday objects in their homes, on their own
             terms.
           </p>
         }
@@ -56,7 +56,7 @@ export default function AboutPage() {
           </p>
         }
         primary={{ label: "Join Our Pilot", href: "/contact?reason=pilot#contact-form" }}
-        secondary={{ label: "Partner with Sahaj", href: "/partnerships" }}
+        secondary={{ label: "Partner with Sahaj Kit", href: "/partnerships" }}
       />
     </>
   );

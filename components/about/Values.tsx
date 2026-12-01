@@ -9,7 +9,7 @@ const values = [
   },
   {
     title: "Designed with people, not just for them",
-    text: "Elderly people and caregivers shape what we make, from the first conversation to the last revision.",
+    text: "Elderly people and caregivers will shape what we make, from the first conversation to the last revision.",
   },
   {
     title: "Honest about evidence",
