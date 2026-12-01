@@ -21,14 +21,14 @@ type FingerSpec = { x: number; y: number; a: number; len: number; w: number };
 
 /* Palm-down right hand: thumb on the left. Bases sit on the knuckle line. */
 const FINGERS: FingerSpec[] = [
-  { x: 89, y: 152, a: -96, len: 66, w: 19 }, // index
-  { x: 110, y: 148, a: -90.5, len: 74, w: 19.5 }, // middle
-  { x: 131, y: 150, a: -85, len: 68, w: 18.5 }, // ring
-  { x: 150, y: 158, a: -76, len: 52, w: 16 }, // little
+  { x: 89, y: 152, a: -96, len: 66, w: 17.5 }, // index
+  { x: 110, y: 148, a: -90.5, len: 74, w: 18 }, // middle
+  { x: 131, y: 150, a: -85, len: 68, w: 17 }, // ring
+  { x: 150, y: 158, a: -76, len: 52, w: 15 }, // little
 ];
 const THUMB: FingerSpec[] = [
-  { x: 82, y: 228, a: -128, len: 30, w: 22 },
-  { x: 82 + Math.cos(rad(-128)) * 30, y: 228 + Math.sin(rad(-128)) * 30, a: -112, len: 26, w: 20 },
+  { x: 84, y: 226, a: -130, len: 32, w: 21 },
+  { x: 84 + Math.cos(rad(-130)) * 32, y: 226 + Math.sin(rad(-130)) * 32, a: -110, len: 26, w: 18.5 },
 ];
 const PALM = "M78 162C78 148 86 141 98 141H148C161 141 168 150 167 163L163 236C161 252 154 262 150 274V300H94V274C88 262 81 250 79 236Z";
 
@@ -43,7 +43,15 @@ const bStart = { x: IDX.x + 4 * ux + px * B_OFF, y: IDX.y + 4 * uy + py * B_OFF 
 const bEnd = { x: IDX.x + (IDX.len + IDX.w / 2) * ux + px * B_OFF, y: IDX.y + (IDX.len + IDX.w / 2) * uy + py * B_OFF };
 
 /* Template circles */
-const CIRCLES = [20, 25, 30, 35].map((mm) => ({ mm, r: mm * 0.58 }));
+const CIRCLE_GAP = 8;
+const CIRCLE_R = [20, 25, 30, 35].map((mm) => ({ mm, r: mm * 0.52 }));
+const ROW_W = CIRCLE_R.reduce((s, c) => s + c.r * 2, 0) + CIRCLE_GAP * (CIRCLE_R.length - 1);
+/** Circles laid out in a row, centred on the sheet (x = 297). */
+const CIRCLES = CIRCLE_R.map((c, i) => ({
+  ...c,
+  cx: 297 - ROW_W / 2 + CIRCLE_R.slice(0, i).reduce((s, p) => s + p.r * 2 + CIRCLE_GAP, 0) + c.r,
+}));
+const rowY = 132;
 
 function Capsule({ f, grow = 0 }: { f: FingerSpec; grow?: number }) {
   return (
@@ -79,16 +87,6 @@ export function HandMeasureDiagram({ className, title }: Props) {
   const url = (n: string) => `url(#${uid}-${n})`;
   const all = [...FINGERS, ...THUMB];
 
-  // circles laid out in a row inside the sheet
-  const gap = 9;
-  const totalW = CIRCLES.reduce((s, c) => s + c.r * 2, 0) + gap * (CIRCLES.length - 1);
-  let cursor = 297 - totalW / 2;
-  const placed = CIRCLES.map((c) => {
-    const cx = cursor + c.r;
-    cursor += c.r * 2 + gap;
-    return { ...c, cx };
-  });
-  const rowY = 140;
 
   return (
     <svg
@@ -230,30 +228,30 @@ export function HandMeasureDiagram({ className, title }: Props) {
         <path d="M232 84H272" stroke={INK} strokeWidth="1" opacity="0.35" />
 
         {/* grip reference circles */}
-        {placed.map((c) => (
+        {CIRCLES.map((c) => (
           <g key={c.mm}>
             <circle cx={c.cx} cy={rowY} r={c.r} fill="#DCE8DC" opacity="0.7" />
             <circle cx={c.cx} cy={rowY} r={c.r} fill="none" stroke={INK} strokeWidth="1.2" />
             <path d={`M${r2(c.cx - 3)} ${rowY}H${r2(c.cx + 3)}M${r2(c.cx)} ${rowY - 3}V${rowY + 3}`} stroke={INK} strokeWidth="0.8" opacity="0.6" />
-            <text x={r2(c.cx)} y={rowY + 36} textAnchor="middle" fontSize="13" fontWeight="600" fill={INK} fontFamily="inherit">
+            <text x={r2(c.cx)} y={rowY + 34} textAnchor="middle" fontSize="14" fontWeight="600" fill={INK} fontFamily="inherit">
               {c.mm}
             </text>
           </g>
         ))}
-        <text x="297" y={rowY + 54} textAnchor="middle" fontSize="12" fill={MUTED} fontFamily="inherit">
+        <text x="297" y={rowY + 52} textAnchor="middle" fontSize="12" fill={MUTED} fontFamily="inherit">
           grip diameter, mm
         </text>
 
         {/* write-in fields + a print-scale check ruler */}
         <g fontSize="13" fontWeight="700" fill={INK} fontFamily="inherit">
-          <text x="232" y="225">A</text>
-          <text x="304" y="225">B</text>
+          <text x="232" y="218">A</text>
+          <text x="304" y="218">B</text>
         </g>
-        <path d="M246 226H290M318 226H362" stroke={INK} strokeWidth="1" opacity="0.45" />
+        <path d="M246 219H290M318 219H362" stroke={INK} strokeWidth="1" opacity="0.45" />
         <g stroke={INK} strokeWidth="0.9" opacity="0.5">
-          <path d="M232 238H362" />
+          <path d="M232 236H362" />
           {Array.from({ length: 14 }, (_, i) => (
-            <path key={i} d={`M${232 + i * 10} 238V${i % 5 === 0 ? 232 : 235}`} />
+            <path key={i} d={`M${232 + i * 10} 236V${i % 5 === 0 ? 230 : 233}`} />
           ))}
         </g>
       </g>

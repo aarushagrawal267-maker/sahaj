@@ -127,8 +127,8 @@ export function HeroScene({ className, title }: Props) {
           <stop offset="1" stopColor={HAIR.dark} />
         </linearGradient>
         <radialGradient id={id("bun")} cx="0.45" cy="0.3" r="0.8">
-          <stop offset="0" stopColor={HAIR.base} />
-          <stop offset="1" stopColor="#6E736E" />
+          <stop offset="0" stopColor={HAIR.light} />
+          <stop offset="1" stopColor={HAIR.dark} />
         </radialGradient>
         <linearGradient id={id("blouse")} x1="0" x2="1" y1="0" y2="1">
           <stop offset="0" stopColor={FOREST.soft} />
