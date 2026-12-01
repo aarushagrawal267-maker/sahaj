@@ -297,7 +297,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
                 value={values.reason}
                 onChange={(e) => update("reason", e.target.value)}
                 onBlur={() => onBlur("reason")}
-                className={cn(inputClass(!!errors.reason), "appearance-none pr-12", !values.reason && "text-ink-subtle")}
+                className={cn(inputClass(!!errors.reason), "appearance-none pr-12", !values.reason && "text-ink-muted")}
               >
                 <option value="" disabled>
                   Choose a reason
@@ -500,9 +500,9 @@ function GenericError({ rateLimited }: { rateLimited?: boolean }) {
 
 const inputClass = (invalid: boolean) =>
   cn(
-    "block h-13 w-full rounded-2xl bg-ivory px-4 text-base text-ink ring-1 ring-inset transition-[box-shadow,background-color] duration-200 placeholder:text-ink-subtle/70",
+    "block h-13 w-full rounded-2xl bg-ivory px-4 text-base text-ink ring-1 ring-inset transition-[box-shadow,background-color] duration-200 placeholder:text-ink-subtle",
     "hover:bg-white focus:bg-white focus:outline-none focus-visible:outline-none focus:ring-2",
-    invalid ? "ring-terracotta-ink/70 focus:ring-terracotta-ink" : "ring-line-strong focus:ring-forest",
+    invalid ? "ring-terracotta-ink focus:ring-terracotta-ink" : "ring-steel-400 focus:ring-forest",
   );
 
 function FieldShell({

@@ -71,13 +71,13 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                   aria-hidden="true"
                   className={cn(
                     "font-display text-[3.5rem] leading-none font-extrabold tracking-[-0.04em] text-forest tabular-nums transition-colors duration-500 md:text-[4.5rem]",
-                    active === i ? "lg:text-forest" : "lg:text-forest/45",
+                    active === i ? "lg:text-forest" : "lg:text-forest/60",
                   )}
                 >
                   {s.number}
                 </span>
                 <span className="flex flex-col gap-1.5">
-                  <span className="text-sm font-medium text-ink-subtle tabular-nums">
+                  <span className="text-sm font-medium text-ink-muted tabular-nums">
                     Stage {s.number} / {total}
                   </span>
                   <Tag kind="approach">Proposed method</Tag>
