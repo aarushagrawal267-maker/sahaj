@@ -30,11 +30,21 @@ const RATE_MAX = 8;
 const RATE_TRACKED_MAX = 5_000;
 const hits = new Map<string, number[]>();
 
-function clientKey(request: Request) {
-  // Only used as an in-memory map key; never logged or forwarded.
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+/**
+ * Best-effort client key for rate limiting. Only used as an in-memory map
+ * key; never logged or forwarded.
+ *
+ * Prefers `x-real-ip` (set by Vercel and most reverse proxies), then the LAST
+ * `x-forwarded-for` hop (the one appended by the trusted proxy — the first
+ * entry is client-controlled and trivially spoofed). Returns null when no
+ * proxy information exists (e.g. plain `next start`), in which case we skip
+ * rate limiting rather than lock the form for every visitor at once.
+ */
+function clientKey(request: Request): string | null {
   const real = request.headers.get("x-real-ip")?.trim();
-  return (forwarded || real || "unknown").slice(0, 64);
+  const lastHop = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  const key = real || lastHop;
+  return key ? key.slice(0, 64) : null;
 }
 
 function rateLimited(key: string, now: number) {
@@ -211,7 +221,8 @@ export async function POST(request: Request) {
   }
 
   // Only rate-limit when something would actually be delivered.
-  if (rateLimited(clientKey(request), Date.now())) {
+  const key = clientKey(request);
+  if (key && rateLimited(key, Date.now())) {
     return json({ error: "rate_limited" }, 429, { "Retry-After": String(RATE_WINDOW_MS / 1000) });
   }
 

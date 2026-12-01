@@ -189,9 +189,8 @@ export default function PartnershipsPage() {
                       <span className="h-px flex-1 border-t border-dashed border-forest/25" />
                     </span>
                     <div className="flex flex-col gap-1.5">
-                      <h3 className="font-display text-base font-bold text-forest">
-                        <KeepHyphenated text={c.name} />
-                      </h3>
+                      {/* Narrow cards: let long compounds wrap at the hyphen rather than overflow. */}
+                      <h3 className="font-display text-base font-bold break-words text-forest">{c.name}</h3>
                       <p className="text-sm leading-relaxed text-ink-muted">{c.note}</p>
                     </div>
                   </Reveal>

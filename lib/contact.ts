@@ -34,7 +34,8 @@ export const CONTACT_LIMITS = {
 } as const;
 
 /** Basic pragmatic email check; the server re-validates. */
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Excludes characters that could change meaning in an address header (<>,;"() etc.). */
+export const EMAIL_PATTERN = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]{2,}$/;
 
 export type ContactFieldErrors = Partial<Record<keyof ContactPayload, string>>;
 
