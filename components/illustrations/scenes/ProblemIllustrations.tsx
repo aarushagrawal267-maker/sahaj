@@ -167,6 +167,91 @@ function Tumbler({ uid, cx, top, bottom, rt, rb }: { uid: string; cx: number; to
   );
 }
 
+/**
+ * An older right hand seen from the back, arriving from the upper right.
+ * index="pinch": thumb + index pinch at ~(218, 198); index="curl": only the thumb reaches.
+ * The forearm fades out so it never ends in a hard edge.
+ */
+function HandUpperRight({ uid, index, transform }: { uid: string; index: "pinch" | "curl"; transform?: string }) {
+  const id = (n: string) => `${uid}-${n}`;
+  const url = (n: string) => `url(#${uid}-${n})`;
+  return (
+    <g transform={transform}>
+      <defs>
+        <linearGradient id={id("fadeG")} gradientUnits="userSpaceOnUse" x1="300" y1="120" x2="372" y2="8">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="0.45" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id={id("fade")} maskUnits="userSpaceOnUse" x="-200" y="-200" width="800" height="700">
+          <rect x="-200" y="-200" width="800" height="700" fill={url("fadeG")} />
+        </mask>
+      </defs>
+      <Finger uid={uid} x={266} y={160} segs={[[96, 20], [140, 12]]} w={15} nail={false} />
+      <Finger uid={uid} x={278} y={166} segs={[[92, 17], [138, 10]]} w={14} nail={false} />
+      <Finger uid={uid} x={289} y={169} segs={[[88, 13], [134, 9]]} w={13} nail={false} />
+      {index === "pinch" ? (
+        <Finger uid={uid} x={252} y={152} segs={[[100, 26], [118, 22], [140, 12]]} w={15} />
+      ) : (
+        <Finger uid={uid} x={254} y={154} segs={[[100, 22], [144, 13]]} w={15.5} nail={false} />
+      )}
+      <g mask={url("fade")}>
+        <path d="M246 146C246 128 262 112 280 100L306 70L330 0H400V40L352 110C336 132 316 156 298 172C286 180 262 176 250 164C246 158 245 152 246 146Z" fill={url("back")} />
+        <path d="M330 0H400V40L352 110C346 118 340 126 332 134C344 108 360 70 372 0Z" fill={SKIN.dark} opacity="0.28" />
+        <path d="M282 94C298 110 326 120 350 116" stroke={GOLD} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M283 92C299 107 326 117 348 113.5" stroke="#F6E3B0" strokeWidth="1" fill="none" strokeLinecap="round" />
+      </g>
+      {/* knuckles + tendons, gently aged */}
+      <g fill="none" stroke={SKIN.deep} strokeLinecap="round" opacity="0.3" strokeWidth="0.9">
+        <path d="M252 150Q256 146 261 149" />
+        <path d="M266 158Q270 154 275 157" />
+        <path d="M279 164Q283 161 287 164" />
+        <path d="M262 140C274 128 290 116 302 104" opacity="0.6" />
+        <path d="M276 150C288 138 304 124 316 112" opacity="0.6" />
+      </g>
+      <Finger uid={uid} x={252} y={134} segs={[[138, 36], [112, 34]]} w={16} />
+    </g>
+  );
+}
+
+/** An older right hand reaching up from below, back of the hand towards us. */
+function HandFromBelow({ uid }: { uid: string }) {
+  const id = (n: string) => `${uid}-${n}`;
+  const url = (n: string) => `url(#${uid}-${n})`;
+  return (
+    <g>
+      <defs>
+        <linearGradient id={id("fadeG")} gradientUnits="userSpaceOnUse" x1="262" y1="236" x2="292" y2="300">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="0.3" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id={id("fade")} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="300">
+          <rect x="0" y="0" width="400" height="300" fill={url("fadeG")} />
+        </mask>
+      </defs>
+      <Finger uid={uid} x={242} y={204} segs={[[-84, 14], [-40, 9]]} w={14.5} nail={false} />
+      <Finger uid={uid} x={254} y={208} segs={[[-78, 12], [-36, 8]]} w={14} nail={false} />
+      <Finger uid={uid} x={264} y={214} segs={[[-70, 10], [-30, 7]]} w={13} nail={false} />
+      <Finger uid={uid} x={230} y={204} segs={[[-100, 20], [-120, 16]]} w={14.5} />
+      <g mask={url("fade")}>
+        <path d="M222 206C224 196 236 192 248 194C262 196 272 204 274 216C278 232 284 246 296 262L330 300H250L240 274C232 262 222 246 220 228C219 220 220 212 222 206Z" fill={url("back")} />
+        <path d="M274 216C278 232 284 246 296 262L330 300H300C290 280 282 262 276 244Z" fill={SKIN.dark} opacity="0.25" />
+        <path d="M232 262C248 272 272 272 292 262" stroke={GOLD} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M233 260C249 269 272 269 291 259.5" stroke="#F6E3B0" strokeWidth="1" fill="none" strokeLinecap="round" />
+      </g>
+      <g fill="none" stroke={SKIN.deep} strokeLinecap="round" opacity="0.3" strokeWidth="0.9">
+        <path d="M227 205Q231 201 235 204" />
+        <path d="M240 208Q244 204 248 207" />
+        <path d="M252 212Q256 208 260 211" />
+        <path d="M236 216C238 228 240 240 244 252" opacity="0.6" />
+        <path d="M252 220C254 232 258 244 262 254" opacity="0.6" />
+      </g>
+      <Finger uid={uid} x={224} y={236} segs={[[-120, 32], [-95, 28]]} w={16} />
+    </g>
+  );
+}
+
 /* ───────────────────────────── Kitchen ───────────────────────────── */
 
 export function KitchenScene({ className, title }: Props) {
@@ -239,20 +324,7 @@ export function KitchenScene({ className, title }: Props) {
       <Tumbler uid={uid} cx={62} top={170} bottom={258} rt={28} rb={23} />
 
       {/* hand: pinch grip on the ridge, coming in from the upper right */}
-      <path d="M318 0H400V112C384 132 360 140 340 136L300 90Z" fill={url("arm")} />
-      <Finger uid={uid} x={300} y={150} segs={[[100, 18], [140, 10]]} w={15} nail={false} />
-      <Finger uid={uid} x={286} y={146} segs={[[104, 22], [146, 12]]} w={15.5} nail={false} />
-      <Finger uid={uid} x={270} y={140} segs={[[112, 28], [146, 14]]} w={16} nail={false} />
-      <path d="M258 118C266 96 300 84 334 96C356 104 366 122 356 140C346 156 314 162 290 156C270 152 252 138 258 118Z" fill={url("back")} />
-      <path d="M262 132C276 142 296 146 312 144" stroke={SKIN.deep} strokeWidth="1" fill="none" opacity="0.3" />
-      <path d="M300 104C310 112 318 118 330 120M290 112C298 118 306 124 316 126" stroke={SKIN.dark} strokeWidth="1" fill="none" opacity="0.25" />
-      {/* index pinching the lower side of the ridge */}
-      <Finger uid={uid} x={262} y={140} segs={[[118, 32], [132, 22], [154, 11]]} w={15} />
-      {/* thumb pressing the upper side of the ridge */}
-      <Finger uid={uid} x={252} y={118} segs={[[164, 26], [128, 24]]} w={16} />
-      {/* kada */}
-      <path d="M326 82C340 100 360 106 384 100" stroke={GOLD} strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M327 80C341 97 360 103 382 97.5" stroke="#F6E3B0" strokeWidth="1" fill="none" strokeLinecap="round" />
+      <HandUpperRight uid={uid} index="pinch" />
 
       <Strain x={184} y={176} rotate={-80} scale={0.9} />
       <Strain x={238} y={238} rotate={100} scale={0.8} />
@@ -337,17 +409,7 @@ export function MedicationScene({ className, title }: Props) {
       <ellipse cx="330" cy="225" rx="6" ry="2" fill="#fff" opacity="0.8" />
 
       {/* hand from the upper right; thumb pressing on a dome */}
-      <path d="M300 0H400V96C380 112 352 114 334 104L290 40Z" fill={url("arm")} />
-      <Finger uid={uid} x={300} y={110} segs={[[96, 16], [140, 10]]} w={15} nail={false} />
-      <Finger uid={uid} x={286} y={108} segs={[[100, 20], [142, 12]]} w={15.5} nail={false} />
-      <Finger uid={uid} x={272} y={102} segs={[[108, 24], [148, 13]]} w={16} nail={false} />
-      <Finger uid={uid} x={262} y={92} segs={[[118, 26], [150, 14]]} w={15.5} nail={false} />
-      <path d="M252 74C262 50 298 42 330 54C352 64 360 84 350 102C340 118 310 122 288 116C266 110 246 96 252 74Z" fill={url("back")} />
-      <path d="M296 64C306 72 314 78 328 80M286 72C294 78 302 84 314 86" stroke={SKIN.dark} strokeWidth="1" fill="none" opacity="0.25" />
-      {/* thumb */}
-      <Finger uid={uid} x={252} y={80} segs={[[150, 30], [132, 26]]} w={17} />
-      <path d="M326 44C340 62 360 68 384 62" stroke={GOLD} strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M327 42C341 59 360 65 382 59.5" stroke="#F6E3B0" strokeWidth="1" fill="none" strokeLinecap="round" />
+      <HandUpperRight uid={uid} index="curl" transform="translate(3 -40)" />
 
       <Strain x={180} y={150} rotate={-110} scale={0.85} />
       <Strain x={218} y={134} rotate={20} scale={0.7} />
@@ -441,16 +503,7 @@ export function MobilityScene({ className, title }: Props) {
       </g>
 
       {/* hand reaching up from below, pinching the knob */}
-      <path d="M196 300C202 268 214 240 232 228L292 236C292 258 288 280 280 300Z" fill={url("arm")} />
-      <Finger uid={uid} x={262} y={220} segs={[[-70, 16], [-108, 10]]} w={14} nail={false} />
-      <Finger uid={uid} x={250} y={218} segs={[[-80, 18], [-118, 11]]} w={15} nail={false} />
-      <path d="M220 236C220 212 238 200 258 202C278 204 290 218 288 236C286 252 270 260 250 258C232 256 220 250 220 236Z" fill={url("back")} />
-      <path d="M232 222C240 226 250 228 262 226" stroke={SKIN.deep} strokeWidth="1" fill="none" opacity="0.28" />
-      {/* index and thumb on either side of the knob */}
-      <Finger uid={uid} x={238} y={208} segs={[[-104, 24], [-136, 14]]} w={14.5} />
-      <Finger uid={uid} x={222} y={232} segs={[[-140, 20], [-96, 18]]} w={16} />
-      <path d="M210 262C222 272 244 276 266 270" stroke={GOLD} strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M211 260C223 269 244 273 265 267.5" stroke="#F6E3B0" strokeWidth="1" fill="none" strokeLinecap="round" />
+      <HandFromBelow uid={uid} />
 
       {/* direction the bolt needs to travel */}
       <path d="M232 112H286" stroke={INK} strokeWidth="1.4" strokeDasharray="3 4" strokeLinecap="round" opacity="0.45" />
@@ -512,28 +565,15 @@ export function RoutinesScene({ className, title }: Props) {
         </g>
       </g>
 
-      {/* thin steel spoon, held awkwardly — fingers can't close round it */}
-      <Contact uid={uid} cx={210} cy={232} rx={120} ry={8} />
-      <g transform="translate(70 186) rotate(-14)">
-        <ellipse cx="18" cy="0" rx="26" ry="15" fill={url("spoonBowl")} />
-        <ellipse cx="14" cy="-3" rx="14" ry="6" fill="#fff" opacity="0.6" />
-        <path d="M42 -2C60 -3 70 -3 90 -2.5L250 -3.5V3.5L90 2.5C70 3 60 3 42 2Z" fill={url("steel")} />
-        <path d="M60 -1.4H246" stroke="#fff" strokeWidth="1" opacity="0.8" />
+      {/* thin steel spoon, half-lifted — too thin to pinch securely */}
+      <Contact uid={uid} cx={122} cy={224} rx={34} ry={5} />
+      <g transform="translate(100 222) rotate(-26)">
+        <ellipse cx="18" cy="0" rx="26" ry="14" fill={url("spoonBowl")} />
+        <ellipse cx="13" cy="-3" rx="13" ry="5" fill="#fff" opacity="0.6" />
+        <path d="M42 -2C60 -3 70 -3 90 -2.5L232 -3.2V3.2L90 2.5C70 3 60 3 42 2Z" fill={url("steel")} />
+        <path d="M60 -1.2H228" stroke="#fff" strokeWidth="1" opacity="0.8" />
       </g>
-
-      {/* hand from the right */}
-      <path d="M330 300C330 260 332 220 346 196L400 186V300Z" fill={url("arm")} />
-      <Finger uid={uid} x={296} y={196} segs={[[170, 20], [118, 14], [70, 8]]} w={14} nail={false} />
-      <Finger uid={uid} x={300} y={180} segs={[[176, 24], [124, 16], [72, 8]]} w={15} nail={false} />
-      <Finger uid={uid} x={302} y={164} segs={[[184, 26], [130, 16], [80, 8]]} w={15.5} nail={false} />
-      <Finger uid={uid} x={298} y={150} segs={[[192, 26], [140, 18], [100, 8]]} w={15} nail={false} />
-      <path d="M290 150C300 134 330 130 352 142C374 154 382 182 372 204C362 222 338 228 318 220C298 212 284 190 286 170C286 162 288 156 290 150Z" fill={url("back")} />
-      <path d="M302 156C304 168 304 184 300 196" stroke={SKIN.deep} strokeWidth="1" fill="none" opacity="0.28" />
-      <path d="M326 150C336 158 344 170 346 184M314 154C322 162 328 172 330 184" stroke={SKIN.dark} strokeWidth="1" fill="none" opacity="0.22" />
-      {/* thumb lying along the top of the handle */}
-      <Finger uid={uid} x={300} y={146} segs={[[200, 22], [178, 22]]} w={16} />
-      <path d="M346 196C354 214 372 222 396 220" stroke={GOLD} strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M347 194C355 211 372 219 394 217.5" stroke="#F6E3B0" strokeWidth="1" fill="none" strokeLinecap="round" />
+      <HandUpperRight uid={uid} index="pinch" transform="translate(32 -48) rotate(25 218 198)" />
 
       <Strain x={240} y={120} rotate={-30} scale={0.85} />
     </Svg>
