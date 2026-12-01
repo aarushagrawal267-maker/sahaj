@@ -1,36 +1,308 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sahaj Kit website
 
-## Getting Started
+The public website for **Sahaj Kit**, an Indian assistive-technology startup
+exploring personalised, 3D-printed adaptive tools for everyday Indian household
+objects: gas-stove knobs, steel tumblers, tablet blister packs, tower bolts,
+padlock keys and thin-handled utensils.
 
-First, run the development server:
+The site explains the mission, presents the product **concepts**, describes the
+personalised design method, sets out the intended impact and how it will be
+measured, lists the research behind the work, and invites families, clinicians,
+organisations and makers to get in touch about the pilot.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+> **Status of the products.** Every product on this site is a design concept
+> or prototype concept. None is clinically validated, certified or for sale.
+> The site is written to say so plainly. Keep it that way (see
+> [Content honesty](#content-honesty)).
+
+- Content editing: [`docs/CONTENT-GUIDE.md`](docs/CONTENT-GUIDE.md)
+- Deployment and contact-form setup: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+
+---
+
+## Tech stack
+
+| Area        | Choice                                                                                          |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| Framework   | [Next.js 16](https://nextjs.org) App Router, with `cacheComponents: true` and `partialPrefetching: true` (see `next.config.ts`) |
+| UI          | React 19, TypeScript (strict)                                                                   |
+| Styling     | Tailwind CSS v4. Design tokens live in the `@theme` block of `app/globals.css`               |
+| Motion      | [`motion`](https://motion.dev) (`motion/react`), with reduced-motion support                    |
+| Icons       | [`lucide-react`](https://lucide.dev)                                                            |
+| Fonts       | Manrope (headings, `font-display`) and DM Sans (body, `font-sans`) via `next/font/google`      |
+| Linting     | ESLint 9 with `eslint-config-next` (core-web-vitals + TypeScript)                               |
+
+The site has no database and no CMS. All content lives in typed TypeScript
+files in `lib/`, so a change to a product or statistic is a code change that
+goes through review.
+
+### Brand palette
+
+These are defined as Tailwind colour tokens in `app/globals.css`, so you can
+write `bg-forest`, `text-terracotta-ink` and so on.
+
+| Token          | Hex       | Typical use                                      |
+| -------------- | --------- | ------------------------------------------------ |
+| `forest`       | `#173D32` | Primary brand colour, buttons, dark sections     |
+| `forest-deep`  | `#0F2A22` | Deepest backgrounds, footer                      |
+| `ivory`        | `#F8F6EF` | Page background                                  |
+| `sage`         | `#DCE8DC` | Soft section backgrounds                         |
+| `charcoal`     | `#242A27` | Body text (`ink` is the same value)              |
+| `terracotta`   | `#C77B5B` | Accent, printed parts in illustrations           |
+| `marigold`     | `#E9BD63` | Accent, focus outline inside `data-tone="dark"`  |
+| `cream`        | `#EFE9DB` | Warm card and section backgrounds                |
+
+`terracotta` does not have enough contrast for body text on light
+backgrounds. Use `terracotta-ink` (`#9B5235`) for text instead. `ink-muted` and
+`ink-subtle` are the secondary text shades.
+
+---
+
+## Routes
+
+| Route                         | Purpose                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| `/`                           | Home: problem, product concepts, method, intended impact, call to action |
+| `/about`                      | Mission, vision, philosophy, team (the team section stays hidden until `lib/team.ts` has entries) |
+| `/products`                   | The six product concepts with stage, personalisation and safety notes    |
+| `/how-it-works`               | The four-step personalised design method and the feedback loop          |
+| `/impact`                     | Intended impact themes and the proposed pilot measurement framework     |
+| `/research`                   | Cited statistics and external sources                                   |
+| `/partnerships`               | Ways organisations, clinicians and makers can collaborate               |
+| `/contact`                    | Contact form and pathways. `?reason=pilot` and similar values preselect the reason |
+| `/safety`                     | Safety and transparency statement                                       |
+| `POST /api/contact`           | Contact form handler (see [Contact form](#contact-form))                |
+| `/sitemap.xml`                | Generated by `app/sitemap.ts`                                           |
+| `/robots.txt`                 | Generated by `app/robots.ts` (disallows `/api/`)                         |
+| `/manifest.webmanifest`       | Generated by `app/manifest.ts`                                          |
+| Open Graph / Twitter images   | Generated by `app/opengraph-image` (referenced by `lib/metadata.ts`)     |
+| `/icon.svg`                   | Favicon / app icon (`app/icon.svg`)                                     |
+
+Per-page metadata (title, description, canonical URL, Open Graph, Twitter
+card) is built with `pageMetadata()` from `lib/metadata.ts`. The root layout
+also adds an Organization JSON-LD block.
+
+`app/dev-illustrations/*` holds internal preview pages for checking
+illustrations during development. They are not linked from the navigation or
+listed in the sitemap.
+
+---
+
+## Project structure
+
+```
+app/                     Routes, layout, global CSS, metadata routes
+  layout.tsx             Root layout: fonts, skip link, Navbar, <main>, Footer, JSON-LD
+  globals.css            Tailwind v4 import, @theme design tokens, base styles
+  api/contact/           POST handler for the contact form
+  sitemap.ts robots.ts manifest.ts icon.svg
+
+components/
+  ui/                    Small primitives (Button, Reveal, SectionHeading, StatusBadge, Tag)
+  layout/                Navbar and Footer
+  brand/                 Logo
+  sections/              Reusable page sections (PageHero, CTASection, SafetyDisclosure)
+  illustrations/         Hand-built SVG illustrations
+    products/            One illustration per product concept, plus the grip-thickness explorer
+    scenes/              Hero scene, problem illustrations, hand-measurement diagram
+  home/ products/ how/ impact/ research/ about/
+  partnerships/ contact/ safety/ forms/
+                         Page-specific sections and the contact form.
+
+lib/                     All site content and shared logic
+  site.ts                Name, taglines, mission, site URL, contact email, hero photo
+  navigation.ts          Primary nav, pilot CTA, footer nav
+  products.ts            Product concepts, development stages, grip sizes, future categories
+  process.ts             The four design-method steps and the feedback loop
+  impact.ts              Impact themes, proposed pilot metrics, pilot results (empty)
+  stats.ts               Published statistics, each with a source and year
+  sources.ts             External research and reference material
+  team.ts                Founders and team (empty until real people are added)
+  contact.ts             Contact reasons, field limits, shared validation
+  metadata.ts            pageMetadata() helper
+  cn.ts                  className joiner
+
+public/                  Static files (add images under public/images/)
+docs/                    Deployment and content guides
+scripts/qa.mjs           Playwright QA script (see Testing)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Some page-specific component folders are still being built, so the exact
+file list may differ from what is shown here. The rule is that `components/`
+holds presentation and `lib/` holds content. If you only need to change
+wording, a status, a statistic or a person, edit `lib/` and leave the
+components alone.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Getting started
 
-## Learn More
+**Requirements:** Node.js 20.9 or later (Node 22 LTS recommended), npm.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+cp .env.example .env.local     # then edit values as needed
+npm run dev                    # http://localhost:3000
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Other scripts:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build && npm start     # production build, served on http://localhost:3000
+npm run lint                   # ESLint
+```
 
-## Deploy on Vercel
+To use a different port, set `PORT` in the shell, e.g. `PORT=4000 npm start`.
+`PORT` cannot be set in `.env` files.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`.env.local` is git-ignored. Never commit real keys.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Environment variables
+
+All are optional for local development. Copy `.env.example` to `.env.local`
+to set them.
+
+| Variable                    | Exposed to browser | Purpose |
+| --------------------------- | ------------------ | ------- |
+| `NEXT_PUBLIC_SITE_URL`      | Yes                | Canonical site URL used for `metadataBase`, canonical links, sitemap, robots, Open Graph and JSON-LD. Falls back to `https://sahajkit.example`. Trailing slash is stripped. **Set it to the production domain before building.** |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Yes                | Public contact address. When set, it appears on the contact page and in the footer, and it is offered as a fallback if the form cannot send. Leave empty until a real, monitored inbox exists. |
+| `CONTACT_WEBHOOK_URL`       | No (server only)   | Contact delivery option A: an HTTPS endpoint that accepts a JSON `POST` (Formspree, Basin, a Make or Zapier webhook, your own backend). |
+| `RESEND_API_KEY`            | No (server only)   | Contact delivery option B: API key for [Resend](https://resend.com). |
+| `CONTACT_TO_EMAIL`          | No (server only)   | With Resend: the inbox that receives contact messages. |
+| `CONTACT_FROM_EMAIL`        | No (server only)   | With Resend: the sender address. It must be on a domain verified in Resend. |
+
+`NEXT_PUBLIC_*` values are inlined into the bundle **at build time**. After
+changing one you must rebuild (`npm run build`), and on Vercel you must
+redeploy. Server-only variables are read when the request is handled.
+
+---
+
+## Contact form
+
+The form in `components/forms/` posts JSON to `POST /api/contact`. The client
+and the server validate with the same function, `validateContact()` in
+`lib/contact.ts`:
+
+- `name`: required, at most 100 characters
+- `email`: required, valid format, at most 254 characters
+- `organisation`: optional, at most 150 characters
+- `reason`: one of `pilot`, `clinical`, `partnership`, `design`, `general`
+- `message`: required, 20 to 3000 characters
+
+Delivery is done by whichever integration is configured: a webhook
+(`CONTACT_WEBHOOK_URL`) or Resend (`RESEND_API_KEY` + `CONTACT_TO_EMAIL` +
+`CONTACT_FROM_EMAIL`). Configure one of them. Setup steps are in
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#connecting-the-contact-form).
+
+**When no integration is configured**, the route does not pretend to succeed.
+It responds with HTTP `503` and an error of `not_configured`. The form then
+tells the visitor clearly that **their message was not sent**. If
+`NEXT_PUBLIC_CONTACT_EMAIL` is set, the form also offers that address so they
+can write directly. Invalid input returns field-level errors that the form
+shows next to each field.
+
+This means a fresh clone shows a working form UI that honestly reports it
+cannot send yet. Before launch, connect an integration and send a real test
+message end to end.
+
+---
+
+## Accessibility and reduced motion
+
+The aim is WCAG 2.2 AA. Points to preserve when you edit:
+
+- **Skip link and landmarks.** `app/layout.tsx` renders a "Skip to main
+  content" link that targets `<main id="main">`. Each page should have exactly
+  one `<h1>` and a logical heading order.
+- **Contrast.** Use the token pairs in `app/globals.css`. For text, use
+  `terracotta-ink` rather than `terracotta`. Keep `ink-subtle` for short,
+  non-essential text only.
+- **Focus.** A 3px `:focus-visible` outline is styled globally (terracotta,
+  or marigold inside any element with `data-tone="dark"`). Put
+  `data-tone="dark"` on dark sections, and do not remove outlines. Every interactive element must be
+  reachable and operable by keyboard.
+- **Reduced motion.** `app/globals.css` cuts CSS animations and transitions
+  to near zero under `prefers-reduced-motion: reduce`. Motion components use
+  `useReducedMotion()` from `motion/react`. `components/ui/Reveal.tsx` renders
+  content without animating, and the Navbar menu fades instead of using a
+  clip-path reveal. New animated components must do the same. Content must
+  never depend on an animation finishing, so it must be visible and correct
+  without motion.
+- **Illustrations.** Informative SVGs need an accessible name (`role="img"`
+  with a `<title>` or `aria-label`). Decorative SVGs should be `aria-hidden`.
+- **Forms.** Every field has a visible label. Errors are announced and linked
+  to their field, and the submission result (sent, not sent, error) is
+  announced to assistive technology.
+- **Language.** The document language is `en-IN`. Mark Hindi words (for
+  example सहज) with `lang="hi"` where they appear.
+
+---
+
+## Content honesty
+
+This site describes early-stage assistive products for older people and
+people with limited hand strength. Overstating them could lead someone to
+rely on an untested device near a gas flame, with hot liquids or with
+medication. The rules:
+
+1. **Label the stage.** Every product shows its development stage from
+   `lib/products.ts` (`Design concept`, `Prototype concept`, `User testing`,
+   `Validated`). No product has reached `Validated`. Do not move a product to a
+   later stage until that has actually happened.
+2. **No invented evidence.** Do not add testimonials, user counts, partner
+   logos, prices, availability, certifications or results that do not exist.
+   `lib/team.ts` and `pilotResults` in `lib/impact.ts` are empty on purpose.
+3. **Cite every statistic.** Every number in `lib/stats.ts` has a source,
+   a year and a link to the source in `lib/sources.ts`. Survey figures are
+   historical, so do not present them as live.
+4. **Impact is intended until it is measured.** The impact page describes
+   intended outcomes and a proposed measurement framework. When real results
+   exist, publish them with their method and sample size.
+5. **Safety notes travel with the product.** A product's `safety` list and
+   any `importantNote` must appear wherever that product is presented in
+   detail.
+6. **Photographs need consent.** The hero uses an illustration so that no
+   unbuilt product appears "in use" in a photo. Only replace it with a real
+   pilot photograph taken with the participant's informed consent.
+
+[`docs/CONTENT-GUIDE.md`](docs/CONTENT-GUIDE.md) explains how to apply these
+rules when editing content.
+
+---
+
+## Testing
+
+There is no unit test suite. Quality checks are:
+
+```bash
+npm run lint
+npx tsc --noEmit         # type check
+npm run build            # also fails on type errors and prerender errors
+```
+
+**End-to-end QA.** `scripts/qa.mjs` is a Playwright script that visits the
+site's routes and checks them in a real browser. Run it against a production
+build:
+
+```bash
+npm run build && npm start      # terminal 1, serves http://localhost:3000
+node scripts/qa.mjs             # terminal 2
+```
+
+Playwright and a browser must be installed for the script to run. If they are
+missing, install them with `npm i -D playwright` and then
+`npx playwright install chromium`. Read the top of `scripts/qa.mjs` for the
+exact checks and any options it accepts.
+
+Manual checks worth doing before a release:
+
+- Keyboard-only pass through each page (Tab, Shift+Tab, Enter, Escape on the
+  mobile menu).
+- With the OS setting "reduce motion" turned on, confirm nothing animates in
+  a way that hides content.
+- Submit the contact form once with no integration configured (expect the
+  "not sent" message) and once with the production integration (expect the
+  message to arrive).
+- Check `/sitemap.xml` and `/robots.txt` show the production domain.
