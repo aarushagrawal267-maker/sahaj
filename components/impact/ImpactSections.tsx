@@ -1,4 +1,10 @@
-import { ClipboardCheck, FileWarning, Lock, Stethoscope, UsersRound } from "lucide-react";
+import {
+  ClipboardCheck,
+  FileWarning,
+  Lock,
+  Stethoscope,
+  UsersRound,
+} from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tag } from "@/components/ui/Tag";
@@ -55,21 +61,39 @@ export function EvidenceStatus() {
         <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
           <div className="flex flex-col gap-1">
             <p className="eyebrow text-terracotta-ink">Status</p>
-            <p className="font-display text-xl font-bold text-forest">Where the evidence stands</p>
+            <p className="font-display text-xl font-bold text-forest">
+              Where the evidence stands
+            </p>
           </div>
           <span
             aria-hidden="true"
             className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-forest text-marigold"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none">
-              <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" />
-              <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" opacity="0.6" />
+              <circle
+                cx="12"
+                cy="12"
+                r="8.5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                opacity="0.6"
+              />
               <circle cx="12" cy="12" r="1.4" fill="currentColor" />
             </svg>
           </span>
         </div>
         <ol className="relative mt-5 flex flex-col gap-4">
-          <span aria-hidden="true" className="absolute top-2 bottom-2 left-[0.4375rem] w-px bg-line-strong" />
+          <span
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-[0.4375rem] w-px bg-line-strong"
+          />
           {evidence.map((e) => (
             <li
               key={e.label}
@@ -80,17 +104,25 @@ export function EvidenceStatus() {
                 className={cn(
                   "absolute top-[0.1875rem] left-0 size-3.5 rounded-full sm:top-1/2 sm:-translate-y-1/2",
                   e.state === "done" && "bg-forest ring-4 ring-white",
-                  e.state === "next" && "bg-white ring-2 ring-forest ring-offset-2 ring-offset-white",
-                  e.state === "none" && "border-2 border-dashed border-ink-subtle bg-white",
+                  e.state === "next" &&
+                    "bg-white ring-2 ring-forest ring-offset-2 ring-offset-white",
+                  e.state === "none" &&
+                    "border-2 border-dashed border-ink-subtle bg-white",
                 )}
               />
               <span
-                className={cn("text-[0.9375rem] font-semibold", e.state === "none" ? "text-ink-muted" : "text-forest")}
+                className={cn(
+                  "text-[0.9375rem] font-semibold",
+                  e.state === "none" ? "text-ink-muted" : "text-forest",
+                )}
               >
                 {e.label}
                 <span className="sr-only">:</span>
               </span>
-              <Tag kind={e.kind} className="shrink-0 text-xs! tracking-normal! normal-case!">
+              <Tag
+                kind={e.kind}
+                className="shrink-0 text-xs! tracking-normal! normal-case!"
+              >
                 {e.status}
               </Tag>
             </li>
@@ -98,7 +130,8 @@ export function EvidenceStatus() {
         </ol>
       </div>
       <figcaption className="mt-4 px-2 text-sm leading-relaxed text-ink-muted">
-        We will update this as work moves forward — including when something does not work.
+        We will update this as work moves forward — including when something
+        does not work.
       </figcaption>
     </figure>
   );
@@ -110,15 +143,19 @@ export function EvidenceStatus() {
 
 export function ImpactThemes() {
   return (
-    <section aria-labelledby="themes-title" className="section-y pt-8! md:pt-12!">
+    <section
+      aria-labelledby="themes-title"
+      className="section-y pt-8! md:pt-12!"
+    >
       <div className="container-page">
         <SectionHeading
           eyebrow="Five themes"
           title={<span id="themes-title">What we hope will change.</span>}
           intro={
             <p>
-              These are the outcomes we are designing towards. They are intentions, not results — we will only claim
-              them once a pilot shows them.
+              These are the outcomes we are designing towards. They are
+              intentions, not results — we will only claim them once a pilot
+              shows them.
             </p>
           }
         />
@@ -187,16 +224,25 @@ export function ImpactFramework() {
   const C = 260;
   const radii = [74, 136, 194, 250];
   return (
-    <section aria-labelledby="framework-title" className="grain section-y relative overflow-hidden bg-sage">
-      <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 -z-10 opacity-60" />
+    <section
+      aria-labelledby="framework-title"
+      className="grain section-y relative overflow-hidden bg-sage"
+    >
+      <div
+        aria-hidden="true"
+        className="blueprint pointer-events-none absolute inset-0 -z-10 opacity-60"
+      />
       <div className="container-page">
         <SectionHeading
           eyebrow="How impact flows"
-          title={<span id="framework-title">From one pair of hands outwards.</span>}
+          title={
+            <span id="framework-title">From one pair of hands outwards.</span>
+          }
           intro={
             <p>
-              A good adaptation starts with one person and one task. If it works, its effects should reach further — to
-              the home, the people who help, and the way products are designed.
+              A good adaptation starts with one person and one task. If it
+              works, its effects should reach further — to the home, the people
+              who help, and the way products are designed.
             </p>
           }
         />
@@ -204,10 +250,15 @@ export function ImpactFramework() {
         <div className="mt-14 grid items-center gap-12 md:mt-20 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6">
             <figure className="flex flex-col items-center gap-5">
-              <svg viewBox="0 0 520 520" className="h-auto w-full max-w-[34rem]" role="img">
+              <svg
+                viewBox="0 0 520 520"
+                className="h-auto w-full max-w-[34rem]"
+                role="img"
+              >
                 <title>
-                  Our impact framework (intended): four concentric rings — person at the centre, then household, family
-                  and caregivers, and community and design practice on the outside.
+                  Our impact framework (intended): four concentric rings —
+                  person at the centre, then household, family and caregivers,
+                  and community and design practice on the outside.
                 </title>
                 {[...radii].reverse().map((r, ri) => {
                   const i = radii.length - 1 - ri;
@@ -230,7 +281,15 @@ export function ImpactFramework() {
                   const stroke = i === 0 ? "#E9BD63" : "#173D32";
                   return (
                     <g key={i} opacity={i === 0 ? 1 : 0.55}>
-                      <line x1={C} x2={C} y1={y0} y2={y1} stroke={stroke} strokeWidth="2" strokeDasharray="3 4" />
+                      <line
+                        x1={C}
+                        x2={C}
+                        y1={y0}
+                        y2={y1}
+                        stroke={stroke}
+                        strokeWidth="2"
+                        strokeDasharray="3 4"
+                      />
                       <path
                         d={`M${C - 5} ${y1 - 6} L${C} ${y1} L${C + 5} ${y1 - 6}`}
                         stroke={stroke}
@@ -257,7 +316,13 @@ export function ImpactFramework() {
                 <defs>
                   {[1, 2, 3].map((i) => {
                     const r = (radii[i - 1] + radii[i]) / 2;
-                    return <path key={i} id={`impact-arc-${i}`} d={`M${C - r} ${C} A${r} ${r} 0 0 1 ${C + r} ${C}`} />;
+                    return (
+                      <path
+                        key={i}
+                        id={`impact-arc-${i}`}
+                        d={`M${C - r} ${C} A${r} ${r} 0 0 1 ${C + r} ${C}`}
+                      />
+                    );
                   })}
                 </defs>
                 {[1, 2, 3].map((i) => (
@@ -270,14 +335,20 @@ export function ImpactFramework() {
                     dominantBaseline="central"
                     letterSpacing="0.01em"
                   >
-                    <textPath href={`#impact-arc-${i}`} startOffset="50%" textAnchor="middle">
+                    <textPath
+                      href={`#impact-arc-${i}`}
+                      startOffset="50%"
+                      textAnchor="middle"
+                    >
                       {layers[i].title}
                     </textPath>
                   </text>
                 ))}
               </svg>
               <figcaption className="flex flex-wrap items-center justify-center gap-3 text-sm text-ink-muted">
-                <span className="font-display font-semibold text-forest">Our impact framework (intended)</span>
+                <span className="font-display font-semibold text-forest">
+                  Our impact framework (intended)
+                </span>
                 <Tag kind="intended">Intended impact</Tag>
               </figcaption>
             </figure>
@@ -303,8 +374,12 @@ export function ImpactFramework() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-col gap-1.5">
-                    <h3 className="font-display text-xl font-bold text-forest">{l.title}</h3>
-                    <p className="text-[0.9875rem] leading-relaxed text-ink-muted">{l.text}</p>
+                    <h3 className="font-display text-xl font-bold text-forest">
+                      {l.title}
+                    </h3>
+                    <p className="text-[0.9875rem] leading-relaxed text-ink-muted">
+                      {l.text}
+                    </p>
                   </div>
                 </div>
               </Reveal>
@@ -330,8 +405,9 @@ export function PilotFramework() {
           title={<span id="measure-title">How we’ll measure it.</span>}
           intro={
             <p>
-              These are the measures we propose for our pilot. No results have been collected yet; we will publish
-              findings — including negative or inconclusive ones — with sample sizes and methods.
+              These are the measures we propose for our pilot. No results have
+              been collected yet; we will publish findings — including negative
+              or inconclusive ones — with sample sizes and methods.
             </p>
           }
           aside={
@@ -366,39 +442,47 @@ export function PilotFramework() {
                   className="grid gap-3 px-6 py-6 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-6"
                 >
                   <h3 className="flex items-baseline gap-3 font-display text-lg font-bold text-forest lg:col-span-3">
-                    <span className="text-sm text-ink-subtle tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-sm text-ink-subtle tabular-nums"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     {m.title}
                   </h3>
-                  <dl className="contents">
-                    <div className="lg:col-span-4">
+                  <dl className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:contents">
+                    <div className="basis-full lg:col-span-4">
                       <dt className="sr-only">How it’s measured</dt>
-                      <dd className="text-[0.9375rem] leading-relaxed text-ink-muted">{m.method}</dd>
+                      <dd className="text-[0.9375rem] leading-relaxed text-ink-muted">
+                        {m.method}
+                      </dd>
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:contents">
-                      <div className="lg:col-span-2">
-                        <dt className="sr-only">Recorded as</dt>
-                        <dd>
-                          <span className="inline-flex rounded-md bg-ivory px-2 py-1 font-mono text-xs text-ink ring-1 ring-line">
-                            {m.unit}
-                          </span>
-                        </dd>
-                      </div>
-                      <div className="lg:col-span-2">
-                        <dt className="sr-only">Status</dt>
-                        <dd>
-                          <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1 text-xs font-semibold text-ink-muted ring-1 ring-inset ring-line-strong">
-                            <span aria-hidden="true" className="size-1.5 rounded-full border border-ink-subtle" />
-                            Not yet measured
-                          </span>
-                        </dd>
-                      </div>
-                      <div className="hidden lg:col-span-1 lg:block lg:text-right">
-                        <dt className="sr-only">Result</dt>
-                        <dd className="font-display text-2xl font-bold text-line-strong">
-                          <span aria-hidden="true">—</span>
-                          <span className="sr-only">No result yet</span>
-                        </dd>
-                      </div>
+                    <div className="lg:col-span-2">
+                      <dt className="sr-only">Recorded as</dt>
+                      <dd>
+                        <span className="inline-flex rounded-md bg-ivory px-2 py-1 font-mono text-xs text-ink ring-1 ring-line">
+                          {m.unit}
+                        </span>
+                      </dd>
+                    </div>
+                    <div className="lg:col-span-2">
+                      <dt className="sr-only">Status</dt>
+                      <dd>
+                        <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1 text-xs font-semibold text-ink-muted ring-1 ring-inset ring-line-strong">
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 rounded-full border border-ink-subtle"
+                          />
+                          Not yet measured
+                        </span>
+                      </dd>
+                    </div>
+                    <div className="hidden lg:col-span-1 lg:block lg:text-right">
+                      <dt className="sr-only">Result</dt>
+                      <dd className="font-display text-2xl font-bold text-line-strong">
+                        <span aria-hidden="true">—</span>
+                        <span className="sr-only">No result yet</span>
+                      </dd>
                     </div>
                   </dl>
                 </li>
@@ -419,17 +503,24 @@ function PilotResults() {
     <div className="mt-16 flex flex-col gap-8">
       <div className="flex flex-col gap-3">
         <Tag kind="research">Pilot results</Tag>
-        <h3 className="font-display text-display-md font-bold text-forest">What we found</h3>
+        <h3 className="font-display text-display-md font-bold text-forest">
+          What we found
+        </h3>
         <p className="max-w-2xl text-ink-muted">
-          Each result is reported with its sample size and method. Small samples mean these are early signals, not
-          proof.
+          Each result is reported with its sample size and method. Small samples
+          mean these are early signals, not proof.
         </p>
       </div>
       <ul className="grid gap-5 md:grid-cols-2">
         {pilotResults.map((r) => (
-          <li key={r.metric} className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-white p-7 ring-1 ring-line">
+          <li
+            key={r.metric}
+            className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-white p-7 ring-1 ring-line"
+          >
             <p className="eyebrow text-terracotta-ink">{r.metric}</p>
-            <p className="font-display text-2xl font-bold text-forest">{r.result}</p>
+            <p className="font-display text-2xl font-bold text-forest">
+              {r.result}
+            </p>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-ink-muted">
               <dt className="font-semibold text-ink">Sample</dt>
               <dd>{r.sample}</dd>
@@ -483,7 +574,10 @@ export function MeasurementPrinciples() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             <Reveal className="flex flex-col gap-5 px-1 pb-4 sm:col-span-2 sm:pb-6 lg:col-span-1 lg:justify-center lg:pr-6 lg:pb-0">
               <p className="eyebrow inline-flex items-center gap-2.5 text-terracotta-ink">
-                <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 bg-terracotta/70"
+                />
                 How we will work
               </p>
               <h2
@@ -493,8 +587,9 @@ export function MeasurementPrinciples() {
                 Our measurement principles
               </h2>
               <p className="max-w-xl text-lead text-ink-muted lg:text-base lg:leading-relaxed">
-                Measuring impact with older people means measuring carefully. These are the rules we are setting for
-                ourselves before the first participant joins.
+                Measuring impact with older people means measuring carefully.
+                These are the rules we are setting for ourselves before the
+                first participant joins.
               </p>
             </Reveal>
             {/* role="list" keeps list semantics despite display: contents */}
@@ -508,7 +603,8 @@ export function MeasurementPrinciples() {
                     delay={i * 0.05}
                     className={cn(
                       "flex flex-col gap-5 rounded-[var(--radius-card)] bg-ivory p-6 ring-1 ring-line md:p-7",
-                      i === principles.length - 1 && "sm:col-span-2 lg:col-span-1",
+                      i === principles.length - 1 &&
+                        "sm:col-span-2 lg:col-span-1",
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -518,13 +614,20 @@ export function MeasurementPrinciples() {
                       >
                         <Icon className="size-5" />
                       </span>
-                      <span aria-hidden="true" className="font-display text-sm font-bold text-ink-subtle tabular-nums">
+                      <span
+                        aria-hidden="true"
+                        className="font-display text-sm font-bold text-ink-subtle tabular-nums"
+                      >
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <h3 className="font-display text-lg font-bold text-forest">{p.title}</h3>
-                      <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{p.text}</p>
+                      <h3 className="font-display text-lg font-bold text-forest">
+                        {p.title}
+                      </h3>
+                      <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
+                        {p.text}
+                      </p>
                     </div>
                   </Reveal>
                 );

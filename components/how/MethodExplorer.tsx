@@ -71,7 +71,7 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                   aria-hidden="true"
                   className={cn(
                     "font-display text-[3.5rem] leading-none font-extrabold tracking-[-0.04em] text-forest tabular-nums transition-colors duration-500 md:text-[4.5rem]",
-                    active === i ? "lg:text-forest" : "lg:text-sage-deep",
+                    active === i ? "lg:text-forest" : "lg:text-forest/45",
                   )}
                 >
                   {s.number}

@@ -243,7 +243,6 @@ function ThicknessRadios({
             type="button"
             role="radio"
             aria-checked={on}
-            aria-label={`${g.label}, ${g.mm} millimetres`}
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(g.mm)}
             className={cn(
@@ -295,7 +294,7 @@ function ObjectSwitch({
             className={cn(
               "inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium min-[420px]:pl-2.5 transition-all duration-300 ease-[var(--ease-out-soft)]",
               on
-                ? "bg-white text-forest shadow-soft ring-1 ring-forest/15"
+                ? "bg-white text-forest shadow-soft ring-2 ring-forest"
                 : "bg-white/40 text-ink-muted ring-1 ring-forest/10 hover:bg-white/70 hover:text-forest",
             )}
           >

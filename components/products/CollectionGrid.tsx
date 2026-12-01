@@ -15,7 +15,7 @@ export function CollectionGrid({ className }: { className?: string }) {
           <li key={p.slug} className={cn(i % 3 === 1 && "lg:translate-y-6")}>
             <Link
               href={`#${p.slug}`}
-              className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-ivory/80 p-2.5 ring-1 ring-line-strong/60 backdrop-blur-sm transition-[transform,box-shadow,background-color] duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:bg-ivory hover:shadow-lift sm:rounded-[1.5rem] sm:p-3"
+              className="group relative flex aspect-[4/5] min-h-min flex-col justify-between overflow-hidden rounded-[1.25rem] bg-ivory/80 p-2.5 ring-1 ring-line-strong/60 backdrop-blur-sm transition-[transform,box-shadow,background-color] duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:bg-ivory hover:shadow-lift sm:rounded-[1.5rem] sm:p-3"
             >
               <span className="flex items-center justify-between font-display text-[0.6875rem] font-bold tracking-[0.12em] text-ink-muted tabular-nums">
                 {p.index}

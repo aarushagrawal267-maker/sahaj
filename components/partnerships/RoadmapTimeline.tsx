@@ -16,6 +16,16 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const dashedX = { backgroundImage: "repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 12px)" };
 const dashedY = { backgroundImage: "repeating-linear-gradient(to bottom, currentColor 0 6px, transparent 6px 12px)" };
 
+const viewport = { once: true, margin: "0px 0px -15% 0px" } as const;
+
+/** Draws a connector in once on entering view; shown at once with reduced motion. */
+function drawIn(reduce: boolean | null, delay: number) {
+  const shown = { clipPath: "inset(0% 0% 0% 0%)" };
+  return reduce
+    ? { animate: shown, transition: { duration: 0 } }
+    : { whileInView: shown, viewport, transition: { duration: 0.9, delay: delay + 0.25, ease: EASE } };
+}
+
 /**
  * Growth roadmap. Each phase reveals in turn and a dashed connector draws
  * to the next one, once, as the timeline enters the viewport. The drawing is
@@ -25,22 +35,21 @@ const dashedY = { backgroundImage: "repeating-linear-gradient(to bottom, current
  */
 export function RoadmapTimeline({ phases }: { phases: RoadmapPhase[] }) {
   const reduce = useReducedMotion();
-  const viewport = { once: true, margin: "0px 0px -15% 0px" } as const;
 
   return (
     <ol className="relative grid max-w-3xl gap-10 pl-14 md:gap-12 xl:max-w-none xl:grid-cols-5 xl:gap-6 xl:pt-16 xl:pl-0">
       {phases.map((phase, i) => {
         const first = i === 0;
         const last = i === phases.length - 1;
-        const delay = reduce ? 0 : 0.12 * i;
+        const delay = 0.12 * i;
         return (
           <motion.li
             key={phase.title}
             className="relative flex flex-col gap-4"
             initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: reduce ? 0 : 0.7, delay, ease: EASE }}
+            {...(reduce
+              ? { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
+              : { whileInView: { opacity: 1, y: 0 }, viewport, transition: { duration: 0.7, delay, ease: EASE } })}
           >
             {/* Connector to the next phase */}
             {!last && (
@@ -50,18 +59,14 @@ export function RoadmapTimeline({ phases }: { phases: RoadmapPhase[] }) {
                   className="absolute top-12 -bottom-8 -left-[2.25rem] w-px text-forest/40 md:-bottom-10 xl:hidden"
                   style={dashedY}
                   initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
-                  whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                  viewport={viewport}
-                  transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : delay + 0.25, ease: EASE }}
+                  {...drawIn(reduce, delay)}
                 />
                 <motion.span
                   aria-hidden="true"
                   className="absolute -top-[2.8125rem] -right-4 left-12 hidden h-px text-forest/40 xl:block"
                   style={dashedX}
                   initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
-                  whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                  viewport={viewport}
-                  transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : delay + 0.25, ease: EASE }}
+                  {...drawIn(reduce, delay)}
                 />
               </>
             )}

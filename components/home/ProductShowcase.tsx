@@ -117,7 +117,7 @@ export function ProductShowcase({
                     "font-display text-xs font-bold tabular-nums xl:text-sm",
                     active
                       ? "text-marigold xl:text-terracotta-ink"
-                      : "text-forest/60",
+                      : "text-forest/80",
                   )}
                 >
                   {p.index}
@@ -129,7 +129,7 @@ export function ProductShowcase({
                   <span
                     className={cn(
                       "hidden text-[0.8125rem] xl:block",
-                      active ? "text-ink-muted" : "text-forest/65",
+                      active ? "text-ink-muted" : "text-forest/80",
                     )}
                   >
                     {p.category} · {p.householdObject}
@@ -200,7 +200,7 @@ export function ProductShowcase({
 
                     <p className="absolute top-5 left-6 font-display text-xs font-bold tracking-[0.14em] text-forest/75 tabular-nums">
                       {p.index}{" "}
-                      <span className="text-forest/50">
+                      <span className="text-ink-muted">
                         / {String(total).padStart(2, "0")}
                       </span>
                     </p>

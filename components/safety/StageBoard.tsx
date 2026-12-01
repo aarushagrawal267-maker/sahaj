@@ -67,7 +67,7 @@ export function StageBoard() {
                         <ProductIllustration slug={p.slug} className="h-auto w-10" />
                       </span>
                       <span className="flex min-w-0 flex-col">
-                        <span className="truncate font-display text-[0.9375rem] font-semibold text-forest">{p.name}</span>
+                        <span className="font-display text-[0.9375rem] leading-snug font-semibold text-balance text-forest">{p.name}</span>
                         <span className="text-xs text-ink-muted">{p.category}</span>
                       </span>
                     </Link>

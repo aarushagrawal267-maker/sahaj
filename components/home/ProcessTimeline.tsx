@@ -113,7 +113,7 @@ export function ProcessTimeline({
                     "font-display text-lg font-bold tracking-[-0.01em] transition-colors lg:text-xl",
                     active
                       ? "text-forest"
-                      : "text-forest/65 group-hover:text-forest",
+                      : "text-forest/80 group-hover:text-forest",
                   )}
                 >
                   {s.title}
