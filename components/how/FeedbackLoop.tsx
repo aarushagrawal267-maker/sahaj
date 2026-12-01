@@ -120,6 +120,7 @@ export function FeedbackLoop({ steps }: { steps: Step[] }) {
                   fontSize="15"
                   fontWeight="800"
                   fill={isActive ? "#0F2A22" : "#F8F6EF"}
+                  style={{ transition: "fill 400ms" }}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </text>

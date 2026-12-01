@@ -20,7 +20,7 @@
   /* Neutrals derived from charcoal */
   --color-ink: #242a27;
   --color-ink-muted: #545d59; /* 6.3:1 on ivory */
-  --color-ink-subtle: #6b7470; /* 4.6:1 on ivory – use sparingly */
+  --color-ink-subtle: #5f6864; /* 5.3:1 ivory, 4.75 cream, 4.55 sage */
   --color-line: #e2ddd0;
   --color-line-strong: #cfc8b8;
 
@@ -139,6 +139,12 @@
   /* Offset in-page anchors below the fixed navigation (72px / 80px) */
   [id] {
     scroll-margin-top: 6.5rem;
+  }
+
+  /* Keep keyboard focus clear of the fixed header and the viewport bottom (WCAG 2.4.11) */
+  :is(a[href], button, input, select, textarea, summary, [tabindex]) {
+    scroll-margin-top: 6.5rem;
+    scroll-margin-bottom: 1.5rem;
   }
 }
 
