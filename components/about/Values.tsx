@@ -40,9 +40,11 @@ export function Values() {
               key={v.title}
               delay={i * 0.05}
               className={cn(
-                "group flex flex-col gap-4 border-b border-line py-8 md:px-6 md:py-10 lg:border-b-0",
-                "md:odd:border-r lg:odd:border-r-0 lg:not-last:border-r",
-                "md:last:col-span-2 lg:last:col-span-1",
+                "group flex flex-col gap-4 border-b border-line py-8 md:py-10 lg:border-b-0 lg:px-6",
+                i % 2 === 0 && i < values.length - 1 && "md:border-r md:pr-8",
+                i % 2 === 1 && "md:pl-8",
+                i < values.length - 1 && "lg:border-r",
+                i === values.length - 1 && "md:col-span-2 lg:col-span-1",
                 i === 0 && "lg:pl-0",
               )}
             >

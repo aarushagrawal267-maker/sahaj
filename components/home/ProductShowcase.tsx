@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import type { DevelopmentStageIndex, ProductCategory, ProductSlug } from "@/lib/products";
+import type {
+  DevelopmentStageIndex,
+  ProductCategory,
+  ProductSlug,
+} from "@/lib/products";
 import { cn } from "@/lib/cn";
 import { StatusBadge, StageMeter } from "@/components/ui/StatusBadge";
 
@@ -32,7 +36,13 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * Illustrations are rendered on the server and passed in as `renders`, so the
  * SVG artwork does not add to this component's client bundle.
  */
-export function ProductShowcase({ products, renders }: { products: ShowcaseProduct[]; renders: ReactNode[] }) {
+export function ProductShowcase({
+  products,
+  renders,
+}: {
+  products: ShowcaseProduct[];
+  renders: ReactNode[];
+}) {
   const [selected, setSelected] = useState(0);
   const [interacted, setInteracted] = useState(false);
   const reduce = useReducedMotion();
@@ -59,7 +69,8 @@ export function ProductShowcase({ products, renders }: { products: ShowcaseProdu
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     let next: number | null = null;
     if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (i + 1) % total;
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (i - 1 + total) % total;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft")
+      next = (i - 1 + total) % total;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = total - 1;
     if (next === null) return;
@@ -104,7 +115,9 @@ export function ProductShowcase({ products, renders }: { products: ShowcaseProdu
                 <span
                   className={cn(
                     "font-display text-xs font-bold tabular-nums lg:text-sm",
-                    active ? "text-marigold lg:text-terracotta-ink" : "text-forest/60",
+                    active
+                      ? "text-marigold lg:text-terracotta-ink"
+                      : "text-forest/60",
                   )}
                 >
                   {p.index}
@@ -126,7 +139,9 @@ export function ProductShowcase({ products, renders }: { products: ShowcaseProdu
                   aria-hidden="true"
                   className={cn(
                     "ml-auto hidden size-4 shrink-0 transition-all duration-300 lg:block",
-                    active ? "translate-x-0 text-forest opacity-100" : "-translate-x-2 opacity-0",
+                    active
+                      ? "translate-x-0 text-forest opacity-100"
+                      : "-translate-x-2 opacity-0",
                   )}
                 />
               </button>
@@ -134,7 +149,8 @@ export function ProductShowcase({ products, renders }: { products: ShowcaseProdu
           })}
         </div>
         <p className="mt-6 hidden max-w-xs text-sm leading-relaxed text-forest/75 lg:block">
-          Six concepts, each built around one familiar object. Select one to see the thinking behind it.
+          Six concepts, each built around one familiar object. Select one to see
+          the thinking behind it.
         </p>
       </div>
 
@@ -153,89 +169,134 @@ export function ProductShowcase({ products, renders }: { products: ShowcaseProdu
               tabIndex={0}
               className="rounded-[var(--radius-panel)] focus-visible:outline-offset-4"
             >
-              <div className="grid overflow-hidden rounded-[var(--radius-panel)] bg-ivory shadow-lift ring-1 ring-black/[0.03] md:grid-cols-2">
-                {/* Render on its plinth */}
-                <div className="relative isolate flex min-h-[19rem] items-center justify-center overflow-hidden bg-gradient-to-b from-[#f1eee4] to-cream px-8 pt-12 pb-16 sm:min-h-[24rem] md:min-h-[32rem]">
-                  <div aria-hidden="true" className="absolute inset-0 -z-10">
-                    <div className="blueprint absolute inset-0 [mask-image:radial-gradient(circle_at_50%_45%,black,transparent_70%)]" />
-                    <div className="absolute top-1/2 left-1/2 aspect-square w-[78%] -translate-x-1/2 -translate-y-[56%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.95),rgb(255_255_255/0)_68%)]" />
-                    <div className="absolute bottom-[13%] left-1/2 h-[9%] w-[62%] -translate-x-1/2 rounded-[50%] bg-forest/[0.07] blur-md" />
+              <div className="overflow-hidden rounded-[var(--radius-panel)] bg-ivory shadow-lift ring-1 ring-black/[0.03]">
+                <div className="grid md:grid-cols-[1.05fr_1fr]">
+                  {/* Render on its plinth */}
+                  <div className="relative isolate flex min-h-[18rem] items-center justify-center overflow-hidden bg-gradient-to-b from-[#f1eee4] to-cream px-8 pt-12 pb-14 sm:min-h-[22rem] md:min-h-[27rem]">
+                    <div aria-hidden="true" className="absolute inset-0 -z-10">
+                      <div className="blueprint absolute inset-0 [mask-image:radial-gradient(circle_at_50%_45%,black,transparent_70%)]" />
+                      <div className="absolute top-1/2 left-1/2 aspect-square w-[82%] -translate-x-1/2 -translate-y-[54%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.95),rgb(255_255_255/0)_68%)]" />
+                      <div className="absolute bottom-[12%] left-1/2 h-[8%] w-[60%] -translate-x-1/2 rounded-[50%] bg-forest/[0.07] blur-md" />
+                    </div>
+
+                    <motion.div
+                      key={active ? `on-${p.slug}` : `off-${p.slug}`}
+                      className="relative w-full max-w-[19rem] lg:max-w-[21rem]"
+                      initial={
+                        animateIn
+                          ? { opacity: 0, scale: 0.92, y: 18, rotate: -3 }
+                          : false
+                      }
+                      animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+                      transition={{ duration: 0.75, ease }}
+                    >
+                      {renders[i]}
+                    </motion.div>
+
+                    <p className="absolute top-5 left-6 font-display text-xs font-bold tracking-[0.14em] text-forest/75 tabular-nums">
+                      {p.index}{" "}
+                      <span className="text-forest/50">
+                        / {String(total).padStart(2, "0")}
+                      </span>
+                    </p>
+                    <p className="absolute bottom-5 left-6 inline-flex items-center gap-2 text-xs font-medium text-ink-muted">
+                      <span
+                        aria-hidden="true"
+                        className="h-px w-5 bg-ink-subtle/60"
+                      />
+                      Conceptual render
+                    </p>
                   </div>
 
+                  {/* Identity + status */}
                   <motion.div
-                    key={active ? `on-${p.slug}` : `off-${p.slug}`}
-                    className="relative w-full max-w-[22rem]"
-                    initial={animateIn ? { opacity: 0, scale: 0.92, y: 18, rotate: -3 } : false}
-                    animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                    transition={{ duration: 0.75, ease }}
+                    key={active ? `copy-on-${p.slug}` : `copy-off-${p.slug}`}
+                    className="flex flex-col gap-6 p-7 sm:p-9 lg:p-10"
+                    initial={animateIn ? { opacity: 0, x: 16 } : false}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.6,
+                      ease,
+                      delay: animateIn ? 0.08 : 0,
+                    }}
                   >
-                    {renders[i]}
-                  </motion.div>
+                    <div className="flex flex-col gap-3">
+                      <p className="eyebrow text-terracotta-ink">
+                        {p.category}
+                      </p>
+                      <h3 className="font-display text-[clamp(1.9rem,1.4rem+1.4vw,2.6rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-forest">
+                        {p.name}
+                      </h3>
+                      <p className="text-[1.0625rem] leading-relaxed text-ink">
+                        {p.purpose}
+                      </p>
+                    </div>
 
-                  <p className="absolute top-5 left-6 font-display text-xs font-bold tracking-[0.14em] text-forest/70 tabular-nums">
-                    {p.index} <span className="text-forest/35">/ {String(total).padStart(2, "0")}</span>
-                  </p>
-                  <p className="absolute bottom-5 left-6 inline-flex items-center gap-2 text-xs font-medium text-ink-muted">
-                    <span aria-hidden="true" className="h-px w-5 bg-ink-subtle/60" />
-                    Conceptual render
-                  </p>
+                    <p className="flex flex-col gap-1 border-y border-line py-3.5 text-[0.9375rem]">
+                      <span className="text-xs font-semibold tracking-[0.08em] text-ink-subtle uppercase">
+                        Designed around
+                      </span>
+                      <span className="font-medium text-forest">
+                        {p.householdObject}
+                      </span>
+                    </p>
+
+                    <div className="flex flex-col gap-4">
+                      <div className="flex flex-col gap-2">
+                        <StatusBadge stage={p.stage} className="w-fit" />
+                        <p className="text-[0.8125rem] leading-snug text-ink-muted">
+                          {p.status}
+                        </p>
+                      </div>
+                      <StageMeter stage={p.stage} />
+                    </div>
+
+                    <Link
+                      href={`/products#${p.slug}`}
+                      className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 font-display font-semibold text-forest underline decoration-terracotta/50 decoration-2 underline-offset-[6px] hover:decoration-terracotta"
+                    >
+                      Full details
+                      <span className="sr-only"> on the {p.name}</span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </motion.div>
                 </div>
 
-                {/* Details */}
-                <motion.div
-                  key={active ? `copy-on-${p.slug}` : `copy-off-${p.slug}`}
-                  className="flex flex-col gap-6 p-7 sm:p-9 lg:p-10"
-                  initial={animateIn ? { opacity: 0, x: 16 } : false}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, ease, delay: animateIn ? 0.08 : 0 }}
-                >
-                  <div className="flex flex-col gap-3">
-                    <p className="eyebrow text-terracotta-ink">{p.category}</p>
-                    <h3 className="font-display text-[clamp(1.9rem,1.4rem+1.4vw,2.6rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-forest">
-                      {p.name}
-                    </h3>
-                    <p className="text-[1.0625rem] leading-relaxed text-ink">{p.purpose}</p>
+                {/* Problem → concept */}
+                <div className="grid border-t border-line md:grid-cols-2">
+                  <div className="flex flex-col gap-2 p-7 sm:px-9 sm:py-8 lg:px-10">
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-ink-subtle uppercase">
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-steel-400"
+                      />
+                      The problem today
+                    </p>
+                    <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
+                      {p.problem}
+                    </p>
                   </div>
-
-                  <dl className="flex flex-col divide-y divide-line border-y border-line text-[0.9375rem] leading-relaxed">
-                    <div className="grid gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
-                      <dt className="font-semibold text-forest">Designed for</dt>
-                      <dd className="text-ink-muted">{p.householdObject}</dd>
-                    </div>
-                    <div className="grid gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
-                      <dt className="font-semibold text-forest">The problem</dt>
-                      <dd className="text-ink-muted">{p.problem}</dd>
-                    </div>
-                    <div className="grid gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
-                      <dt className="font-semibold text-forest">The concept</dt>
-                      <dd className="text-ink-muted">{p.concept}</dd>
-                    </div>
-                  </dl>
-
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-2">
-                      <StatusBadge stage={p.stage} className="w-fit" />
-                      <p className="text-[0.8125rem] leading-snug text-ink-muted">{p.status}</p>
-                    </div>
-                    <StageMeter stage={p.stage} />
+                  <div className="flex flex-col gap-2 border-t border-line bg-sage/35 p-7 sm:px-9 sm:py-8 md:border-t-0 md:border-l lg:px-10">
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-forest uppercase">
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-terracotta"
+                      />
+                      The design concept
+                    </p>
+                    <p className="text-[0.9375rem] leading-relaxed text-ink">
+                      {p.concept}
+                    </p>
                     {p.importantNote && (
-                      <p className="rounded-xl bg-[#f6e3d9] px-4 py-3 text-[0.8125rem] leading-snug font-medium text-[#7a3f27]">
+                      <p className="mt-3 rounded-xl bg-[#f6e3d9] px-4 py-3 text-[0.8125rem] leading-snug font-medium text-[#7a3f27]">
                         {p.importantNote}
                       </p>
                     )}
                   </div>
-
-                  <Link
-                    href={`/products#${p.slug}`}
-                    className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 font-display font-semibold text-forest underline decoration-terracotta/50 decoration-2 underline-offset-[6px] hover:decoration-terracotta"
-                  >
-                    Full details<span className="sr-only"> on the {p.name}</span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </Link>
-                </motion.div>
+                </div>
               </div>
             </div>
           );

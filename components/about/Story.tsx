@@ -42,10 +42,10 @@ export function Story() {
             </div>
 
             <Reveal className="my-14 md:my-20">
-              <figure className="relative">
+              <figure className="relative pt-14 md:pt-20">
                 <span
                   aria-hidden="true"
-                  className="absolute -top-8 -left-1 font-display text-[7rem] leading-none font-extrabold text-terracotta/30 select-none md:-top-12 md:-left-3 md:text-[10rem]"
+                  className="absolute top-0 -left-1 h-16 overflow-hidden font-display text-[7rem] leading-[0.95] font-extrabold text-terracotta select-none md:-left-2 md:h-24 md:text-[10rem]"
                 >
                   &ldquo;
                 </span>

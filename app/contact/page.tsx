@@ -62,9 +62,8 @@ export default function ContactPage() {
         className="relative border-t border-line bg-cream/50 py-20 md:py-28"
       >
         <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
-        <div className="container-page relative grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col gap-10 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <Reveal className="flex flex-col gap-5">
+        <div className="container-page relative grid gap-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-14">
+          <Reveal className="flex flex-col gap-5 lg:col-span-5 lg:row-start-1">
               <p className="eyebrow inline-flex items-center gap-2.5 text-terracotta-ink">
                 <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
                 Start a conversation
@@ -78,6 +77,13 @@ export default function ContactPage() {
               </p>
             </Reveal>
 
+          <div className="flex flex-col gap-8 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+            {isDev && <SetupNotice />}
+            <Suspense fallback={<ContactFormFallback />}>
+              <ContactForm />
+            </Suspense>
+          </div>
+          <div className="flex flex-col gap-10 lg:sticky lg:top-28 lg:col-span-5 lg:row-start-2 lg:self-start">
             <Reveal delay={0.08}>
               <div className="flex flex-col gap-6 border-t border-line-strong/70 pt-8">
                 <h3 className="font-display text-lg font-bold text-forest">What happens after you write to us</h3>
@@ -113,13 +119,6 @@ export default function ContactPage() {
                 </p>
               </Reveal>
             )}
-          </div>
-
-          <div className="flex flex-col gap-8 lg:col-span-7">
-            {isDev && <SetupNotice />}
-            <Suspense fallback={<ContactFormFallback />}>
-              <ContactForm />
-            </Suspense>
           </div>
         </div>
       </section>

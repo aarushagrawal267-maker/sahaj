@@ -36,7 +36,10 @@ export function ShowcaseSection() {
       aria-labelledby="showcase-title"
       className="relative isolate overflow-hidden bg-sage section-y"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
         <div className="blueprint absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]" />
         <div className="absolute top-[-20rem] left-1/2 aspect-square w-[60rem] -translate-x-1/2 rounded-full bg-ivory/35 blur-3xl" />
       </div>
@@ -47,13 +50,18 @@ export function ShowcaseSection() {
           size="xl"
           title={
             <span id="showcase-title">
-              Meet Sahaj Kit. <span className="text-forest/70">Designed around people, not limitations.</span>
+              Meet Sahaj Kit.{" "}
+              <span className="text-forest/70">
+                Designed around people, not limitations.
+              </span>
             </span>
           }
           intro={
             <p>
-              We rethink familiar household objects and create simple adaptive accessories that make them easier to
-              use. Each design can be customised to suit the individual’s hand and the object they use every day.
+              We rethink familiar household objects and create simple adaptive
+              accessories that make them easier to use. Each design can be
+              customised to suit the individual’s hand and the object they use
+              every day.
             </p>
           }
           aside={

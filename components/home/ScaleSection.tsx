@@ -13,7 +13,10 @@ export function ScaleSection() {
       data-tone="dark"
       className="grain relative isolate overflow-hidden bg-forest text-ivory section-y"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
         <div className="blueprint-dark absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
         <div className="absolute -top-64 -right-48 aspect-square w-[42rem] rounded-full border border-ivory/[0.07]" />
         <div className="absolute -top-44 -right-28 aspect-square w-[30rem] rounded-full border border-ivory/[0.07]" />
@@ -25,11 +28,16 @@ export function ScaleSection() {
           tone="dark"
           size="xl"
           eyebrow="The scale"
-          title={<span id="scale-title">A challenge affecting millions of lives.</span>}
+          title={
+            <span id="scale-title">
+              A challenge affecting millions of lives.
+            </span>
+          }
           intro={
             <p>
-              India is ageing quickly, and many older adults already find routine tasks hard. These are the published
-              national figures behind our work.
+              India is ageing quickly, and many older adults already find
+              routine tasks hard. These are the published national figures
+              behind our work.
             </p>
           }
         />
@@ -38,16 +46,25 @@ export function ScaleSection() {
           {stats.map((s, i) => {
             const pct = s.suffix.trim() === "%";
             return (
-              <Reveal as="li" key={s.id} delay={i * 0.08} className="flex flex-col border-t border-ivory/15 pt-7">
+              <Reveal
+                as="li"
+                key={s.id}
+                delay={i * 0.08}
+                className="flex flex-col border-t border-ivory/15 pt-7"
+              >
                 <p
                   className={cn(
-                    "flex items-baseline gap-2 font-display leading-none font-extrabold tracking-[-0.045em] tabular-nums",
+                    "flex items-baseline gap-2 font-display leading-none font-extrabold tracking-[-0.04em] proportional-nums",
                     i < 2 ? "text-marigold" : "text-ivory",
                   )}
                 >
                   <span className="text-[clamp(4rem,2.6rem+4vw,6rem)]">
-                    <CountUp value={s.value} className="inline-block min-w-[2ch] text-left" />
-                    {pct && <span className="ml-0.5 text-[0.62em] tracking-[-0.02em]">%</span>}
+                    <CountUp value={s.value} />
+                    {pct && (
+                      <span className="ml-1 text-[0.6em] tracking-[-0.02em]">
+                        %
+                      </span>
+                    )}
                   </span>
                   {!pct && (
                     <span className="text-[clamp(1.25rem,1rem+0.8vw,1.6rem)] font-bold tracking-[-0.02em]">
@@ -55,10 +72,16 @@ export function ScaleSection() {
                     </span>
                   )}
                 </p>
-                <p className="mt-5 font-display text-lg leading-snug font-semibold text-ivory">{s.label}</p>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-ivory/70">{s.detail}</p>
+                <p className="mt-5 font-display text-lg leading-snug font-semibold text-ivory">
+                  {s.label}
+                </p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-ivory/70">
+                  {s.detail}
+                </p>
                 <p className="mt-auto flex flex-col gap-1 pt-6 text-[0.8125rem] leading-snug text-ivory/65">
-                  <span className="border-l-2 border-marigold/50 pl-3 font-semibold text-ivory/85">{s.year}</span>
+                  <span className="border-l-2 border-marigold/50 pl-3 font-semibold text-ivory/85">
+                    {s.year}
+                  </span>
                   <span className="border-l-2 border-ivory/10 pl-3">
                     <span className="sr-only">Source: </span>
                     {s.source}

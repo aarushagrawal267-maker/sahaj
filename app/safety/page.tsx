@@ -97,11 +97,11 @@ export default function SafetyPage() {
                 as="li"
                 key={p.title}
                 delay={(i % 3) * 0.06}
-                className="flex flex-col gap-10 rounded-[var(--radius-card)] bg-ivory p-6 ring-1 ring-line md:p-8"
+                className="flex flex-col gap-6 rounded-[var(--radius-card)] bg-ivory p-6 ring-1 ring-line md:gap-10 md:p-8"
               >
                 <span
                   aria-hidden="true"
-                  className="font-display text-5xl leading-none font-extrabold tracking-[-0.04em] text-forest/15"
+                  className="font-display text-4xl leading-none font-extrabold tracking-[-0.04em] text-forest/15 md:text-5xl"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>

@@ -88,7 +88,7 @@ export function PathwayCards() {
               <div
                 aria-hidden="true"
                 className={cn(
-                  "my-8 h-24 w-full transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] md:my-10",
+                  "my-6 h-16 w-full origin-left transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] sm:my-8 sm:h-24 md:my-10",
                   dark ? "text-marigold" : "text-forest",
                 )}
               >

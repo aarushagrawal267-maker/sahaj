@@ -272,7 +272,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
         />
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6">
         <TextField
           field="organisation"
           label="Organisation"
@@ -323,6 +323,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
         label="Message"
         required
         error={errors.message}
+        hintFirst
         hint={`Tell us a little about yourself and what you have in mind. At least ${CONTACT_LIMITS.messageMin} characters.`}
       >
         {(describedBy) => (
@@ -504,6 +505,7 @@ function FieldShell({
   required,
   optional,
   hint,
+  hintFirst,
   error,
   children,
 }: {
@@ -512,6 +514,8 @@ function FieldShell({
   required?: boolean;
   optional?: boolean;
   hint?: string;
+  /** Show the hint above the control (default: below it). */
+  hintFirst?: boolean;
   error?: string;
   children: (describedBy: string) => ReactNode;
 }) {
@@ -529,12 +533,17 @@ function FieldShell({
         )}
         {optional && <span className="text-sm font-medium text-ink-subtle">(optional)</span>}
       </label>
-      {hint && (
+      {hint && hintFirst && (
         <p id={hintId} className="-mt-1 text-sm leading-relaxed text-ink-muted">
           {hint}
         </p>
       )}
       {children(describedBy)}
+      {hint && !hintFirst && (
+        <p id={hintId} className="text-sm leading-relaxed text-ink-subtle">
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={errorId} className="flex items-start gap-1.5 text-sm font-medium text-terracotta-ink">
           <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

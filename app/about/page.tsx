@@ -9,6 +9,7 @@ import { Values } from "@/components/about/Values";
 import { DesignPhilosophy } from "@/components/about/DesignPhilosophy";
 import { Ambition } from "@/components/about/Ambition";
 import { TeamSection } from "@/components/about/TeamSection";
+import { AboutHeroVisual } from "@/components/about/AboutHeroVisual";
 
 export const metadata = pageMetadata({
   title: "Our Mission",
@@ -30,6 +31,7 @@ export default function AboutPage() {
             terms.
           </p>
         }
+        visual={<AboutHeroVisual />}
       />
       <Story />
       <NameMeaning />

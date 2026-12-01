@@ -59,9 +59,6 @@ export function RoadmapTimeline({ phases }: { phases: RoadmapPhase[] }) {
               )}
             >
               {i + 1}
-              {first && !reduce && (
-                <span className="absolute inset-0 animate-ping rounded-full bg-forest/25 [animation-duration:2.6s]" />
-              )}
             </span>
 
             <div className="flex flex-wrap items-center gap-2 pt-1.5 lg:pt-4">

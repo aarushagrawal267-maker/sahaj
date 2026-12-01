@@ -129,7 +129,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-x-clip pt-28 pb-20 sm:pt-32 lg:pt-36 lg:pb-28"
+      className="relative isolate overflow-x-clip pt-28 pb-6 sm:pt-32 lg:pt-36 lg:pb-10"
     >
       <style href="sk-home-hero" precedence="default">
         {heroCss}
@@ -308,19 +308,19 @@ export function Hero() {
                 slug="tumbler-handle"
                 delay={0.75}
                 floatDelay={0}
-                className="bottom-[14%] left-[-10%] sm:left-[-16%] lg:top-[16%] lg:bottom-auto lg:left-[-26%] xl:left-[-34%]"
+                className="bottom-[14%] left-[-10%] sm:left-[-16%] lg:top-[14%] lg:bottom-auto lg:left-[-14%] xl:left-[-18%]"
               />
               <FloatingProduct
                 slug="thick-adaptive-grips"
                 delay={0.95}
                 floatDelay={-2.2}
-                className="top-[52%] right-[-22%] hidden lg:block xl:right-[-26%]"
+                className="top-[48%] right-[-16%] hidden lg:block xl:right-[-24%]"
               />
               <FloatingProduct
                 slug="gas-knob-lever"
                 delay={1.15}
                 floatDelay={-4.4}
-                className="bottom-[12%] left-[-30%] hidden xl:block"
+                className="bottom-[18%] left-[-16%] hidden xl:block"
               />
               <MeasurementChip className="right-[-12%] bottom-[9%] hidden sm:block lg:right-[-14%]" />
             </ul>

@@ -856,7 +856,7 @@ async function checkContactForm(browser) {
         }
       } else {
         if (apiStatus === 200) b.warnings.push(`valid submit: API returned 200 but UI says not sent: "${outcome.text.slice(0, 120)}"`);
-        b.info.push(`valid submit: honest "not sent" state shown (API ${apiStatus}) — "${outcome.text.slice(0, 120)}"`);
+        b.info.push(`valid submit: honest "not sent" state shown (API ${apiStatus}) — "${outcome.text.replace(/\s+/g, " ").slice(0, 120)}"`);
       }
       // A 503 must not look like success anywhere visible either.
       if (apiStatus === 503) {

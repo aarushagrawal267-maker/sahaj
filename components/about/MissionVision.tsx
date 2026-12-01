@@ -56,13 +56,13 @@ export function MissionVision() {
           </Reveal>
         </div>
 
-        <Reveal className="mx-auto mt-20 max-w-5xl text-center md:mt-28">
+        <Reveal className="mx-auto mt-20 text-center md:mt-28">
           <figure>
             <p className="eyebrow text-ink-muted">Our philosophy</p>
             <blockquote className="mt-6">
               <p className="font-display text-display-xl font-bold text-forest">
-                {first}.{" "}
-                <span className="text-terracotta">{second}</span>
+                <span className="block">{first}.</span>
+                <span className="block text-terracotta">{second}</span>
               </p>
             </blockquote>
           </figure>

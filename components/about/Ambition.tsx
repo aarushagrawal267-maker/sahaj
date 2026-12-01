@@ -42,7 +42,7 @@ export function Ambition() {
             aria-hidden="true"
             focusable="false"
             viewBox="0 0 560 240"
-            className="pointer-events-none absolute -top-4 right-0 -z-10 w-[70rem] max-w-none opacity-80 md:w-[60rem]"
+            className="pointer-events-none absolute top-0 right-0 -z-10 hidden w-[44rem] max-w-none opacity-90 [mask-image:linear-gradient(to_left,black_35%,transparent)] md:block md:w-[58%] md:max-w-[52rem]"
           >
             {points.map((p, i) => (
               <circle

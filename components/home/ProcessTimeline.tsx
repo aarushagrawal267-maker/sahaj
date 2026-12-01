@@ -21,7 +21,13 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * progress line and a detail panel. Mobile: a vertical stepped list with
  * every summary visible. No autoplay.
  */
-export function ProcessTimeline({ steps, visuals }: { steps: TimelineStep[]; visuals: ReactNode[] }) {
+export function ProcessTimeline({
+  steps,
+  visuals,
+}: {
+  steps: TimelineStep[];
+  visuals: ReactNode[];
+}) {
   const [selected, setSelected] = useState(0);
   const [interacted, setInteracted] = useState(false);
   const reduce = useReducedMotion();
@@ -37,7 +43,8 @@ export function ProcessTimeline({ steps, visuals }: { steps: TimelineStep[]; vis
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     let next: number | null = null;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % total;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + total) % total;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      next = (i - 1 + total) % total;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = total - 1;
     if (next === null) return;
@@ -51,9 +58,16 @@ export function ProcessTimeline({ steps, visuals }: { steps: TimelineStep[]; vis
     <>
       {/* ---------------- Desktop / tablet ---------------- */}
       <div className="hidden md:block">
-        <div role="tablist" aria-label="Our method, step by step" className="relative grid grid-cols-4">
+        <div
+          role="tablist"
+          aria-label="Our method, step by step"
+          className="relative grid grid-cols-4"
+        >
           {/* Track */}
-          <div aria-hidden="true" className="absolute top-7 right-[12.5%] left-[12.5%] h-px bg-forest/15">
+          <div
+            aria-hidden="true"
+            className="absolute top-7 right-[12.5%] left-[12.5%] h-px bg-forest/15"
+          >
             <motion.div
               className="absolute inset-y-[-1px] left-0 origin-left rounded-full bg-terracotta"
               style={{ width: "100%" }}
@@ -97,7 +111,9 @@ export function ProcessTimeline({ steps, visuals }: { steps: TimelineStep[]; vis
                 <span
                   className={cn(
                     "font-display text-lg font-bold tracking-[-0.01em] transition-colors lg:text-xl",
-                    active ? "text-forest" : "text-forest/65 group-hover:text-forest",
+                    active
+                      ? "text-forest"
+                      : "text-forest/65 group-hover:text-forest",
                   )}
                 >
                   {s.title}
@@ -130,12 +146,21 @@ export function ProcessTimeline({ steps, visuals }: { steps: TimelineStep[]; vis
                 >
                   <div className="flex flex-col gap-6 p-9 lg:p-12">
                     <p className="font-display text-sm font-bold tracking-[0.14em] text-terracotta-ink tabular-nums">
-                      STEP {s.number} <span className="text-ink-subtle">/ {String(total).padStart(2, "0")}</span>
+                      STEP {s.number}{" "}
+                      <span className="text-ink-subtle">
+                        / {String(total).padStart(2, "0")}
+                      </span>
                     </p>
-                    <h3 className="font-display text-display-md font-bold text-forest">{s.title}</h3>
-                    <p className="max-w-md text-lead text-ink-muted">{s.summary}</p>
+                    <h3 className="font-display text-display-md font-bold text-forest">
+                      {s.title}
+                    </h3>
+                    <p className="max-w-md text-lead text-ink-muted">
+                      {s.summary}
+                    </p>
                     <div className="mt-2 flex flex-col gap-3">
-                      <p className="text-sm font-semibold text-forest">{s.listTitle}</p>
+                      <p className="text-sm font-semibold text-forest">
+                        {s.listTitle}
+                      </p>
                       <ul className="flex flex-wrap gap-2">
                         {s.list.map((item) => (
                           <li
@@ -147,11 +172,20 @@ export function ProcessTimeline({ steps, visuals }: { steps: TimelineStep[]; vis
                         ))}
                       </ul>
                     </div>
-                    {s.note && <p className="text-[0.8125rem] leading-snug text-ink-subtle">{s.note}</p>}
+                    {s.note && (
+                      <p className="text-[0.8125rem] leading-snug text-ink-subtle">
+                        {s.note}
+                      </p>
+                    )}
                   </div>
                   <div className="relative flex items-center justify-center bg-sage/60 p-8 lg:p-10">
-                    <div aria-hidden="true" className="blueprint absolute inset-0 opacity-60" />
-                    <div className="relative w-full max-w-[22rem]">{visuals[i]}</div>
+                    <div
+                      aria-hidden="true"
+                      className="blueprint absolute inset-0 opacity-60"
+                    />
+                    <div className="relative w-full max-w-[22rem]">
+                      {visuals[i]}
+                    </div>
                   </div>
                 </motion.div>
               </div>
@@ -162,15 +196,22 @@ export function ProcessTimeline({ steps, visuals }: { steps: TimelineStep[]; vis
 
       {/* ---------------- Mobile: vertical stepped list ---------------- */}
       <ol className="relative flex flex-col gap-10 md:hidden">
-        <span aria-hidden="true" className="absolute top-6 bottom-6 left-6 w-px bg-forest/15" />
+        <span
+          aria-hidden="true"
+          className="absolute top-6 bottom-6 left-6 w-px bg-forest/15"
+        />
         {steps.map((s) => (
           <li key={s.key} className="relative grid grid-cols-[3rem_1fr] gap-5">
             <span className="relative z-10 flex size-12 items-center justify-center rounded-full bg-forest font-display text-sm font-bold text-marigold tabular-nums">
               {s.number}
             </span>
             <div className="flex flex-col gap-2 pt-2.5">
-              <h3 className="font-display text-xl font-bold text-forest">{s.title}</h3>
-              <p className="text-base leading-relaxed text-ink-muted">{s.summary}</p>
+              <h3 className="font-display text-xl font-bold text-forest">
+                {s.title}
+              </h3>
+              <p className="text-base leading-relaxed text-ink-muted">
+                {s.summary}
+              </p>
             </div>
           </li>
         ))}

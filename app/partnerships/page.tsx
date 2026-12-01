@@ -172,13 +172,13 @@ export default function PartnershipsPage() {
                   </div>
                 }
               />
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <ul className="grid grid-cols-2 gap-3 lg:grid-cols-5">
                 {futureCategories.map((c, i) => (
                   <Reveal
                     as="li"
                     key={c.name}
                     delay={i * 0.05}
-                    className="flex flex-col gap-6 rounded-[1.25rem] border border-dashed border-forest/25 bg-ivory/70 p-5"
+                    className="flex flex-col gap-6 rounded-[1.25rem] border border-dashed border-forest/25 bg-ivory/70 p-4 last:col-span-2 sm:p-5 lg:last:col-span-1"
                   >
                     <span aria-hidden="true" className="flex items-center gap-2">
                       <span className="size-2 rounded-full border border-forest/40" />
