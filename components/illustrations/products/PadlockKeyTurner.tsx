@@ -19,16 +19,20 @@ function a11y(id: string, title?: string) {
 }
 
 /**
- * Turner outline in local space: centred on x = 0, the narrow collar starts
- * at y = 0 and the broad, waisted paddle ends at y = 112.
+ * Turner outline in local space: centred on x = 0. A narrow collar clasps the
+ * key bow (y = 0 to 26), then the part opens into two broad, rounded wings —
+ * a paddle wide enough to turn with the whole hand. Bottom edge at y = 120.
  */
 const TURNER =
-  "M -25 2 Q 0 -5 25 2 L 31 20 C 35 34 80 34 88 58 C 96 84 80 112 0 112 C -80 112 -96 84 -88 58 C -80 34 -35 34 -31 20 Z";
+  "M -22 0 Q 0 -6 22 0 L 26 24 C 28 32 34 36 46 34 C 62 31 76 28 90 36 C 104 45 106 80 96 98 C 86 116 56 120 0 120 C -56 120 -86 116 -96 98 C -106 80 -104 45 -90 36 C -76 28 -62 31 -46 34 C -34 36 -28 32 -26 24 Z";
 /** Centre of the key bow inside the collar. */
 const BOW_Y = 24;
-const HOLE_Y = 92;
+const HOLE_Y = 106;
+const PADDLE_HALF = 100;
+const PADDLE_BOTTOM = 120;
 
-const RIB_YS = [56, 63, 70, 77];
+/** Vertical grip ridges on each wing (x offsets from centre). */
+const RIDGE_XS = [54, 62, 70, 78, 86];
 
 function TurnerDefs({ id }: { id: string }) {
   return (
@@ -46,6 +50,11 @@ function TurnerDefs({ id }: { id: string }) {
       <radialGradient id={`${id}-tGloss`} cx="0.3" cy="0.3" r="0.6">
         <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.4" />
         <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={`${id}-dish`} cx="0.62" cy="0.7" r="0.75">
+        <stop offset="0" stopColor="#E7B39A" />
+        <stop offset="0.6" stopColor={T.base} />
+        <stop offset="1" stopColor={T.dark} />
       </radialGradient>
       <radialGradient id={`${id}-hole`} cx="0.6" cy="0.65" r="0.7">
         <stop offset="0" stopColor="#5E301F" />
@@ -66,7 +75,7 @@ function TurnerDefs({ id }: { id: string }) {
 
 /** Outer face of a turner half: layer lines, grip ribs, lanyard hole. */
 function TurnerOuter({ id }: { id: string }) {
-  const layers = Array.from({ length: 38 }, (_, i) => -4 + i * 3.1);
+  const layers = Array.from({ length: 41 }, (_, i) => -4 + i * 3.1);
   return (
     <g>
       {/* thickness: the second half peeks out behind */}
@@ -77,20 +86,30 @@ function TurnerOuter({ id }: { id: string }) {
         {layers.map((y) => (
           <path key={y} d={`M -100 ${y} H 100`} stroke={T.deep} strokeOpacity="0.12" strokeWidth="0.7" />
         ))}
-        <ellipse cx="-38" cy="44" rx="56" ry="34" fill={`url(#${id}-tGloss)`} />
-        {/* grip ribs, following the paddle's curve */}
-        {RIB_YS.map((y) => (
-          <g key={y}>
-            <path d={`M -62 ${y} Q 0 ${y + 10} 62 ${y}`} fill="none" stroke={T.deep} strokeOpacity="0.38" strokeWidth="2.6" strokeLinecap="round" />
-            <path d={`M -62 ${y + 2.4} Q 0 ${y + 12.4} 62 ${y + 2.4}`} fill="none" stroke="#F0C3AE" strokeOpacity="0.7" strokeWidth="1.3" strokeLinecap="round" />
-          </g>
-        ))}
+        <ellipse cx="-44" cy="52" rx="60" ry="34" fill={`url(#${id}-tGloss)`} />
+        {/* thumb dish in the centre of the paddle */}
+        <ellipse cx="0" cy="74" rx="34" ry="23" fill={`url(#${id}-dish)`} />
+        <path d="M -30 80 A 34 23 0 0 0 30 80" fill="none" stroke="#F0C3AE" strokeOpacity="0.75" strokeWidth="1.3" />
+        <path d="M -28 64 A 34 23 0 0 1 28 64" fill="none" stroke={T.deep} strokeOpacity="0.3" strokeWidth="1.4" />
+        {/* grip ridges on both wings, following the outline */}
+        {RIDGE_XS.flatMap((x) =>
+          [-1, 1].map((side) => {
+            const top = 44 + (x - 54) * 0.15;
+            const bot = 104 - (x - 54) * 0.45;
+            return (
+              <g key={`${x}${side}`} transform={`scale(${side} 1)`}>
+                <path d={`M ${x} ${top} Q ${x + 3} ${(top + bot) / 2} ${x} ${bot}`} fill="none" stroke={T.deep} strokeOpacity="0.34" strokeWidth="2.4" strokeLinecap="round" />
+                <path d={`M ${x - 2.2} ${top + 1} Q ${x + 0.8} ${(top + bot) / 2} ${x - 2.2} ${bot - 1}`} fill="none" stroke="#F0C3AE" strokeOpacity="0.65" strokeWidth="1.1" strokeLinecap="round" />
+              </g>
+            );
+          }),
+        )}
         <path d={TURNER} fill="none" stroke={T.deep} strokeOpacity="0.35" strokeWidth="2" transform="translate(1.4 1.4)" />
       </g>
       <path d={TURNER} fill="none" stroke="#F3CDBB" strokeOpacity="0.55" strokeWidth="1.2" transform="translate(-0.8 -0.8)" clipPath={`url(#${id}-turner)`} />
       {/* lanyard hole */}
-      <circle cy={HOLE_Y} r="8.5" fill={`url(#${id}-hole)`} />
-      <path d={`M -8 ${HOLE_Y + 3} A 8.5 8.5 0 0 0 8 ${HOLE_Y + 3}`} fill="none" stroke="#F0C3AE" strokeOpacity="0.8" strokeWidth="1.4" />
+      <circle cy={HOLE_Y} r="6" fill={`url(#${id}-hole)`} />
+      <path d={`M -5.6 ${HOLE_Y + 2} A 6 6 0 0 0 5.6 ${HOLE_Y + 2}`} fill="none" stroke="#F0C3AE" strokeOpacity="0.8" strokeWidth="1.4" />
       {/* pins joining the two halves */}
       {[-15, 15].map((x) => (
         <g key={x}>
@@ -185,7 +204,7 @@ export function PadlockKeyTurner({ className, title }: Props) {
         <ellipse cx="238" cy="326" rx="12" ry="3.5" fill="#5A431B" />
 
         {/* key turner, hanging from the key in the lock */}
-        <g transform="translate(238 344)">
+        <g transform="translate(238 342) scale(0.9)">
           <g filter={`url(#${id}-soft)`} opacity="0.28">
             <path d={TURNER} transform="translate(8 10)" fill="#16302A" />
           </g>
@@ -225,25 +244,25 @@ function TurnerInner({ id }: { id: string }) {
       {[-15, 15].map((x) => (
         <circle key={x} cx={x} cy={BOW_Y + 6} r="3.6" fill={T.deep} opacity="0.75" />
       ))}
-      <circle cy={HOLE_Y} r="8.5" fill={`url(#${id}-hole)`} />
+      <circle cy={HOLE_Y} r="6" fill={`url(#${id}-hole)`} />
     </g>
   );
 }
 
 export function PadlockKeyExploded({ className, title }: Props) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const s = 1.5;
+  const s = 1.3;
   const top = 150;
   const axisY = top + BOW_Y * s;
   const left = 170;
   const right = 630;
-  const hw = 92 * s; // paddle half-width (incl. edge)
-  const bottom = top + 112 * s;
+  const hw = PADDLE_HALF * s;
+  const bottom = top + PADDLE_BOTTOM * s;
   const dimY = bottom + 30;
   const line = { stroke: INK, strokeWidth: 1.3, fill: "none" } as const;
 
   return (
-    <svg viewBox="0 0 800 520" width="100%" className={className} {...a11y(id, title)}>
+    <svg viewBox="0 0 800 490" width="100%" className={className} {...a11y(id, title)}>
       {title && <title id={`${id}-title`}>{title}</title>}
       <defs>
         <TurnerDefs id={id} />
@@ -272,16 +291,16 @@ export function PadlockKeyExploded({ className, title }: Props) {
       </g>
 
       {/* assembly direction */}
-      <line x1="360" y1={axisY} x2="232" y2={axisY} {...line} markerEnd={`url(#${id}-arrow)`} />
-      <line x1="560" y1={axisY} x2="444" y2={axisY} {...line} markerEnd={`url(#${id}-arrow)`} />
+      <line x1="374" y1={axisY} x2="306" y2={axisY} {...line} markerEnd={`url(#${id}-arrow)`} />
+      <line x1="494" y1={axisY} x2="428" y2={axisY} {...line} markerEnd={`url(#${id}-arrow)`} />
 
       {/* callout: key slot */}
       <circle cx={left} cy={axisY} r="3.5" fill={INK} />
-      <path d={`M ${left} ${axisY} L ${left - 56} ${axisY - 70} H ${left - 150}`} {...line} />
-      <text x="20" y={axisY - 100} fontSize="24" fontWeight="700" fill={INK} style={DISPLAY}>
+      <path d={`M ${left} ${axisY} L ${left - 40} ${axisY - 64} H ${left - 140}`} {...line} />
+      <text x="30" y={axisY - 96} fontSize="24" fontWeight="700" fill={INK} style={DISPLAY}>
         Key slot
       </text>
-      <text x="20" y={axisY - 78} fontSize="21" fill={MUTED}>
+      <text x="30" y={axisY - 72} fontSize="21" fill={MUTED}>
         shaped to the key
       </text>
 
@@ -312,7 +331,7 @@ export function PadlockKeyExploded({ className, title }: Props) {
         Key
       </text>
 
-      <g transform="translate(400 492)">
+      <g transform="translate(400 462)">
         <rect x="-138" y="-19" width="276" height="38" rx="19" fill="#FFFFFF" fillOpacity="0.55" stroke={INK} strokeOpacity="0.25" />
         <text y="8" textAnchor="middle" fontSize="21" fontWeight="600" fill={INK} letterSpacing="0.3">
           Conceptual illustration

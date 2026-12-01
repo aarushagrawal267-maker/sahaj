@@ -1,0 +1,727 @@
+{
+  "baseUrl": "http://localhost:3100",
+  "generatedAt": "2026-12-01T11:04:06.258Z",
+  "durationSeconds": 170.6,
+  "summary": {
+    "checks": 52,
+    "failingChecks": 21,
+    "failures": 26,
+    "warnings": 0,
+    "passed": false
+  },
+  "pages": [
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/home-1440.png"
+    },
+    {
+      "route": "/",
+      "viewport": "1024x768",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/home-390.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "1440x900",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/about-1440.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "1024x768",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/about",
+      "viewport": "768x1024",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/about",
+      "viewport": "390x844",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/about-390.png"
+    },
+    {
+      "route": "/products",
+      "viewport": "1440x900",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Products — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/products-1440.png"
+    },
+    {
+      "route": "/products",
+      "viewport": "1024x768",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Products — Sahaj Kit"
+    },
+    {
+      "route": "/products",
+      "viewport": "768x1024",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        "retried once after the page navigated/reloaded during the first attempt"
+      ],
+      "title": "Products — Sahaj Kit"
+    },
+    {
+      "route": "/products",
+      "viewport": "390x844",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Products — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/products-390.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "1440x900",
+      "status": 200,
+      "errors": [
+        "console error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "How It Works — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/how-it-works-1440.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "1024x768",
+      "status": 200,
+      "errors": [
+        "page error: Error: Internal Next.js error: Router action dispatched before initialization.",
+        "console error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "How It Works — Sahaj Kit"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "768x1024",
+      "status": 200,
+      "errors": [
+        "console error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "How It Works — Sahaj Kit"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "390x844",
+      "status": 200,
+      "errors": [
+        "console error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "How It Works — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/how-it-works-390.png"
+    },
+    {
+      "route": "/impact",
+      "viewport": "1440x900",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/impact-1440.png"
+    },
+    {
+      "route": "/impact",
+      "viewport": "1024x768",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/impact",
+      "viewport": "768x1024",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)",
+        "page error: Error: Internal Next.js error: Router action dispatched before initialization."
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/impact",
+      "viewport": "390x844",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/impact-390.png"
+    },
+    {
+      "route": "/research",
+      "viewport": "1440x900",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Research & Innovation — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/research-1440.png"
+    },
+    {
+      "route": "/research",
+      "viewport": "1024x768",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Research & Innovation — Sahaj Kit"
+    },
+    {
+      "route": "/research",
+      "viewport": "768x1024",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Research & Innovation — Sahaj Kit"
+    },
+    {
+      "route": "/research",
+      "viewport": "390x844",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Research & Innovation — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/research-390.png"
+    },
+    {
+      "route": "/partnerships",
+      "viewport": "1440x900",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Partnerships — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/partnerships-1440.png"
+    },
+    {
+      "route": "/partnerships",
+      "viewport": "1024x768",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Partnerships — Sahaj Kit"
+    },
+    {
+      "route": "/partnerships",
+      "viewport": "768x1024",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Partnerships — Sahaj Kit"
+    },
+    {
+      "route": "/partnerships",
+      "viewport": "390x844",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Partnerships — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/partnerships-390.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "1440x900",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Contact & Pilot — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/contact-1440.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "1024x768",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Contact & Pilot — Sahaj Kit"
+    },
+    {
+      "route": "/contact",
+      "viewport": "768x1024",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Contact & Pilot — Sahaj Kit"
+    },
+    {
+      "route": "/contact",
+      "viewport": "390x844",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Contact & Pilot — Sahaj Kit",
+      "screenshot": "qa-output/screenshots/contact-390.png"
+    },
+    {
+      "route": "/safety",
+      "viewport": "1440x900",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/safety-1440.png"
+    },
+    {
+      "route": "/safety",
+      "viewport": "1024x768",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/safety",
+      "viewport": "768x1024",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/safety",
+      "viewport": "390x844",
+      "status": 404,
+      "errors": [
+        "HTTP status 404 (expected 200)"
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/safety-390.png"
+    },
+    {
+      "route": "/this-page-does-not-exist",
+      "viewport": "1440x900",
+      "status": 404,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/this-page-does-not-exist-1440.png"
+    },
+    {
+      "route": "/this-page-does-not-exist",
+      "viewport": "1024x768",
+      "status": 404,
+      "errors": [
+        "page error: Error: Internal Next.js error: Router action dispatched before initialization."
+      ],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/this-page-does-not-exist",
+      "viewport": "768x1024",
+      "status": 404,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned."
+    },
+    {
+      "route": "/this-page-does-not-exist",
+      "viewport": "390x844",
+      "status": 404,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "title": "Sahaj Kit — Everyday independence, thoughtfully redesigned.",
+      "screenshot": "qa-output/screenshots/this-page-does-not-exist-390.png"
+    }
+  ],
+  "metadataRoutes": [
+    {
+      "route": "/sitemap.xml",
+      "viewport": "http",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        "9 URLs in sitemap"
+      ]
+    },
+    {
+      "route": "/robots.txt",
+      "viewport": "http",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": []
+    },
+    {
+      "route": "/manifest.webmanifest",
+      "viewport": "http",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": []
+    },
+    {
+      "route": "/opengraph-image",
+      "viewport": "http",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": []
+    },
+    {
+      "route": "/twitter-image",
+      "viewport": "http",
+      "status": 200,
+      "errors": [],
+      "warnings": [],
+      "info": []
+    }
+  ],
+  "interactions": [
+    {
+      "route": "interaction: mobile menu",
+      "viewport": "390x844",
+      "status": null,
+      "errors": [
+        "#mobile-menu did not become visible after clicking the menu button",
+        "console error: Can't perform a React state update on a component that hasn't mounted yet. This indicates that you have a side-effect in your render function that asynchronously tries to update the component. Move this work to useEffect instead."
+      ],
+      "warnings": [],
+      "info": []
+    },
+    {
+      "route": "interaction: desktop nav",
+      "viewport": "1440x900",
+      "status": null,
+      "errors": [
+        "check failed: locator.evaluateAll: Execution context was destroyed, most likely because of a navigation"
+      ],
+      "warnings": [],
+      "info": []
+    },
+    {
+      "route": "interaction: contact form",
+      "viewport": "1440x900",
+      "status": null,
+      "errors": [
+        "no contact <form> found on /contact"
+      ],
+      "warnings": [],
+      "info": []
+    },
+    {
+      "route": "interaction: contact ?reason=clinical",
+      "viewport": "1440x900",
+      "status": null,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        "reason preselected as \"clinical\": OK"
+      ]
+    },
+    {
+      "route": "interaction: home tablist",
+      "viewport": "1440x900",
+      "status": null,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        "ArrowRight moves selection: OK"
+      ]
+    },
+    {
+      "route": "interaction: reduced motion",
+      "viewport": "1440x900",
+      "status": null,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        "h1 visible, no errors under reduced motion: OK"
+      ]
+    }
+  ],
+  "internalLinks": {
+    "route": "internal links",
+    "viewport": "—",
+    "status": null,
+    "errors": [
+      "broken link /about → 404 (linked from /, /about, /products, /how-it-works, /impact, /research, /partnerships, /contact, /safety, /this-page-does-not-exist, sitemap.xml)",
+      "broken link /impact → 404 (linked from /, /about, /products, /how-it-works, /impact, /research, /partnerships, /contact, /safety, /this-page-does-not-exist, sitemap.xml)",
+      "broken link /safety → 404 (linked from /, /about, /products, /how-it-works, /impact, /research, /partnerships, /contact, /safety, /this-page-does-not-exist, sitemap.xml)"
+    ],
+    "warnings": [],
+    "info": [
+      "9 unique internal paths checked",
+      "6 hash links checked"
+    ],
+    "linked": {
+      "/": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/about": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/products": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/how-it-works": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/impact": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/research": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/contact": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/contact?reason=pilot#contact-form": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist"
+      ],
+      "/partnerships": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/safety": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist",
+        "sitemap.xml"
+      ],
+      "/contact?reason=clinical#contact-form": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist"
+      ],
+      "/contact?reason=partnership#contact-form": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist"
+      ],
+      "/contact?reason=design#contact-form": [
+        "/",
+        "/about",
+        "/products",
+        "/how-it-works",
+        "/impact",
+        "/research",
+        "/partnerships",
+        "/contact",
+        "/safety",
+        "/this-page-does-not-exist"
+      ],
+      "/partnerships#future": [
+        "/products"
+      ],
+      "/contact?reason=general#contact-form": [
+        "/partnerships"
+      ]
+    }
+  }
+}

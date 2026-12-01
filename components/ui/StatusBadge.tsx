@@ -66,7 +66,7 @@ export function StageMeter({
                     : "text-forest"
                   : dark
                     ? "text-ivory/60"
-                    : "text-ink-subtle",
+                    : "text-ink-muted",
               )}
             >
               {s.label}

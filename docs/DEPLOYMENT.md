@@ -69,23 +69,44 @@ Configure **one**:
 - **Option B: Resend.** Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and
   `CONTACT_FROM_EMAIL`.
 
-If both are set, read `app/api/contact/route.ts` to see which one takes
-priority. It is simplest to configure only one.
+If `CONTACT_WEBHOOK_URL` is set, the webhook is used and the Resend
+variables are ignored. Resend is used only when there is no webhook and all
+three Resend variables are set.
 
-The validated submission contains these fields:
+How the route responds (see `app/api/contact/route.ts`):
+
+| Situation                                        | Response                               | What the visitor sees |
+| ------------------------------------------------ | -------------------------------------- | --------------------- |
+| Delivered (upstream returned 2xx)                | `200 { "ok": true }`                   | Success message       |
+| Body is not a JSON object                        | `400 { "error": "invalid_json" }`      | Error message         |
+| Validation failed                                | `400 { "errors": { field: message } }` | Errors next to fields |
+| Nothing configured                               | `503 { "error": "not_configured" }`    | "Not sent", plus the email fallback if `NEXT_PUBLIC_CONTACT_EMAIL` is set |
+| Upstream returned non-2xx, network error, or no reply in 10 s | `502 { "error": "delivery_failed" }` | "Not sent", plus the email fallback |
+
+The form includes a hidden honeypot field named `website`. If it is filled
+in, the route returns `200` without delivering anything, which quietly
+discards simple bots. When a delivery fails, the server log records only the
+upstream status code or error type. Names, email addresses and messages are
+never logged.
+
+**Webhook payload.** The route sends this JSON body with
+`Content-Type: application/json` and `Accept: application/json`:
 
 ```json
 {
-  "name": "…",
-  "email": "…",
-  "organisation": "…",      // optional
-  "reason": "pilot | clinical | partnership | design | general",
-  "message": "…"
+  "name": "Asha Rao",
+  "email": "asha@example.com",
+  "organisation": "",
+  "reason": "pilot",
+  "reasonLabel": "Joining the pilot as a family or participant",
+  "message": "…",
+  "submittedAt": "2026-12-01T10:15:00.000Z",
+  "source": "sahaj-kit-website"
 }
 ```
 
-The route may add metadata such as a subject line or timestamp. Check
-`app/api/contact/route.ts` for the exact payload it sends.
+`reason` is one of `pilot`, `clinical`, `partnership`, `design` or `general`.
+`organisation` is an empty string when the visitor leaves it blank.
 
 ### Option A: Formspree
 
@@ -119,9 +140,9 @@ Any HTTPS endpoint that accepts a JSON `POST` and returns a 2xx status works.
   `access_key` field in the JSON body. The webhook option sends only the
   contact payload, so Web3Forms will reject it unless the route is changed to
   include the key. Formspree or a Make or Zapier hook is simpler.
-- **Your own backend.** Accept `POST` with a JSON body and return 2xx on
-  success. Any other status is treated as a failed send, and the visitor is
-  told their message was not sent.
+- **Your own backend.** Accept `POST` with the JSON body above and return
+  2xx within 10 seconds. Any other status, or a timeout, produces
+  `502 delivery_failed`, and the visitor is told their message was not sent.
 
 Treat the webhook URL as a secret. Anyone who has it can post to your inbox.
 
@@ -135,13 +156,15 @@ Treat the webhook URL as a secret. Anyone who has it can post to your inbox.
    domain shows as verified. Using a subdomain such as `mail.your-domain.in`
    is fine.
 3. Create an API key with *Sending access* and set `RESEND_API_KEY`.
-4. Set `CONTACT_TO_EMAIL` to the inbox that should receive enquiries.
+4. Set `CONTACT_TO_EMAIL` to the inbox that should receive enquiries. For
+   several recipients, separate addresses with commas.
 5. Set `CONTACT_FROM_EMAIL` to an address **on the verified domain**, e.g.
    `Sahaj Kit website <website@mail.your-domain.in>`. Sending from an
    unverified domain fails.
-6. Redeploy, submit the live form, and confirm the email arrives. Replying
-   should go to the visitor if the route sets their address as `reply_to`.
-   Check this with your first test.
+6. Redeploy, submit the live form, and confirm the email arrives. The subject
+   is `Sahaj Kit enquiry — <reason>`, the body is plain text, and
+   `reply_to` is set to the visitor's address, so pressing *Reply* answers
+   them directly.
 
 Resend's shared test sender (`onboarding@resend.dev`) only delivers to the
 email address of the Resend account owner. Do not rely on it in production.
@@ -154,7 +177,7 @@ Test with a real submission on the deployed site, not only locally:
   expect.
 - Temporarily break the configuration (for example an invalid webhook URL on a
   preview deployment) and confirm the visitor is told the message was not sent.
-- With nothing configured, `curl` should show the 503:
+- With nothing configured, this `curl` should return the 503:
 
   ```bash
   curl -i -X POST https://your-preview-url/api/contact \
