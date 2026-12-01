@@ -37,7 +37,7 @@ export function RoadmapTimeline({ phases }: { phases: RoadmapPhase[] }) {
           <motion.li
             key={phase.title}
             className="relative flex flex-col gap-4"
-            initial={{ opacity: 0, y: reduce ? 0 : 18 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewport}
             transition={{ duration: reduce ? 0 : 0.7, delay, ease: EASE }}

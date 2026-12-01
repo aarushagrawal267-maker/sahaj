@@ -34,7 +34,6 @@ export function Navbar() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [origin, setOrigin] = useState<Origin>({ x: 0, y: 0, r: 2000 });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const modalRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll();
@@ -71,7 +70,7 @@ export function Navbar() {
   // and close automatically if the window grows to the desktop layout.
   useEffect(() => {
     if (!open) return;
-    const modal = modalRef.current;
+    const modal = panelRef.current;
     const button = menuButtonRef.current;
 
     // Lock scroll, compensating for a classic scrollbar so nothing shifts sideways.
@@ -94,7 +93,7 @@ export function Navbar() {
       Array.from(modal?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(
         (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden",
       );
-    panelRef.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+    modal?.querySelector<HTMLElement>("nav a[href]")?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -140,23 +139,18 @@ export function Navbar() {
   const clipTo = `circle(${origin.r}px at ${origin.x}px ${origin.y}px)`;
 
   return (
-    <div
-      ref={modalRef}
-      role={open ? "dialog" : undefined}
-      aria-modal={open ? true : undefined}
-      aria-label={open ? "Site menu" : undefined}
-    >
+    <>
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 pr-[var(--scrollbar-compensation,0px)] transition-[background-color,box-shadow] duration-500",
-          scrolled && !open
+          scrolled
             ? "bg-ivory/90 shadow-[0_1px_0_rgb(23_61_50/0.08),0_12px_32px_-24px_rgb(23_61_50/0.35)] backdrop-blur-md"
             : "bg-transparent",
         )}
       >
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
-          <Link href="/" aria-label={`${site.name} — home`} onClick={() => setOpen(false)} className="flex items-center rounded-lg">
-            <Logo tone={open ? "dark" : "light"} />
+          <Link href="/" aria-label={`${site.name} — home`} className="flex items-center rounded-lg">
+            <Logo />
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
@@ -199,12 +193,7 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <Link
               href={pilotCta.href}
-              tabIndex={open ? -1 : undefined}
-              aria-hidden={open ? true : undefined}
-              className={cn(
-                "group hidden h-11 items-center gap-2 rounded-full bg-forest px-5 font-display text-[0.9375rem] font-semibold text-ivory shadow-[0_10px_24px_-14px_rgb(23_61_50/0.7)] transition-[background-color,opacity] duration-300 hover:bg-forest-soft active:scale-[0.98] sm:inline-flex",
-                open && "pointer-events-none invisible opacity-0",
-              )}
+              className="group hidden h-11 items-center gap-2 rounded-full bg-forest px-5 font-display text-[0.9375rem] font-semibold text-ivory shadow-[0_10px_24px_-14px_rgb(23_61_50/0.7)] transition-colors duration-300 hover:bg-forest-soft active:scale-[0.98] sm:inline-flex"
             >
               {pilotCta.label}
               <ArrowRight
@@ -218,15 +207,10 @@ export function Navbar() {
               onClick={toggle}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              className={cn(
-                "inline-flex size-11 items-center justify-center rounded-full transition-colors duration-300 xl:hidden",
-                open
-                  ? "bg-ivory/10 text-ivory ring-1 ring-inset ring-ivory/15 hover:bg-ivory/20"
-                  : "bg-forest/[0.06] text-forest ring-1 ring-inset ring-forest/10 hover:bg-forest/[0.12]",
-              )}
+              aria-label="Open menu"
+              className="inline-flex size-11 items-center justify-center rounded-full bg-forest/[0.06] text-forest ring-1 ring-forest/10 transition-colors duration-300 ring-inset hover:bg-forest/[0.12] xl:hidden"
             >
-              {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+              <Menu className="size-5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -237,7 +221,7 @@ export function Navbar() {
           style={{ scaleX: progress }}
           className={cn(
             "absolute inset-x-0 bottom-0 h-[2px] origin-left bg-terracotta transition-opacity duration-300",
-            scrolled && !open ? "opacity-100" : "opacity-0",
+            scrolled ? "opacity-100" : "opacity-0",
           )}
         />
       </header>
@@ -247,8 +231,11 @@ export function Navbar() {
           <motion.div
             id="mobile-menu"
             ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
             data-tone="dark"
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-forest text-ivory xl:hidden"
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-forest pr-[var(--scrollbar-compensation,0px)] text-ivory xl:hidden"
             initial={reduce ? { opacity: 0 } : { clipPath: clipFrom }}
             animate={reduce ? { opacity: 1 } : { clipPath: clipTo }}
             exit={reduce ? { opacity: 0 } : { clipPath: clipFrom }}
@@ -260,7 +247,22 @@ export function Navbar() {
               <div className="absolute -right-10 -bottom-10 size-[14rem] rounded-full border border-ivory/10 md:size-[22rem]" />
             </div>
 
-            <div className="container-page relative flex flex-1 flex-col gap-10 pt-24 pb-8 sm:pt-28 md:pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-14">
+            {/* The menu's own bar mirrors the site header exactly, so the logo and button never move. */}
+            <div className="container-page relative flex h-[4.5rem] shrink-0 items-center justify-between gap-6 lg:h-20">
+              <Link href="/" aria-label={`${site.name} — home`} onClick={() => setOpen(false)} className="flex items-center rounded-lg">
+                <Logo tone="dark" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-ivory/10 text-ivory ring-1 ring-ivory/15 transition-colors ring-inset hover:bg-ivory/20"
+              >
+                <X className="size-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="container-page relative flex flex-1 flex-col gap-10 pt-6 pb-8 sm:pt-10 md:pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-14">
               <nav aria-label="Site" className="lg:col-span-7 lg:self-start">
                 <ul className="flex flex-col border-t border-ivory/10">
                   {primaryNav.map((item, i) => {
@@ -369,6 +371,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
 }

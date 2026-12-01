@@ -19,13 +19,6 @@ type Values = Record<Field, string> & { website: string };
 type Status = "idle" | "submitting" | "success" | "not_configured" | "rate_limited" | "error";
 
 const FIELD_ORDER: Field[] = ["name", "email", "organisation", "reason", "message"];
-const FIELD_LABELS: Record<Field, string> = {
-  name: "Full name",
-  email: "Email address",
-  organisation: "Organisation",
-  reason: "Reason for contacting",
-  message: "Message",
-};
 const fieldId = (f: Field) => `contact-${f}`;
 
 const reasonFrom = (v: string | null) => (isContactReason(v) ? v : "");
@@ -242,7 +235,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
                   }}
                   className="text-[0.9375rem] text-ink underline decoration-terracotta/60 underline-offset-4 hover:decoration-terracotta"
                 >
-                  {FIELD_LABELS[f]}: {errors[f]}
+                  {errors[f]}
                 </a>
               </li>
             ))}
