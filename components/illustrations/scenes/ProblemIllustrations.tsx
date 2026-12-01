@@ -180,8 +180,8 @@ function HandUpperRight({ uid, index, transform }: { uid: string; index: "pinch"
       <defs>
         <linearGradient id={id("fadeG")} gradientUnits="userSpaceOnUse" x1="300" y1="120" x2="372" y2="8">
           <stop offset="0" stopColor="#fff" />
-          <stop offset="0.45" stopColor="#fff" />
-          <stop offset="1" stopColor="#000" />
+          <stop offset="0.3" stopColor="#fff" />
+          <stop offset="0.85" stopColor="#000" />
         </linearGradient>
         <mask id={id("fade")} maskUnits="userSpaceOnUse" x="-200" y="-200" width="800" height="700">
           <rect x="-200" y="-200" width="800" height="700" fill={url("fadeG")} />
@@ -411,8 +411,7 @@ export function MedicationScene({ className, title }: Props) {
       {/* hand from the upper right; thumb pressing on a dome */}
       <HandUpperRight uid={uid} index="curl" transform="translate(3 -40)" />
 
-      <Strain x={180} y={150} rotate={-110} scale={0.85} />
-      <Strain x={218} y={134} rotate={20} scale={0.7} />
+      <Strain x={190} y={140} rotate={-75} scale={0.75} />
     </Svg>
   );
 }
@@ -566,16 +565,16 @@ export function RoutinesScene({ className, title }: Props) {
       </g>
 
       {/* thin steel spoon, half-lifted — too thin to pinch securely */}
-      <Contact uid={uid} cx={122} cy={224} rx={34} ry={5} />
-      <g transform="translate(100 222) rotate(-26)">
+      <Contact uid={uid} cx={122} cy={204} rx={34} ry={5} />
+      <g transform="translate(100 202) rotate(-26)">
         <ellipse cx="18" cy="0" rx="26" ry="14" fill={url("spoonBowl")} />
         <ellipse cx="13" cy="-3" rx="13" ry="5" fill="#fff" opacity="0.6" />
         <path d="M42 -2C60 -3 70 -3 90 -2.5L232 -3.2V3.2L90 2.5C70 3 60 3 42 2Z" fill={url("steel")} />
         <path d="M60 -1.2H228" stroke="#fff" strokeWidth="1" opacity="0.8" />
       </g>
-      <HandUpperRight uid={uid} index="pinch" transform="translate(32 -48) rotate(25 218 198)" />
+      <HandUpperRight uid={uid} index="pinch" transform="translate(32 -68) rotate(25 218 198)" />
 
-      <Strain x={240} y={120} rotate={-30} scale={0.85} />
+      <Strain x={226} y={112} rotate={-50} scale={0.8} />
     </Svg>
   );
 }

@@ -79,7 +79,7 @@ export function ProductShowcase({
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
       {/* ---------- Tab list ---------- */}
       <div className="lg:col-span-4 xl:col-span-4">
         <div

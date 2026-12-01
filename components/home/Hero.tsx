@@ -145,7 +145,7 @@ export function Hero() {
         <div className="absolute top-[-14rem] right-[-10rem] size-[46rem] rounded-full bg-cream/80 blur-2xl" />
       </div>
 
-      <div className="container-page grid items-center gap-16 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+      <div className="container-page grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-10 xl:gap-12">
         {/* ---------------- Copy ---------------- */}
         <div className="flex flex-col lg:col-span-7">
           <p
@@ -314,7 +314,7 @@ export function Hero() {
                 slug="thick-adaptive-grips"
                 delay={0.95}
                 floatDelay={-2.2}
-                className="top-[48%] right-[-16%] hidden lg:block xl:right-[-24%]"
+                className="top-[48%] right-[-24%] hidden xl:block"
               />
               <FloatingProduct
                 slug="gas-knob-lever"
@@ -322,7 +322,7 @@ export function Hero() {
                 floatDelay={-4.4}
                 className="bottom-[18%] left-[-16%] hidden xl:block"
               />
-              <MeasurementChip className="right-[-12%] bottom-[9%] hidden sm:block lg:right-[-14%]" />
+              <MeasurementChip className="right-[-12%] bottom-[9%] hidden sm:block lg:right-[-14%] lg:bottom-[4%] xl:bottom-[9%]" />
             </ul>
           </div>
         </div>
