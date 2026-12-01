@@ -51,8 +51,8 @@ export default function AboutPage() {
         title="Build this with us."
         text={
           <p>
-            We are looking for elderly people and caregivers willing to share their routines, and for organisations that
-            share our belief that independence should not be a luxury.
+            We are looking for elderly people and caregivers willing to show us their routines, and for organisations
+            that work with older people and want to help shape, make and test these designs carefully.
           </p>
         }
         primary={{ label: "Join Our Pilot", href: "/contact?reason=pilot#contact-form" }}

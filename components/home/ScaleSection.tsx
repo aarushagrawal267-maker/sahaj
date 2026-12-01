@@ -100,10 +100,13 @@ export function ScaleSection() {
                 href={statsSourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-marigold underline decoration-marigold/40 underline-offset-4 hover:decoration-marigold"
+                className="font-semibold text-marigold underline decoration-marigold/40 underline-offset-4 hover:decoration-marigold"
               >
                 LASI Wave 1 India Report – Executive Summary (IIPS et al., 2020)
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="ml-0.5 inline size-3.5 align-[-0.15em]"
+                />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
               , including Census of India 2011 figures and 2050 projections.

@@ -6,6 +6,7 @@ import { ProblemEvidence } from "@/components/research/ProblemEvidence";
 import { ExistingWork } from "@/components/research/ExistingWork";
 import { FunctionFit } from "@/components/research/FunctionFit";
 import { OurInnovation } from "@/components/research/OurInnovation";
+import { ResearchContents } from "@/components/research/ResearchContents";
 
 export const metadata = pageMetadata({
   title: "Research & Innovation",
@@ -22,11 +23,11 @@ export default function ResearchPage() {
         title="Grounded in research. Driven by thoughtful innovation."
         intro={
           <p>
-            Before we design anything, we want to understand the problem properly, and to learn from the people who have
-            worked on it before us. This page sets out the evidence we rely on, the work we build on, and where we think
-            we can genuinely help. We have kept a clear line between what is already known and what we propose.
+            Before we design anything, we want to understand the problem and learn from the people who worked on it
+            before us. This page keeps a clear line between what is already known and what we propose.
           </p>
         }
+        actions={<ResearchContents />}
         visual={<EvidenceLedger />}
       />
       <ProblemEvidence />

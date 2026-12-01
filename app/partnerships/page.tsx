@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -34,7 +35,7 @@ const offerings = [
   },
   {
     title: "Design-library licensing",
-    text: "Making a library of tested designs available to clinics and organisations that want to produce them responsibly.",
+    text: "Once designs have been tested and professionally reviewed, sharing them with clinics and organisations that want to produce them responsibly.",
   },
   {
     title: "Local 3D-printing partnerships",
@@ -103,19 +104,20 @@ export default function PartnershipsPage() {
       {/* What we aim to offer */}
       <section aria-labelledby="offer-title" className="section-y border-t border-line bg-cream/40">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <div className="flex flex-col gap-6 lg:sticky lg:top-32">
-              <Reveal>
-                <Tag kind="approach">Proposed</Tag>
-              </Reveal>
+          <div className="lg:col-span-5 xl:col-span-4">
+            <div className="flex flex-col gap-8 lg:sticky lg:top-32">
               <SectionHeading
                 eyebrow="What we aim to offer"
                 title={<span id="offer-title">From a single tool to a shared design library.</span>}
                 intro="Six ways we intend to make adaptive tools accessible. Each is a plan, not a product you can order today."
               />
+              <Reveal delay={0.1} className="flex flex-wrap gap-2">
+                <Tag kind="approach">Proposed</Tag>
+                <Tag kind="neutral">Not yet available</Tag>
+              </Reveal>
             </div>
           </div>
-          <ol className="grid border-t border-line-strong/70 sm:grid-cols-2 lg:col-span-8">
+          <ol className="grid border-t border-line-strong/70 sm:grid-cols-2 lg:col-span-7 xl:col-span-8">
             {offerings.map((o, i) => (
               <Reveal
                 as="li"
@@ -126,7 +128,9 @@ export default function PartnershipsPage() {
                 <span className="font-display text-sm font-semibold tabular-nums text-terracotta-ink" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-forest">{o.title}</h3>
+                <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-forest">
+                  <KeepHyphenated text={o.title} />
+                </h3>
                 <p className="max-w-sm text-[0.9375rem] leading-relaxed text-ink-muted">{o.text}</p>
               </Reveal>
             ))}
@@ -139,7 +143,7 @@ export default function PartnershipsPage() {
         <div className="container-page flex flex-col gap-14 md:gap-20">
           <SectionHeading
             eyebrow="Our growth roadmap"
-            title={<span id="roadmap-title">Small, careful steps — in this order.</span>}
+            title={<span id="roadmap-title">Small, careful steps, taken in order.</span>}
             intro="Five planned phases. Each depends on the one before it going well, so the timing is deliberately open."
             aside={
               <div className="flex flex-wrap gap-2 lg:justify-end">
@@ -164,7 +168,7 @@ export default function PartnershipsPage() {
               <SectionHeading
                 eyebrow="Looking further ahead"
                 title={<span id="future-title">Potential future product categories</span>}
-                intro="Ideas we hear about often, kept on a list for later. They are not in development, and may change completely once we learn from the pilot."
+                intro="Ideas we come back to often, kept on a list for later. None is in development, and the list may change completely once a pilot shows us what matters most."
                 aside={
                   <div className="flex flex-wrap gap-2 lg:justify-end">
                     <Tag kind="future">Future possibility</Tag>
@@ -185,7 +189,9 @@ export default function PartnershipsPage() {
                       <span className="h-px flex-1 border-t border-dashed border-forest/25" />
                     </span>
                     <div className="flex flex-col gap-1.5">
-                      <h3 className="font-display text-base font-bold text-forest">{c.name}</h3>
+                      <h3 className="font-display text-base font-bold text-forest">
+                        <KeepHyphenated text={c.name} />
+                      </h3>
                       <p className="text-sm leading-relaxed text-ink-muted">{c.note}</p>
                     </div>
                   </Reveal>
@@ -199,10 +205,20 @@ export default function PartnershipsPage() {
       <CTASection
         eyebrow="Partner with us"
         title="Let’s build a more accessible everyday world together."
-        text="If you run a clinic, a senior community, an old-age home, an NGO or a CSR programme — or you print, design or make — we’d value a conversation about where we could work together."
+        text="Whether you run a clinic, a senior community, an old-age home, an NGO or a CSR programme, or you print, design or make things yourself, we’d value an early conversation about where we could work together."
         primary={{ label: "Become a Partner", href: "/contact?reason=partnership#contact-form" }}
         secondary={{ label: "Discuss a Collaboration", href: "/contact?reason=general#contact-form" }}
       />
     </>
   );
+}
+
+/** Keeps hyphenated words such as "3D-printing" from breaking across lines. */
+function KeepHyphenated({ text }: { text: string }) {
+  return text.split(" ").map((word, w) => (
+    <Fragment key={w}>
+      {w > 0 && " "}
+      {word.includes("-") ? <span className="whitespace-nowrap">{word}</span> : word}
+    </Fragment>
+  ));
 }

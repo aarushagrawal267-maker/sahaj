@@ -1,16 +1,27 @@
 import { useId } from "react";
 
 /**
- * HandMeasureDiagram — explains the home fitting method (4:3, 400 × 300):
+ * HandMeasureDiagram — explains the home fitting method (4:3, cropped to 364 × 273):
  * an open, palm-down hand with two dimensions (A: width across the knuckles,
  * B: index-finger length) beside a printed paper template carrying four grip
  * reference circles (20 / 25 / 30 / 35 mm). Blueprint-thin annotation lines.
- * Server component; scales to its container.
+ * Server component; scales to its container. Labels are sized to stay
+ * legible at ~320px wide.
+ *
+ * Ids come from useId(), so render each placement as its own element: one
+ * element shown in two places (e.g. a hidden mobile copy and a desktop panel)
+ * would share ids, and the copy whose ids resolve into a display:none subtree
+ * loses its gradient and mask fills.
  */
 
 type Props = { className?: string; title?: string };
 
-const SKIN = { hi: "#E2B796", light: "#D3A27E", base: "#C08B64", dark: "#8E5C3D" };
+const SKIN = {
+  hi: "#E2B796",
+  light: "#D3A27E",
+  base: "#C08B64",
+  dark: "#8E5C3D",
+};
 const INK = "#173D32";
 const MUTED = "#545D59";
 
@@ -28,9 +39,16 @@ const FINGERS: FingerSpec[] = [
 ];
 const THUMB: FingerSpec[] = [
   { x: 84, y: 226, a: -130, len: 32, w: 21 },
-  { x: 84 + Math.cos(rad(-130)) * 32, y: 226 + Math.sin(rad(-130)) * 32, a: -110, len: 26, w: 18.5 },
+  {
+    x: 84 + Math.cos(rad(-130)) * 32,
+    y: 226 + Math.sin(rad(-130)) * 32,
+    a: -110,
+    len: 26,
+    w: 18.5,
+  },
 ];
-const PALM = "M78 162C78 148 86 141 98 141H148C161 141 168 150 167 163L163 236C161 252 154 262 150 274V300H94V274C88 262 81 250 79 236Z";
+const PALM =
+  "M78 162C78 148 86 141 98 141H148C161 141 168 150 167 163L163 236C161 252 154 262 150 274V300H94V274C88 262 81 250 79 236Z";
 
 /* Index-finger geometry for dimension B */
 const IDX = FINGERS[0];
@@ -39,8 +57,14 @@ const uy = Math.sin(rad(IDX.a));
 const px = Math.cos(rad(IDX.a - 90)); // perpendicular, pointing left of the finger
 const py = Math.sin(rad(IDX.a - 90));
 const B_OFF = 20;
-const bStart = { x: IDX.x + 4 * ux + px * B_OFF, y: IDX.y + 4 * uy + py * B_OFF };
-const bEnd = { x: IDX.x + (IDX.len + IDX.w / 2) * ux + px * B_OFF, y: IDX.y + (IDX.len + IDX.w / 2) * uy + py * B_OFF };
+const bStart = {
+  x: IDX.x + 4 * ux + px * B_OFF,
+  y: IDX.y + 4 * uy + py * B_OFF,
+};
+const bEnd = {
+  x: IDX.x + (IDX.len + IDX.w / 2) * ux + px * B_OFF,
+  y: IDX.y + (IDX.len + IDX.w / 2) * uy + py * B_OFF,
+};
 
 /* Template circles */
 const CIRCLE_GAP = 8;
@@ -73,8 +97,8 @@ function Arrow({ x, y, a }: { x: number; y: number; a: number }) {
 function Badge({ x, y, label }: { x: number; y: number; label: string }) {
   return (
     <g transform={`translate(${r2(x)} ${r2(y)})`}>
-      <circle r="11.5" fill={INK} />
-      <text y="5.2" textAnchor="middle" fontSize="15" fontWeight="700" fill="#F8F6EF" fontFamily="inherit">
+      <circle r="13" fill={INK} />
+      <text y="5.9" textAnchor="middle" fontSize="17" fontWeight="700" fill="#F8F6EF" fontFamily="inherit">
         {label}
       </text>
     </g>
@@ -87,10 +111,9 @@ export function HandMeasureDiagram({ className, title }: Props) {
   const url = (n: string) => `url(#${uid}-${n})`;
   const all = [...FINGERS, ...THUMB];
 
-
   return (
     <svg
-      viewBox="0 0 400 300"
+      viewBox="30 26 364 273"
       xmlns="http://www.w3.org/2000/svg"
       className={className ?? "block h-auto w-full"}
       role={title ? "img" : undefined}
@@ -155,8 +178,14 @@ export function HandMeasureDiagram({ className, title }: Props) {
           {FINGERS.map((f, i) => {
             const k1 = 0.42;
             const k2 = 0.72;
-            const p1 = { x: f.x + Math.cos(rad(f.a)) * f.len * k1, y: f.y + Math.sin(rad(f.a)) * f.len * k1 };
-            const p2 = { x: f.x + Math.cos(rad(f.a)) * f.len * k2, y: f.y + Math.sin(rad(f.a)) * f.len * k2 };
+            const p1 = {
+              x: f.x + Math.cos(rad(f.a)) * f.len * k1,
+              y: f.y + Math.sin(rad(f.a)) * f.len * k1,
+            };
+            const p2 = {
+              x: f.x + Math.cos(rad(f.a)) * f.len * k2,
+              y: f.y + Math.sin(rad(f.a)) * f.len * k2,
+            };
             return (
               <g key={i}>
                 <path d={`M${r2(p1.x - 5)} ${r2(p1.y + 1)}q5 -2.4 10 0`} />
@@ -184,19 +213,32 @@ export function HandMeasureDiagram({ className, title }: Props) {
           })}
         </g>
         {/* thin silver bangle */}
-        <path d="M94 262C110 268 134 268 150 262" stroke="#B9C0BD" strokeWidth="3.4" fill="none" strokeLinecap="round" />
-        <path d="M95 260.5C111 266 133 266 149 260.5" stroke="#fff" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.8" />
+        <path
+          d="M94 262C110 268 134 268 150 262"
+          stroke="#B9C0BD"
+          strokeWidth="3.4"
+          fill="none"
+          strokeLinecap="round"
+        />
+        <path
+          d="M95 260.5C111 266 133 266 149 260.5"
+          stroke="#fff"
+          strokeWidth="1"
+          fill="none"
+          strokeLinecap="round"
+          opacity="0.8"
+        />
       </g>
 
       {/* ── Dimension A: hand width across the knuckles ── */}
       <g stroke={INK} strokeWidth="1.2" fill="none" strokeLinecap="round">
         <path d="M77.5 144V176M168 144V176" strokeDasharray="2 3" opacity="0.7" />
         <path d="M79 166H166.5" />
-        <path d="M168 166H186" opacity="0.7" />
+        <path d="M168 166H185" opacity="0.7" />
       </g>
       <Arrow x={79} y={166} a={180} />
       <Arrow x={166.5} y={166} a={0} />
-      <Badge x={198} y={166} label="A" />
+      <Badge x={199} y={166} label="A" />
 
       {/* ── Dimension B: index-finger length ── */}
       <g stroke={INK} strokeWidth="1.2" fill="none" strokeLinecap="round">
@@ -213,41 +255,79 @@ export function HandMeasureDiagram({ className, title }: Props) {
 
       {/* ── Printed template sheet ── */}
       <g transform="rotate(-2.5 297 150)">
-        <rect x="214" y="44" width="170" height="220" rx="6" fill="#1F2A25" opacity="0.16" filter={url("shadow")} transform="translate(2 5)" />
+        <rect
+          x="214"
+          y="44"
+          width="170"
+          height="220"
+          rx="6"
+          fill="#1F2A25"
+          opacity="0.16"
+          filter={url("shadow")}
+          transform="translate(2 5)"
+        />
         <rect x="212" y="40" width="170" height="220" rx="6" fill={url("paper")} />
-        <rect x="221" y="49" width="152" height="202" rx="3" fill="none" stroke={INK} strokeWidth="1" strokeDasharray="5 4" opacity="0.55" />
+        <rect
+          x="221"
+          y="49"
+          width="152"
+          height="202"
+          rx="3"
+          fill="none"
+          stroke={INK}
+          strokeWidth="1"
+          strokeDasharray="5 4"
+          opacity="0.55"
+        />
         {/* scissors on the cut line */}
         <g transform="translate(244 251)" stroke={INK} strokeWidth="1.1" fill="#FFFEFA" opacity="0.8">
           <circle cx="-5" cy="4.5" r="2.6" />
           <circle cx="-5" cy="-4.5" r="2.6" />
           <path d="M-3 3.2L8 -2M-3 -3.2L8 2" fill="none" strokeLinecap="round" />
         </g>
-        <text x="232" y="75" fontSize="14" fontWeight="600" fill={INK} fontFamily="inherit">
+        <text x="231" y="76" fontSize="16" fontWeight="700" fill={INK} fontFamily="inherit">
           Printed template
         </text>
-        <path d="M232 84H272" stroke={INK} strokeWidth="1" opacity="0.35" />
+        <path d="M232 86H276" stroke={INK} strokeWidth="1" opacity="0.35" />
 
         {/* grip reference circles */}
         {CIRCLES.map((c) => (
           <g key={c.mm}>
             <circle cx={c.cx} cy={rowY} r={c.r} fill="#DCE8DC" opacity="0.7" />
             <circle cx={c.cx} cy={rowY} r={c.r} fill="none" stroke={INK} strokeWidth="1.2" />
-            <path d={`M${r2(c.cx - 3)} ${rowY}H${r2(c.cx + 3)}M${r2(c.cx)} ${rowY - 3}V${rowY + 3}`} stroke={INK} strokeWidth="0.8" opacity="0.6" />
-            <text x={r2(c.cx)} y={rowY + 34} textAnchor="middle" fontSize="14" fontWeight="600" fill={INK} fontFamily="inherit">
+            <path
+              d={`M${r2(c.cx - 3)} ${rowY}H${r2(c.cx + 3)}M${r2(c.cx)} ${rowY - 3}V${rowY + 3}`}
+              stroke={INK}
+              strokeWidth="0.8"
+              opacity="0.6"
+            />
+            <text
+              x={r2(c.cx)}
+              y={rowY + 36}
+              textAnchor="middle"
+              fontSize="16.5"
+              fontWeight="700"
+              fill={INK}
+              fontFamily="inherit"
+            >
               {c.mm}
             </text>
           </g>
         ))}
-        <text x="297" y={rowY + 52} textAnchor="middle" fontSize="12" fill={MUTED} fontFamily="inherit">
+        <text x="297" y={rowY + 56} textAnchor="middle" fontSize="13.5" fill={MUTED} fontFamily="inherit">
           grip diameter, mm
         </text>
 
         {/* write-in fields + a print-scale check ruler */}
-        <g fontSize="13" fontWeight="700" fill={INK} fontFamily="inherit">
-          <text x="232" y="218">A</text>
-          <text x="304" y="218">B</text>
+        <g fontSize="15" fontWeight="700" fill={INK} fontFamily="inherit">
+          <text x="232" y="218">
+            A
+          </text>
+          <text x="304" y="218">
+            B
+          </text>
         </g>
-        <path d="M246 219H290M318 219H362" stroke={INK} strokeWidth="1" opacity="0.45" />
+        <path d="M247 219H290M319 219H362" stroke={INK} strokeWidth="1" opacity="0.45" />
         <g stroke={INK} strokeWidth="0.9" opacity="0.5">
           <path d="M232 236H362" />
           {Array.from({ length: 14 }, (_, i) => (

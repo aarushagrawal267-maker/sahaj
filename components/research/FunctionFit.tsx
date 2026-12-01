@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getSource } from "@/lib/sources";
 import { Tag } from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
+import { referenceNumber } from "@/components/research/ExistingWork";
 
 const lessons = [
   {
@@ -24,6 +25,8 @@ const lessons = [
  */
 export function FunctionFit() {
   const paper = getSource("gallup-pearce-2018");
+  // "Authors — Journal, vol(issue), page" → a conventional reference order.
+  const [authors, journal] = (paper?.publisher ?? "").split(" — ");
 
   return (
     <section id="function-and-fit" aria-labelledby="function-fit-title" className="section-y pt-0!">
@@ -92,11 +95,24 @@ export function FunctionFit() {
                 </div>
 
                 {paper && (
+                  <p className="mt-auto border-l-2 border-sage-deep pl-4 text-[0.875rem] leading-relaxed text-ink-muted">
+                    <a
+                      href={`#source-${paper.id}`}
+                      className="font-semibold text-forest underline decoration-sage-deep decoration-2 underline-offset-2 hover:decoration-forest"
+                    >
+                      <span className="sr-only">Reference </span>[{referenceNumber(paper.id)}]
+                    </a>{" "}
+                    {authors} ({paper.year}). <cite className="not-italic">{paper.title}</cite>.
+                    {journal && <> {journal}.</>}
+                  </p>
+                )}
+
+                {paper && (
                   <a
                     href={paper.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 font-display text-[0.9375rem] font-semibold text-forest underline decoration-terracotta/50 decoration-2 underline-offset-4 hover:decoration-terracotta"
+                    className="group inline-flex min-h-11 w-fit items-center gap-2 font-display text-[0.9375rem] font-semibold text-forest underline decoration-terracotta/50 decoration-2 underline-offset-4 hover:decoration-terracotta"
                   >
                     Read the paper
                     <span className="sr-only">: {paper.title} (opens in a new tab)</span>

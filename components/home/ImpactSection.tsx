@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { homeImpactAreas, pilotResults } from "@/lib/impact";
+import { developmentStages, products } from "@/lib/products";
+import { processSteps } from "@/lib/process";
+import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tag } from "@/components/ui/Tag";
@@ -64,8 +67,45 @@ const marks = [
   </g>,
 ];
 
+type Evidence = {
+  kind: "research" | "approach" | "concept" | "neutral";
+  label: string;
+  text: string;
+  status: string;
+  /** 0–3: how much evidence exists today. Drives the small level meter. */
+  level: 0 | 1 | 2 | 3;
+};
+
 export function ImpactSection() {
   const hasResults = pilotResults.length > 0;
+  const designConcepts = products.filter((p) => p.stage === 0).length;
+  const prototypeConcepts = products.filter((p) => p.stage === 1).length;
+
+  const ledger: Evidence[] = [
+    {
+      kind: "research",
+      label: "Existing research",
+      text: "Published national figures on ageing and difficulty with daily activities (LASI Wave 1, survey 2017–18; Census of India 2011).",
+      status: "Published · cited",
+      level: 3,
+    },
+    {
+      kind: "approach",
+      label: "Our approach",
+      text: `A ${processSteps.length}-step method — ${processSteps
+        .map((s) => s.title)
+        .join(" → ")} — fitted to one person and one object at a time.`,
+      status: "Proposed",
+      level: 2,
+    },
+    {
+      kind: "concept",
+      label: "Our concepts",
+      text: `${products.length} concepts: ${prototypeConcepts} ${developmentStages[1].label.toLowerCase()}s and ${designConcepts} ${developmentStages[0].label.toLowerCase()}s. None has been user-tested.`,
+      status: "In development",
+      level: 1,
+    },
+  ];
 
   return (
     <section aria-labelledby="impact-title" className="section-y">
@@ -87,48 +127,52 @@ export function ImpactSection() {
           }
         />
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-5">
+        <Reveal className="mt-14 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line-strong pt-6 lg:mt-20">
+          <Tag kind="intended">Intended impact</Tag>
+          <p className="text-sm text-ink-muted">
+            What we are designing towards. None of it has been measured yet.
+          </p>
+        </Reveal>
+
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {homeImpactAreas.map((a, i) => (
             <Reveal
               as="li"
               key={a.title}
               delay={i * 0.07}
-              className="flex flex-col gap-5 rounded-[var(--radius-card)] bg-white/60 p-7 ring-1 ring-line"
+              className="flex gap-5 rounded-[var(--radius-card)] bg-white/60 p-6 ring-1 ring-line sm:flex-col sm:p-7"
             >
               <svg
                 viewBox="0 0 48 48"
-                className="size-12"
+                className="size-11 shrink-0 sm:size-12"
                 aria-hidden="true"
                 focusable="false"
               >
                 {marks[i]}
               </svg>
-              <div className="flex flex-col gap-2.5">
-                <h3 className="font-display text-xl leading-tight font-bold tracking-[-0.015em] text-forest">
+              <div className="flex flex-col gap-2">
+                <h3 className="font-display text-lg leading-tight font-bold tracking-[-0.015em] text-forest sm:text-xl">
                   {a.title}
                 </h3>
                 <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
                   {a.text}
                 </p>
               </div>
-              <Tag kind="intended" className="mt-auto">
-                Intended impact
-              </Tag>
             </Reveal>
           ))}
         </ul>
 
-        {/* Honesty ledger */}
+        {/* Honesty ledger: what exists today, layer by layer */}
         <Reveal className="mt-6 lg:mt-8">
           <div
             role="group"
             aria-labelledby="ledger-title"
             className="overflow-hidden rounded-[var(--radius-panel)] bg-cream ring-1 ring-line-strong/70"
           >
-            <div className="flex flex-col gap-2 border-b border-line-strong/70 px-7 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+            <div className="flex flex-col gap-1.5 border-b border-line-strong/70 px-6 py-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-10 sm:py-7">
               <h3
                 id="ledger-title"
-                className="font-display text-lg font-bold text-forest"
+                className="font-display text-xl font-bold tracking-[-0.015em] text-forest sm:text-2xl"
               >
                 Where the evidence stands
               </h3>
@@ -136,42 +180,25 @@ export function ImpactSection() {
                 Updated when pilot results exist — not before.
               </p>
             </div>
-            <div className="grid md:grid-cols-2">
-              <div className="flex flex-col gap-5 px-7 py-8 sm:px-10 sm:py-10">
-                <div className="flex items-center justify-between gap-3">
-                  <h4 className="font-display text-base font-bold text-forest">
-                    Intended impact
-                  </h4>
-                  <span className="font-display text-sm font-bold text-ink-muted tabular-nums">
-                    {homeImpactAreas.length} goals
-                  </span>
-                </div>
-                <ul className="flex flex-col gap-3">
-                  {homeImpactAreas.map((a) => (
-                    <li
-                      key={a.title}
-                      className="flex items-center gap-3 text-[0.9375rem] text-ink"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="size-2 shrink-0 rounded-full bg-marigold ring-4 ring-marigold/20"
-                      />
-                      {a.title}
-                    </li>
-                  ))}
-                </ul>
-              </div>
 
-              <div className="flex flex-col gap-5 border-t border-line-strong/70 bg-ivory/60 px-7 py-8 sm:px-10 sm:py-10 md:border-t-0 md:border-l">
-                <div className="flex items-center justify-between gap-3">
-                  <h4 className="font-display text-base font-bold text-forest">
-                    Demonstrated through user testing
-                  </h4>
-                  <span className="font-display text-sm font-bold text-ink-muted tabular-nums">
-                    {pilotResults.length}{" "}
-                    {pilotResults.length === 1 ? "result" : "results"}
-                  </span>
-                </div>
+            <ol className="divide-y divide-line-strong/60">
+              {ledger.map((row) => (
+                <li
+                  key={row.label}
+                  className="grid gap-3 px-6 py-6 sm:px-10 md:grid-cols-[13rem_1fr_11rem] md:items-center md:gap-8"
+                >
+                  <Tag kind={row.kind}>{row.label}</Tag>
+                  <p className="text-[0.9375rem] leading-relaxed text-ink">
+                    {row.text}
+                  </p>
+                  <LevelMeter level={row.level} label={row.status} />
+                </li>
+              ))}
+
+              <li className="grid gap-3 bg-ivory/70 px-6 py-7 sm:px-10 md:grid-cols-[13rem_1fr_11rem] md:items-start md:gap-8">
+                <Tag kind="neutral" className="md:mt-1">
+                  User-testing results
+                </Tag>
                 {hasResults ? (
                   <ul className="flex flex-col gap-3">
                     {pilotResults.map((r) => (
@@ -185,9 +212,9 @@ export function ImpactSection() {
                     ))}
                   </ul>
                 ) : (
-                  <div className="flex flex-1 flex-col justify-center gap-3 rounded-2xl border border-dashed border-line-strong p-6">
+                  <div className="flex flex-col gap-1.5 rounded-2xl border border-dashed border-line-strong px-5 py-4">
                     <p className="font-display text-lg font-bold text-forest">
-                      No results yet.
+                      None yet.
                     </p>
                     <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
                       Our pilot hasn’t begun measuring outcomes. When it does,
@@ -196,8 +223,13 @@ export function ImpactSection() {
                     </p>
                   </div>
                 )}
-              </div>
-            </div>
+                <LevelMeter
+                  level={hasResults ? 1 : 0}
+                  label={`${pilotResults.length} ${pilotResults.length === 1 ? "result" : "results"}`}
+                  className="md:mt-1.5"
+                />
+              </li>
+            </ol>
           </div>
         </Reveal>
 
@@ -215,5 +247,38 @@ export function ImpactSection() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/** Three short bars + a status word. Purely visual; the word carries the meaning. */
+function LevelMeter({
+  level,
+  label,
+  className,
+}: {
+  level: 0 | 1 | 2 | 3;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <p
+      className={cn(
+        "flex items-center gap-3 font-display text-sm font-semibold text-forest md:justify-end",
+        className,
+      )}
+    >
+      <span aria-hidden="true" className="flex gap-1">
+        {[1, 2, 3].map((n) => (
+          <span
+            key={n}
+            className={cn(
+              "h-3.5 w-1.5 rounded-full",
+              n <= level ? "bg-forest" : "bg-line-strong",
+            )}
+          />
+        ))}
+      </span>
+      {label}
+    </p>
   );
 }

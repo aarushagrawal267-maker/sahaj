@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
 import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   KitchenScene,
   MedicationScene,
@@ -114,25 +113,38 @@ export function ProblemSection() {
   return (
     <section aria-labelledby="problem-title" className="section-y">
       <div className="container-page">
-        <SectionHeading
-          eyebrow="The everyday problem"
-          title={
-            <span id="problem-title">
-              Ordinary objects. Extraordinary challenges.
-            </span>
-          }
-          intro={
-            <p>
-              Lighting the stove for morning chai. Pressing out the day’s
-              tablet. Sliding the bolt at night. Activities most of us never
-              think about can become slow, painful or impossible with arthritis,
-              stroke-related limitations, reduced grip strength or age-related
-              changes — and asking for help with them, every day, quietly chips
-              away at independence.
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <Reveal className="flex flex-col gap-5 lg:col-span-7">
+            <p className="eyebrow inline-flex items-center gap-2.5 text-terracotta-ink">
+              <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
+              The everyday problem
             </p>
-          }
-          size="xl"
-        />
+            <h2
+              id="problem-title"
+              className="font-display text-display-xl font-bold text-forest"
+            >
+              Ordinary objects.{" "}
+              <br className="hidden sm:block" />
+              <span className="text-terracotta-ink">Extraordinary</span>{" "}
+              challenges.
+            </h2>
+          </Reveal>
+          <Reveal
+            delay={0.1}
+            className="flex max-w-xl flex-col gap-4 lg:col-span-5 lg:pb-2"
+          >
+            <p className="font-display text-xl leading-snug font-semibold tracking-[-0.01em] text-forest sm:text-[1.375rem]">
+              Lighting the stove for morning chai. Pressing out the day’s
+              tablet. Sliding the bolt at night.
+            </p>
+            <p className="text-[1.0625rem] leading-relaxed text-ink-muted">
+              Moments most of us never think about can become slow, painful or
+              impossible with arthritis, stroke-related limitations, reduced
+              grip strength or age-related changes — and asking for help with
+              them, every day, quietly chips away at independence.
+            </p>
+          </Reveal>
+        </div>
 
         <ul className="mt-14 grid gap-4 md:grid-cols-2 md:gap-5 lg:mt-20 lg:grid-cols-12">
           {challenges.map((c, i) => {

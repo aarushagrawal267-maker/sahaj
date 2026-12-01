@@ -30,15 +30,15 @@ export function CTASection({
         <Reveal>
           <div
             data-tone="dark"
-            className="grain relative isolate overflow-hidden rounded-[var(--radius-panel)] bg-forest px-6 py-16 text-ivory sm:px-12 md:py-24 lg:px-20"
+            className="grain relative isolate overflow-hidden rounded-[var(--radius-panel)] bg-forest px-6 pt-14 pb-28 text-ivory sm:px-12 sm:pt-16 md:py-24 lg:px-20"
           >
             {/* Closing visual: rising arches and a marigold sun */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
               <div className="blueprint-dark absolute inset-0 opacity-70" />
-              <div className="absolute right-[-12%] bottom-[-55%] aspect-square w-[85%] rounded-full border border-ivory/10 md:right-[-6%] md:bottom-[-70%] md:w-[60%]" />
-              <div className="absolute right-[-4%] bottom-[-42%] aspect-square w-[62%] rounded-full border border-ivory/10 md:right-[2%] md:bottom-[-55%] md:w-[44%]" />
-              <div className="absolute right-[6%] bottom-[-30%] aspect-square w-[40%] rounded-full bg-forest-soft/70 md:right-[10%] md:bottom-[-38%] md:w-[28%]" />
-              <div className="animate-float-slow absolute top-[14%] right-[12%] size-16 rounded-full bg-marigold/90 shadow-[0_0_80px_20px_rgb(233_189_99/0.25)] md:size-24" />
+              <div className="absolute right-[-35%] bottom-[-30%] aspect-square w-[90%] rounded-full border border-ivory/10 md:right-[-6%] md:bottom-[-70%] md:w-[60%]" />
+              <div className="absolute right-[-20%] bottom-[-18%] aspect-square w-[60%] rounded-full border border-ivory/10 md:right-[2%] md:bottom-[-55%] md:w-[44%]" />
+              <div className="absolute right-[-8%] bottom-[-10%] aspect-square w-[36%] rounded-full bg-forest-soft/70 md:right-[10%] md:bottom-[-38%] md:w-[28%]" />
+              <div className="animate-float-slow absolute right-[2.25rem] bottom-[2rem] size-10 rounded-full bg-marigold/90 shadow-[0_0_60px_16px_rgb(233_189_99/0.22)] md:top-[14%] md:right-[12%] md:bottom-auto md:size-24 md:shadow-[0_0_80px_20px_rgb(233_189_99/0.25)]" />
               <LogoMark tone="dark" className="absolute right-[16%] bottom-[12%] hidden size-28 opacity-90 md:block lg:size-36" />
             </div>
 

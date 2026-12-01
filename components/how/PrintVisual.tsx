@@ -12,6 +12,8 @@ const STEP = 0.16; // seconds per layer
 /**
  * Stage 4 — a print head laying down layers of a terracotta grip sleeve.
  * Builds once when first seen; static and complete for reduced motion.
+ * Explicit `initial` values (not initial={false}) keep the server HTML and the
+ * first client render identical even when reduced motion is on.
  */
 export function PrintVisual({ className }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
@@ -21,12 +23,7 @@ export function PrintVisual({ className }: { className?: string }) {
   const topY = BASE_Y - LAYERS * LAYER_H;
 
   return (
-    <svg
-      ref={ref}
-      viewBox="20 10 400 372"
-      className={cn("h-auto w-full", className)}
-      role="img"
-    >
+    <svg ref={ref} viewBox="20 10 400 372" className={cn("h-auto w-full", className)} role="img">
       <title>Illustration: a 3D printer nozzle laying down layers of a terracotta grip sleeve.</title>
 
       {/* Frame */}
@@ -40,15 +37,20 @@ export function PrintVisual({ className }: { className?: string }) {
 
       {/* Gantry (moves up with the print) */}
       <motion.g
-        initial={false}
+        initial={{ y: BASE_Y - 222 }}
         animate={{ y: (done ? topY : BASE_Y) - 222 }}
         transition={reduce ? { duration: 0 } : { duration: LAYERS * STEP, ease: "linear", delay: 0.2 }}
       >
         <rect x="52" y="150" width="336" height="10" rx="5" fill="#59625E" />
         <motion.g
-          initial={false}
+          initial={{ x: 0 }}
           animate={done && !reduce ? { x: [0, 64, -64, 0] } : { x: 0 }}
-          transition={{ duration: (LAYERS * STEP) / 3, repeat: reduce ? 0 : 2, ease: "easeInOut", delay: 0.2 }}
+          transition={{
+            duration: (LAYERS * STEP) / 3,
+            repeat: reduce ? 0 : 2,
+            ease: "easeInOut",
+            delay: 0.2,
+          }}
         >
           <rect x="184" y="132" width="72" height="50" rx="10" fill="#242A27" />
           <rect x="194" y="142" width="22" height="6" rx="3" fill="#E9BD63" />
@@ -71,9 +73,12 @@ export function PrintVisual({ className }: { className?: string }) {
             height={LAYER_H - 1}
             rx="5"
             fill={i % 2 ? "#C77B5B" : "#BB7051"}
-            initial={false}
+            initial={{ opacity: 0, scaleX: 0.4 }}
             animate={{ opacity: done ? 1 : 0, scaleX: done ? 1 : 0.4 }}
-            style={{ transformOrigin: "220px center", transformBox: "view-box" }}
+            style={{
+              transformOrigin: "220px center",
+              transformBox: "view-box",
+            }}
             transition={reduce ? { duration: 0 } : { duration: 0.35, delay: 0.2 + i * STEP }}
           />
         );
@@ -87,7 +92,7 @@ export function PrintVisual({ className }: { className?: string }) {
         rx="4"
         fill="#9B5235"
         opacity="0.35"
-        initial={false}
+        initial={{ opacity: 0 }}
         animate={{ opacity: done ? 0.35 : 0 }}
         transition={reduce ? { duration: 0 } : { duration: 0.6, delay: 0.2 + LAYERS * STEP }}
       />

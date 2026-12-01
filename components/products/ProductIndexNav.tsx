@@ -83,7 +83,7 @@ export function ProductIndexNav({ items }: { items: Item[] }) {
                   <span
                     className={cn(
                       "text-[0.6875rem] font-bold tracking-[0.08em] tabular-nums",
-                      isActive ? "text-marigold" : "text-ink-subtle",
+                      isActive ? "text-marigold" : "text-ink-muted",
                     )}
                   >
                     {item.index}

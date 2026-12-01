@@ -79,14 +79,14 @@ export function ProductShowcase({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:gap-8">
       {/* ---------- Tab list ---------- */}
-      <div className="lg:col-span-4 xl:col-span-4">
+      <div className="xl:col-span-4">
         <div
           ref={listRef}
           role="tablist"
           aria-label="Sahaj Kit concepts"
-          className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+          className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0 xl:flex-col xl:flex-nowrap xl:gap-1 [&::-webkit-scrollbar]:hidden"
         >
           {products.map((p, i) => {
             const active = i === selected;
@@ -106,29 +106,29 @@ export function ProductShowcase({
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={cn(
                   "group relative flex min-h-11 shrink-0 snap-start items-center gap-3 rounded-full px-4 py-2.5 text-left transition-colors duration-300",
-                  "lg:min-h-0 lg:w-full lg:gap-5 lg:rounded-2xl lg:px-5 lg:py-4",
+                  "xl:min-h-0 xl:w-full xl:gap-5 xl:rounded-2xl xl:px-5 xl:py-4",
                   active
-                    ? "bg-forest text-ivory shadow-soft lg:bg-ivory lg:text-forest lg:shadow-soft lg:ring-1 lg:ring-line"
-                    : "bg-ivory/60 text-forest ring-1 ring-sage-deep hover:bg-ivory lg:bg-transparent lg:ring-0 lg:hover:bg-ivory/50",
+                    ? "bg-forest text-ivory shadow-soft xl:bg-ivory xl:text-forest xl:shadow-soft xl:ring-1 xl:ring-line"
+                    : "bg-ivory/60 text-forest ring-1 ring-sage-deep hover:bg-ivory xl:bg-transparent xl:ring-0 xl:hover:bg-ivory/50",
                 )}
               >
                 <span
                   className={cn(
-                    "font-display text-xs font-bold tabular-nums lg:text-sm",
+                    "font-display text-xs font-bold tabular-nums xl:text-sm",
                     active
-                      ? "text-marigold lg:text-terracotta-ink"
+                      ? "text-marigold xl:text-terracotta-ink"
                       : "text-forest/60",
                   )}
                 >
                   {p.index}
                 </span>
                 <span className="flex flex-col">
-                  <span className="font-display text-[0.9375rem] font-bold whitespace-nowrap lg:text-lg lg:tracking-[-0.01em]">
+                  <span className="font-display text-[0.9375rem] font-bold whitespace-nowrap xl:text-lg xl:tracking-[-0.01em]">
                     {p.name}
                   </span>
                   <span
                     className={cn(
-                      "hidden text-[0.8125rem] lg:block",
+                      "hidden text-[0.8125rem] xl:block",
                       active ? "text-ink-muted" : "text-forest/65",
                     )}
                   >
@@ -138,7 +138,7 @@ export function ProductShowcase({
                 <ArrowRight
                   aria-hidden="true"
                   className={cn(
-                    "ml-auto hidden size-4 shrink-0 transition-all duration-300 lg:block",
+                    "ml-auto hidden size-4 shrink-0 transition-all duration-300 xl:block",
                     active
                       ? "translate-x-0 text-forest opacity-100"
                       : "-translate-x-2 opacity-0",
@@ -148,14 +148,17 @@ export function ProductShowcase({
             );
           })}
         </div>
-        <p className="mt-6 hidden max-w-xs text-sm leading-relaxed text-forest/75 lg:block">
+        <p className="mt-6 hidden max-w-xs text-sm leading-relaxed text-forest/75 xl:block">
           Six concepts, each built around one familiar object. Select one to see
           the thinking behind it.
         </p>
       </div>
 
-      {/* ---------- Stage ---------- */}
-      <div className="lg:col-span-8 xl:col-span-8">
+      {/* ---------- Stage ----------
+          From md up, every panel shares one grid cell and inactive ones are
+          only visibility-hidden, so the stage is always as tall as the tallest
+          concept and nothing below it jumps when switching tabs. */}
+      <div className="md:grid xl:col-span-8">
         {products.map((p, i) => {
           const active = i === selected;
           const animateIn = active && interacted && !reduce;
@@ -165,12 +168,14 @@ export function ProductShowcase({
               role="tabpanel"
               id={`showcase-panel-${p.slug}`}
               aria-labelledby={`showcase-tab-${p.slug}`}
-              hidden={!active}
-              tabIndex={0}
-              className="rounded-[var(--radius-panel)] focus-visible:outline-offset-4"
+              tabIndex={active ? 0 : -1}
+              className={cn(
+                "flex flex-col rounded-[var(--radius-panel)] focus-visible:outline-offset-4 md:[grid-area:1/1]",
+                !active && "hidden md:invisible md:flex",
+              )}
             >
-              <div className="overflow-hidden rounded-[var(--radius-panel)] bg-ivory shadow-lift ring-1 ring-black/[0.03]">
-                <div className="grid md:grid-cols-[1.05fr_1fr]">
+              <div className="flex flex-1 flex-col overflow-hidden rounded-[var(--radius-panel)] bg-ivory shadow-lift ring-1 ring-black/[0.03]">
+                <div className="grid flex-1 md:grid-cols-[1.05fr_1fr]">
                   {/* Render on its plinth */}
                   <div className="relative isolate flex min-h-[18rem] items-center justify-center overflow-hidden bg-gradient-to-b from-[#f1eee4] to-cream px-8 pt-12 pb-14 sm:min-h-[22rem] md:min-h-[27rem]">
                     <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -241,7 +246,7 @@ export function ProductShowcase({
                       </span>
                     </p>
 
-                    <div className="flex flex-col gap-4">
+                    <div className="mt-auto flex flex-col gap-4">
                       <div className="flex flex-col gap-2">
                         <StatusBadge stage={p.stage} className="w-fit" />
                         <p className="text-[0.8125rem] leading-snug text-ink-muted">
@@ -253,7 +258,7 @@ export function ProductShowcase({
 
                     <Link
                       href={`/products#${p.slug}`}
-                      className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 font-display font-semibold text-forest underline decoration-terracotta/50 decoration-2 underline-offset-[6px] hover:decoration-terracotta"
+                      className="group -mt-1 inline-flex min-h-11 w-fit items-center gap-2 font-display font-semibold text-forest underline decoration-terracotta/50 decoration-2 underline-offset-[6px] hover:decoration-terracotta"
                     >
                       Full details
                       <span className="sr-only"> on the {p.name}</span>

@@ -229,7 +229,8 @@ export function HowItWorksSection() {
       <div className="container-page">
         <SectionHeading
           eyebrow="How it works"
-          size="xl"
+          size="lg"
+          align="center"
           title={
             <span id="process-title">
               From understanding a hand to redesigning an everyday experience.

@@ -77,10 +77,10 @@ export function PathwayCards() {
               )}
             >
               <div className="flex items-start justify-between gap-4">
-                <p className={cn("eyebrow min-h-[2.6em]", dark ? "text-marigold" : "text-terracotta-ink")}>{p.audience}</p>
+                <p className={cn("eyebrow sm:min-h-[2lh]", dark ? "text-marigold" : "text-terracotta-ink")}>{p.audience}</p>
                 <span
                   aria-hidden="true"
-                  className={cn("font-display text-sm font-semibold tabular-nums", dark ? "text-ivory/50" : "text-ink-subtle")}
+                  className={cn("font-display text-sm font-semibold tabular-nums", dark ? "text-ivory/60" : "text-ink-muted")}
                 >
                   0{i + 1}
                 </span>

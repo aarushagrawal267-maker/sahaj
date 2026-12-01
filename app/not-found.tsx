@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="container-page flex flex-col items-center gap-6 text-center">
         <LogoMark className="size-16" />
         <p className="eyebrow text-terracotta-ink">Page not found</p>
-        <h1 className="max-w-2xl font-display text-display-xl font-extrabold text-forest">
+        <h1 className="max-w-3xl font-display text-display-xl font-extrabold text-forest">
           This page isn’t here — but everything else is within easy reach.
         </h1>
         <p className="max-w-xl text-lead text-ink-muted">

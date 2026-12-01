@@ -73,7 +73,7 @@ function FloatingProduct({
 
 function MeasurementChip({ className }: { className?: string }) {
   return (
-    <li className={cn("sk-pop absolute z-10", className)} style={d(1.35)}>
+    <li className={cn("sk-pop absolute z-10", className)} style={d(1.05)}>
       <div
         className="animate-float-slow flex items-center gap-3 rounded-2xl bg-forest py-3 pr-4 pl-3 text-ivory shadow-float"
         style={{ animationDelay: "-3s" }}
@@ -145,112 +145,119 @@ export function Hero() {
         <div className="absolute top-[-14rem] right-[-10rem] size-[46rem] rounded-full bg-cream/80 blur-2xl" />
       </div>
 
-      <div className="container-page grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-        {/* ---------------- Copy ---------------- */}
-        <div className="flex flex-col lg:col-span-7">
-          <p
-            className="sk-rise eyebrow inline-flex items-center gap-2.5 text-terracotta-ink"
-            style={d(0.05)}
-          >
-            <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
-            Rethinking everyday independence
-          </p>
+      <div className="container-page grid grid-cols-1 items-center lg:grid-cols-12 lg:gap-x-10 xl:gap-x-12">
+        {/* ---------------- Copy ----------------
+            Below `sm` the copy wrapper dissolves (display: contents) so the arch
+            can sit between the headline and the lead — the first phone screen
+            is headline + illustration, not a wall of text. */}
+        <div className="contents lg:col-span-7 lg:row-start-1 lg:flex lg:flex-col">
+          <div className="order-1 flex flex-col">
+            <p
+              className="sk-rise eyebrow inline-flex items-center gap-2.5 text-[0.6875rem] tracking-[0.14em] text-terracotta-ink sm:text-xs sm:tracking-[0.16em]"
+              style={d(0.05)}
+            >
+              <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
+              Rethinking everyday independence
+            </p>
 
-          <h1
-            id="hero-title"
-            className="sk-rise mt-6 font-display text-display-2xl font-extrabold text-forest lg:text-[clamp(3.25rem,0.9rem+3.4vw,4.25rem)]"
-            style={d(0.12)}
-          >
-            Making everyday life{" "}
-            <span className="relative inline-block whitespace-nowrap">
-              easier
-              <svg
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 200 18"
-                preserveAspectRatio="none"
-                className="absolute -bottom-[0.1em] left-[-2%] h-[0.22em] w-[104%] overflow-visible text-terracotta"
-              >
-                <path
-                  d="M4 12.5C46 6.5 104 4 196 8.5"
-                  pathLength={1}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  className="sk-draw"
-                  style={d(0.85)}
-                />
-              </svg>
-            </span>
-            , one thoughtful innovation at a time.
-          </h1>
-
-          <p
-            className="sk-rise mt-7 max-w-[34rem] text-lead text-ink-muted"
-            style={d(0.22)}
-          >
-            Introducing thoughtfully designed, affordable assistive tools that
-            help elderly people and individuals with limited hand strength
-            regain confidence in everyday activities.
-          </p>
-
-          <div
-            className="sk-rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
-            style={d(0.3)}
-          >
-            <ButtonLink href="/products" size="lg" arrow>
-              Explore Our Solutions
-            </ButtonLink>
-            <ButtonLink href="/about" variant="secondary" size="lg">
-              Discover Our Mission
-            </ButtonLink>
+            <h1
+              id="hero-title"
+              className="sk-rise mt-5 font-display text-[clamp(2.5rem,1.2rem+5.4vw,3.5rem)] leading-[1.03] font-extrabold tracking-[-0.035em] text-forest sm:mt-6 sm:text-display-2xl lg:text-[clamp(3.25rem,0.9rem+3.4vw,4.25rem)]"
+              style={d(0.12)}
+            >
+              Making everyday life{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                easier
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 200 18"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-[0.1em] left-[-2%] h-[0.22em] w-[104%] overflow-visible text-terracotta"
+                >
+                  <path
+                    d="M4 12.5C46 6.5 104 4 196 8.5"
+                    pathLength={1}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    className="sk-draw"
+                    style={d(0.85)}
+                  />
+                </svg>
+              </span>
+              , one thoughtful innovation at a time.
+            </h1>
           </div>
 
-          <ul
-            aria-label="Where Sahaj Kit stands today"
-            className="sk-rise mt-12 grid gap-x-8 gap-y-4 border-t border-line pt-7 text-[0.9375rem] text-ink-muted sm:grid-cols-3 sm:gap-y-0"
-            style={d(0.4)}
-          >
-            <li className="flex items-start gap-3 sm:flex-col sm:gap-2.5">
-              <House
-                aria-hidden="true"
-                className="mt-0.5 size-[1.1rem] shrink-0 text-forest"
-                strokeWidth={1.75}
-              />
-              <span className="leading-snug">
-                Designed around Indian household objects
-              </span>
-            </li>
-            <li className="flex items-start gap-3 sm:flex-col sm:gap-2.5">
-              <Ruler
-                aria-hidden="true"
-                className="mt-0.5 size-[1.1rem] shrink-0 text-forest"
-                strokeWidth={1.75}
-              />
-              <span className="leading-snug">Sized to each hand</span>
-            </li>
-            <li className="flex items-start gap-3 sm:flex-col sm:gap-2.5">
-              <span
-                aria-hidden="true"
-                className="relative mt-[0.4rem] inline-flex size-2.5 shrink-0 sm:mt-1.5"
-              >
-                <span className="absolute inset-0 rounded-full bg-marigold/40 ring-4 ring-marigold/25" />
-                <span className="relative m-auto size-2 rounded-full bg-marigold" />
-              </span>
-              <Link
-                href="/safety"
-                className="leading-snug font-medium text-forest underline decoration-forest/25 decoration-1 underline-offset-[5px] transition-colors hover:decoration-terracotta"
-              >
-                Currently in concept &amp; prototype stage
-              </Link>
-            </li>
-          </ul>
+          <div className="order-3 mt-9 flex flex-col sm:mt-7">
+            <p
+              className="sk-rise max-w-[34rem] text-lead text-ink-muted"
+              style={d(0.22)}
+            >
+              We’re designing affordable, personalised assistive tools to help
+              elderly people and individuals with limited hand strength regain
+              confidence with the everyday objects already in their homes.
+            </p>
+
+            <div
+              className="sk-rise mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap"
+              style={d(0.3)}
+            >
+              <ButtonLink href="/products" size="lg" arrow>
+                Explore Our Solutions
+              </ButtonLink>
+              <ButtonLink href="/about" variant="secondary" size="lg">
+                Discover Our Mission
+              </ButtonLink>
+            </div>
+
+            <ul
+              aria-label="Where Sahaj Kit stands today"
+              className="sk-rise mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-7 text-[0.9375rem] text-ink-muted sm:mt-12 sm:grid-cols-3 sm:gap-y-0"
+              style={d(0.4)}
+            >
+              <li className="flex items-start gap-3 sm:flex-col sm:gap-2.5">
+                <House
+                  aria-hidden="true"
+                  className="mt-0.5 size-[1.1rem] shrink-0 text-forest"
+                  strokeWidth={1.75}
+                />
+                <span className="leading-snug">
+                  Designed around Indian household objects
+                </span>
+              </li>
+              <li className="flex items-start gap-3 sm:flex-col sm:gap-2.5">
+                <Ruler
+                  aria-hidden="true"
+                  className="mt-0.5 size-[1.1rem] shrink-0 text-forest"
+                  strokeWidth={1.75}
+                />
+                <span className="leading-snug">Sized to each hand</span>
+              </li>
+              <li className="flex items-start gap-3 sm:flex-col sm:gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="relative mt-[0.4rem] inline-flex size-2.5 shrink-0 sm:mt-1.5"
+                >
+                  <span className="absolute inset-0 rounded-full bg-marigold/40 ring-4 ring-marigold/25" />
+                  <span className="relative m-auto size-2 rounded-full bg-marigold" />
+                </span>
+                <Link
+                  href="/safety"
+                  className="-my-2.5 py-2.5 leading-snug font-medium text-forest underline decoration-forest/25 decoration-1 underline-offset-[5px] transition-colors hover:decoration-terracotta"
+                >
+                  Currently in concept &amp; prototype stage
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* ---------------- Arch visual ---------------- */}
-        <div className="relative mx-auto w-full max-w-[26rem] sm:max-w-[30rem] lg:col-span-5 lg:max-w-none">
-          <div className="relative mx-auto w-[84%] sm:w-[80%] lg:w-[88%] xl:w-[86%]">
+        <div className="relative order-2 mx-auto mt-10 w-full max-w-[24rem] sm:order-4 sm:mt-16 sm:max-w-[30rem] lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 lg:max-w-none">
+          <div className="relative mx-auto w-[80%] sm:w-[80%] lg:w-[88%] xl:w-[86%]">
             {/* Hairline orbits and the marigold sun */}
             <div
               aria-hidden="true"
@@ -273,7 +280,7 @@ export function Hero() {
             {/* The arch: a doorway/jharokha silhouette */}
             <div className="sk-rise relative" style={d(0.1)}>
               <div className="rounded-t-[999px] rounded-b-[2.25rem] bg-gradient-to-b from-sage to-sage-deep p-[3.5%] shadow-lift ring-1 ring-forest/[0.06]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[1.6rem] bg-cream ring-1 ring-forest/10">
+                <div className="relative aspect-[10/11] overflow-hidden sm:aspect-[4/5] rounded-t-[999px] rounded-b-[1.6rem] bg-cream ring-1 ring-forest/10">
                   <div className="sk-unveil absolute inset-0" style={d(0.2)}>
                     {photo ? (
                       <Image
@@ -293,36 +300,21 @@ export function Hero() {
                   </div>
                 </div>
               </div>
-              <p className="mt-3 text-center text-xs text-ink-subtle">
+              <p className="-mx-6 mt-3 text-center text-xs text-ink-subtle sm:mx-0">
                 {photo ? "Photograph" : "Illustration"} · products shown are
                 design concepts
               </p>
             </div>
 
-            {/* Floating product cards */}
-            <ul
-              aria-label="Concepts in development"
-              className="absolute inset-0"
-            >
+            {/* Two quiet annotations: the concept she is using, and how it is fitted */}
+            <ul aria-label="About this illustration" className="absolute inset-0">
               <FloatingProduct
                 slug="tumbler-handle"
                 delay={0.75}
                 floatDelay={0}
-                className="bottom-[14%] left-[-10%] sm:left-[-16%] lg:top-[14%] lg:bottom-auto lg:left-[-14%] xl:left-[-18%]"
+                className="bottom-[16%] left-[-12%] sm:bottom-[18%] sm:left-[-18%] lg:top-[15%] lg:bottom-auto lg:left-[-16%] xl:left-[-20%]"
               />
-              <FloatingProduct
-                slug="thick-adaptive-grips"
-                delay={0.95}
-                floatDelay={-2.2}
-                className="top-[48%] right-[-24%] hidden xl:block"
-              />
-              <FloatingProduct
-                slug="gas-knob-lever"
-                delay={1.15}
-                floatDelay={-4.4}
-                className="bottom-[18%] left-[-16%] hidden xl:block"
-              />
-              <MeasurementChip className="right-[-12%] bottom-[9%] hidden sm:block lg:right-[-14%] lg:bottom-[4%] xl:bottom-[9%]" />
+              <MeasurementChip className="right-[-10%] bottom-[6%] hidden sm:block lg:right-[-12%] lg:bottom-[3%] xl:right-[-16%] xl:bottom-[5%]" />
             </ul>
           </div>
         </div>

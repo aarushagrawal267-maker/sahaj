@@ -349,11 +349,11 @@ export function TumblerAttachDiagram({ className, title }: IllustrationProps) {
           <path d="M286 262V290" strokeDasharray="1 6" />
           <path d="M262 278H286" />
           <path d="M268 272L262 278L268 284M280 272L286 278L280 284" />
-          <path d="M274 284V330H246" />
+          <path d="M274 284V326H302" />
         </g>
         <circle cx="274" cy="278" r="3" fill={FOREST} />
       </g>
-      <text x={500 - 230 * S + 236 * S} y={20 + 330 * S + 5} textAnchor="end" fontSize="13" fontWeight="600" fill={FOREST} style={{ fontFamily: "inherit" }}>
+      <text x={500 - 230 * S + 308 * S} y={20 + 326 * S + 4.5} textAnchor="start" fontSize="13" fontWeight="600" fill={FOREST} style={{ fontFamily: "inherit" }}>
         air gap
       </text>
 

@@ -31,14 +31,14 @@ export function StageBoard() {
                     aria-hidden="true"
                     className={cn(
                       "inline-flex size-7 items-center justify-center rounded-full font-display text-xs font-bold",
-                      empty ? "text-ink-subtle ring-1 ring-line-strong" : "bg-forest text-marigold",
+                      empty ? "text-ink-muted ring-1 ring-line-strong" : "bg-forest text-marigold",
                     )}
                   >
                     {i + 1}
                   </span>
                   <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-forest">{stage.label}</h3>
                 </span>
-                <span className="font-display text-sm font-semibold tabular-nums text-ink-subtle">
+                <span className="font-display text-sm font-semibold tabular-nums text-ink-muted">
                   {items.length}
                   <span className="sr-only"> {items.length === 1 ? "product" : "products"}</span>
                 </span>
@@ -47,10 +47,10 @@ export function StageBoard() {
             </div>
 
             {empty ? (
-              <div className="mt-auto flex min-h-24 items-center justify-center rounded-2xl bg-cream/50 px-4 py-6 text-center">
+              <div className="mt-auto flex min-h-16 items-center justify-center rounded-2xl bg-cream/50 px-4 py-4 text-center md:min-h-24 md:py-6">
                 <p className="font-display text-sm font-semibold text-ink-muted">
                   None yet
-                  <span className="mt-1 block font-sans text-xs font-normal text-ink-subtle">
+                  <span className="mt-1 block font-sans text-xs font-normal text-ink-muted">
                     {i === 2 ? "No user testing has taken place." : "No product has reached this stage."}
                   </span>
                 </p>
@@ -68,7 +68,7 @@ export function StageBoard() {
                       </span>
                       <span className="flex min-w-0 flex-col">
                         <span className="truncate font-display text-[0.9375rem] font-semibold text-forest">{p.name}</span>
-                        <span className="text-xs text-ink-subtle">{p.category}</span>
+                        <span className="text-xs text-ink-muted">{p.category}</span>
                       </span>
                     </Link>
                   </li>

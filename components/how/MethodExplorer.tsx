@@ -10,6 +10,12 @@ import { cn } from "@/lib/cn";
 export type StageVisual = {
   /** The visual itself (server-rendered where possible). */
   node: ReactNode;
+  /**
+   * Optional alternative for small screens, where the stage visual is stacked
+   * under its text — e.g. real HTML text instead of an SVG whose labels would
+   * shrink below a legible size on a phone.
+   */
+  mobileNode?: ReactNode;
   /** Short caption shown under the visual. */
   caption: string;
 };
@@ -48,7 +54,7 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
 
   return (
     <div className="lg:grid lg:grid-cols-12 lg:gap-14 xl:gap-20">
-      <ol className="flex flex-col gap-16 md:gap-20 lg:col-span-5 lg:gap-0">
+      <ol className="flex flex-col gap-16 md:gap-20 lg:col-span-5 lg:gap-0 lg:pb-[8svh]">
         {steps.map((s, i) => (
           <li
             key={s.key}
@@ -59,12 +65,10 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
             }}
             className="lg:flex lg:min-h-[86svh] lg:flex-col lg:justify-center lg:py-16"
           >
-            <article
-              aria-labelledby={`stage-${s.key}-title`}
-              className="flex flex-col gap-6"
-            >
+            <article aria-labelledby={`stage-${s.key}-title`} className="flex flex-col gap-6">
               <div className="flex items-center gap-4">
                 <span
+                  aria-hidden="true"
                   className={cn(
                     "font-display text-[3.5rem] leading-none font-extrabold tracking-[-0.04em] text-forest tabular-nums transition-colors duration-500 md:text-[4.5rem]",
                     active === i ? "lg:text-forest" : "lg:text-sage-deep",
@@ -126,9 +130,9 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
               {/* Mobile: the stage's own visual, stacked under its text */}
               <figure className="flex flex-col gap-3 lg:hidden">
                 <div className="blueprint rounded-[var(--radius-card)] bg-cream/70 p-4 ring-1 ring-line sm:p-6">
-                  {visuals[i]?.node}
+                  {visuals[i]?.mobileNode ?? visuals[i]?.node}
                 </div>
-                <figcaption className="px-1 text-xs text-ink-subtle">{visuals[i]?.caption}</figcaption>
+                <figcaption className="px-1 text-xs leading-relaxed text-ink-muted">{visuals[i]?.caption}</figcaption>
               </figure>
             </article>
           </li>
@@ -156,7 +160,7 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                           )}
                         />
                       </span>
-                      <span className="flex items-baseline gap-2">
+                      <span className="flex items-baseline gap-2 xl:gap-2.5">
                         <span
                           className={cn(
                             "font-display text-sm font-extrabold tabular-nums transition-colors",
@@ -167,7 +171,7 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                         </span>
                         <span
                           className={cn(
-                            "truncate text-sm font-semibold transition-colors",
+                            "text-sm leading-snug font-semibold text-balance transition-colors",
                             active === i ? "text-forest" : "text-ink-subtle group-hover:text-forest",
                           )}
                         >
@@ -188,10 +192,13 @@ export function MethodExplorer({ steps, visuals }: { steps: ProcessStep[]; visua
                   initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.985 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.99 }}
-                  transition={{ duration: reduce ? 0.01 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: reduce ? 0.01 : 0.45,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
                   <div className="flex min-h-0 flex-1 items-center justify-center">{visuals[active]?.node}</div>
-                  <figcaption className="mt-4 flex items-center gap-2 text-xs text-ink-subtle">
+                  <figcaption className="mt-4 flex items-center gap-2 text-xs text-ink-muted">
                     <span aria-hidden="true" className="h-px w-5 bg-ink-subtle/50" />
                     {visuals[active]?.caption}
                   </figcaption>

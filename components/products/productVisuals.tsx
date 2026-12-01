@@ -24,8 +24,10 @@ type Visuals = {
     title: string;
     text: string;
     node: ReactNode;
-    /** Interactive diagrams provide their own accessible labelling. */
+    /** Interactive diagrams provide their own accessible labelling and get a full-width layout. */
     interactive?: boolean;
+    /** Phone-width minimum (a literal Tailwind class) so labels stay legible; the strip then scrolls sideways. */
+    mobileMinWidth?: string;
   };
 };
 
@@ -38,6 +40,7 @@ export const productVisuals: Record<ProductSlug, Visuals> = {
       label: "Conceptual before-and-after",
       title: "From a fingertip pinch to a palm push",
       text: "Left, the small knob as it is today. Right, the lever concept over a compatible knob — still pushed in and turned, but with the palm.",
+      mobileMinWidth: "min-w-[28rem]",
       node: (
         <GasKnobBeforeAfter
           className={full}
@@ -52,6 +55,7 @@ export const productVisuals: Record<ProductSlug, Visuals> = {
       label: "How it attaches",
       title: "A band below the rim, a handle away from the heat",
       text: "The clip band is sized to the family’s own tumblers, leaving a gap between the fingers and the steel wall.",
+      mobileMinWidth: "min-w-[34rem]",
       node: (
         <TumblerAttachDiagram
           className={full}
@@ -66,6 +70,7 @@ export const productVisuals: Record<ProductSlug, Visuals> = {
       label: "Three-step sequence",
       title: "Place, press, collect",
       text: "A broad press of the palm replaces the precise fingertip push that blister foil normally demands.",
+      mobileMinWidth: "min-w-[36rem]",
       node: (
         <TabletPopperSteps
           className={full}
@@ -80,6 +85,7 @@ export const productVisuals: Record<ProductSlug, Visuals> = {
       label: "Original vs. with accessory",
       title: "The same bolt, a bigger thing to hold",
       text: "A small, stiff bolt knob on the left; the lever attachment on the right gives the whole hand somewhere to grip.",
+      mobileMinWidth: "min-w-[28rem]",
       node: (
         <TowerBoltComparison
           className={full}
@@ -94,6 +100,7 @@ export const productVisuals: Record<ProductSlug, Visuals> = {
       label: "Exploded view",
       title: "Two halves, one key",
       text: "The key’s head seats in a slot shaped to it, then the two halves of a broad, textured handle close around it — so the whole hand can do the turning.",
+      mobileMinWidth: "min-w-[30rem]",
       node: (
         <PadlockKeyExploded
           className={full}

@@ -3,6 +3,7 @@ import { stats, type Stat } from "@/lib/stats";
 import { getSource } from "@/lib/sources";
 import { Tag } from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
+import { referenceNumber } from "@/components/research/ExistingWork";
 
 const byId = (id: string) => stats.find((s) => s.id === id) as Stat;
 
@@ -28,25 +29,51 @@ function DotGrid({ filled }: { filled: number }) {
   );
 }
 
+/** Source line with a cross-reference to the numbered entry in "Learning from existing work". */
 function SourceNote({ stat }: { stat: Stat }) {
   return (
-    <p className="text-[0.8125rem] leading-relaxed text-ivory/70">
-      <span className="font-semibold text-ivory/85">Source: </span>
-      {stat.source}. <span className="whitespace-nowrap">{stat.year}.</span>
+    <p className="text-[0.8125rem] leading-relaxed text-ivory/75">
+      <span className="font-semibold text-ivory/90">Source: </span>
+      {stat.source}
+      <span aria-hidden="true"> · </span>
+      <span className="sr-only">. </span>
+      <span className="whitespace-nowrap">{stat.year}</span>
+      <span aria-hidden="true"> · </span>
+      <span className="sr-only">. </span>
+      <a
+        href={`#source-${stat.sourceId}`}
+        className="whitespace-nowrap text-ivory/90 underline decoration-marigold/50 underline-offset-2 hover:text-marigold hover:decoration-marigold"
+      >
+        <span className="sr-only">See reference </span>
+        <span aria-hidden="true">Ref. </span>[{referenceNumber(stat.sourceId)}]
+      </a>
     </p>
   );
 }
 
-function ActivityStat({ stat, abbr, name, examples }: { stat: Stat; abbr: string; name: string; examples: string }) {
+function ActivityStat({
+  stat,
+  abbr,
+  name,
+  gist,
+  examples,
+}: {
+  stat: Stat;
+  abbr: string;
+  name: string;
+  /** Two or three words, kept to one line so the two cards align. */
+  gist: string;
+  examples: string;
+}) {
   return (
     <div className="flex h-full flex-col gap-8 rounded-[var(--radius-card)] bg-ivory/[0.045] p-6 ring-1 ring-ivory/10 sm:p-8 md:p-10">
       <div className="flex items-start justify-between gap-6">
         <div>
-          <p className="eyebrow text-marigold">
+          <p className="eyebrow whitespace-nowrap text-marigold">
             <abbr title={name} className="no-underline">
               {abbr}
             </abbr>
-            <span className="text-ivory/70"> · {name}</span>
+            <span className="text-ivory/75"> · {gist}</span>
           </p>
           <p className="mt-5 font-display text-[clamp(4.5rem,3rem+5vw,7.5rem)] leading-[0.9] font-extrabold tracking-[-0.05em] text-ivory tabular-nums">
             {stat.value}
@@ -60,7 +87,9 @@ function ActivityStat({ stat, abbr, name, examples }: { stat: Stat; abbr: string
       <p className="max-w-[34ch] font-display text-xl leading-snug font-semibold text-ivory">
         of people aged 60+ {stat.label}.
       </p>
-      <p className="max-w-[52ch] leading-relaxed text-ivory/75">{examples}</p>
+      <p className="max-w-[52ch] leading-relaxed text-ivory/75">
+        <span className="font-semibold text-ivory/90">{name}</span> {examples}
+      </p>
       <div className="mt-auto border-t border-ivory/10 pt-5">
         <SourceNote stat={stat} />
       </div>
@@ -100,8 +129,8 @@ export function ProblemEvidence() {
             <Tag kind="research">Existing research</Tag>
             <p className="text-lead text-ivory/80">
               The Longitudinal Ageing Study in India is the country&rsquo;s first nationally representative survey of
-              people aged 45 and above. Its first wave gives the clearest national picture yet of how older Indians
-              manage daily life.
+              people aged 45 and above. Its first wave, carried out in 2017&ndash;18, asked how people manage everyday
+              activities, from dressing and eating to cooking and taking medicines.
             </p>
           </Reveal>
         </div>
@@ -112,7 +141,8 @@ export function ProblemEvidence() {
               stat={adl}
               abbr="ADL"
               name="Activities of daily living"
-              examples="ADLs are basic self-care: eating, dressing, bathing, using the toilet, getting in and out of bed."
+              gist="Basic self-care"
+              examples="cover eating, dressing, bathing, using the toilet and getting in and out of bed."
             />
           </Reveal>
           <Reveal delay={0.08} className="h-full">
@@ -120,7 +150,8 @@ export function ProblemEvidence() {
               stat={iadl}
               abbr="IADL"
               name="Instrumental activities of daily living"
-              examples="IADLs are the activities that keep a household running: preparing meals, taking medicines, managing money, shopping for groceries, making a phone call."
+              gist="Running a household"
+              examples="include preparing meals, taking medicines, managing money, shopping for groceries and making a phone call."
             />
           </Reveal>
         </div>
@@ -190,18 +221,26 @@ export function ProblemEvidence() {
             <p className="eyebrow text-ivory/70">Cited in this section</p>
             <ul className="mt-4 flex flex-col divide-y divide-ivory/10 border-y border-ivory/10">
               {[
-                { s: lasi, short: "LASI Wave 1 Executive Summary", by: "IIPS et al., 2020" },
-                { s: cohort, short: "Cohort Profile: LASI", by: "Perianayagam et al., International Journal of Epidemiology, 2022" },
+                { s: lasi, ref: referenceNumber("lasi-executive-summary"), short: "LASI Wave 1 Executive Summary", by: "IIPS et al., 2020" },
+                {
+                  s: cohort,
+                  ref: referenceNumber("lasi-cohort-profile"),
+                  short: "Cohort Profile: LASI",
+                  by: "Perianayagam et al., International Journal of Epidemiology, 2022",
+                },
               ].map(
-                ({ s, short, by }) =>
+                ({ s, ref, short, by }) =>
                   s && (
                     <li key={s.id}>
                       <a
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex min-h-16 items-center justify-between gap-6 py-4 transition-colors"
+                        className="group grid min-h-16 grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 py-4 transition-colors"
                       >
+                        <span aria-hidden="true" className="font-display text-sm font-bold text-marigold tabular-nums">
+                          [{ref}]
+                        </span>
                         <span className="flex flex-col gap-1">
                           <span className="font-display font-semibold text-ivory group-hover:text-marigold">{short}</span>
                           <span className="text-[0.8125rem] text-ivory/70">{by}</span>

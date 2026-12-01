@@ -51,23 +51,24 @@ export function ShowcaseSection() {
           title={
             <span id="showcase-title">
               Meet Sahaj Kit.{" "}
+              <br className="hidden sm:block" />
               <span className="text-forest/70">
                 Designed around people, not limitations.
               </span>
             </span>
           }
-          intro={
-            <p>
-              We rethink familiar household objects and create simple adaptive
-              accessories that make them easier to use. Each design can be
-              customised to suit the individual’s hand and the object they use
-              every day.
-            </p>
-          }
           aside={
-            <div className="flex flex-wrap gap-2 lg:max-w-[16rem] lg:justify-end">
-              <Tag kind="concept">Conceptual products</Tag>
-              <Tag kind="approach">Personalised by design</Tag>
+            <div className="flex max-w-xl flex-col gap-5 lg:max-w-sm lg:pb-2">
+              <p className="text-[1.0625rem] leading-relaxed text-forest/80">
+                We rethink familiar household objects and create simple adaptive
+                accessories that make them easier to use. Each design can be
+                customised to suit the individual’s hand and the object they use
+                every day.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Tag kind="concept">Conceptual products</Tag>
+                <Tag kind="approach">Personalised by design</Tag>
+              </div>
             </div>
           }
         />

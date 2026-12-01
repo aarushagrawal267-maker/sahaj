@@ -12,8 +12,8 @@ const principles = [
     text: "The steel tumbler stays exactly as it is; we add a handle. Nobody should have to relearn how to drink their tea.",
   },
   {
-    title: "Make it look like a well-made household tool, not medical equipment.",
-    text: "Warm colours, careful proportions and honest materials. Something you would leave on the counter.",
+    title: "A household tool, not medical equipment.",
+    text: "Warm colours, careful proportions and honest materials: something you would happily leave on the kitchen counter.",
   },
   {
     title: "Test, listen, improve.",

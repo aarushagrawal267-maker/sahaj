@@ -12,7 +12,10 @@ const R = 196; // ring radius
 function polar(angleDeg: number, r = R) {
   const a = (angleDeg * Math.PI) / 180;
   // Rounded so server and client render identical path strings.
-  return { x: Math.round((C + r * Math.cos(a)) * 100) / 100, y: Math.round((C + r * Math.sin(a)) * 100) / 100 };
+  return {
+    x: Math.round((C + r * Math.cos(a)) * 100) / 100,
+    y: Math.round((C + r * Math.sin(a)) * 100) / 100,
+  };
 }
 
 /**
@@ -50,7 +53,7 @@ export function FeedbackLoop({ steps }: { steps: Step[] }) {
   return (
     <div ref={wrap} className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
       {/* Ring diagram (decorative mirror of the list) */}
-      <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-[44rem] md:block lg:col-span-7">
+      <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-[44rem] lg:col-span-7 lg:block">
         <svg viewBox="-40 10 680 580" className="h-auto w-full overflow-visible">
           <circle cx={C} cy={C} r={R} fill="none" stroke="rgb(248 246 239 / 0.035)" strokeWidth="64" />
           <circle cx={C} cy={C} r={R} fill="none" stroke="rgb(248 246 239 / 0.12)" strokeWidth="1" />
@@ -100,7 +103,10 @@ export function FeedbackLoop({ steps }: { steps: Step[] }) {
                   cy={p.y}
                   initial={false}
                   animate={{ r: isActive ? 38 : 29 }}
-                  transition={{ duration: reduce ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: reduce ? 0 : 0.4,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   fill={isActive ? "#E9BD63" : "#24513F"}
                   stroke={isActive ? "#E9BD63" : "rgb(248 246 239 / 0.3)"}
                   strokeWidth="1.5"
@@ -146,7 +152,9 @@ export function FeedbackLoop({ steps }: { steps: Step[] }) {
                 className="flex flex-col items-center gap-2"
               >
                 <span className="eyebrow text-marigold">Step {String(active + 1).padStart(2, "0")}</span>
-                <span className="font-display text-2xl font-bold text-ivory xl:text-[1.75rem]">{steps[active].title}</span>
+                <span className="font-display text-2xl font-bold text-ivory xl:text-[1.75rem]">
+                  {steps[active].title}
+                </span>
                 <span className="text-sm leading-relaxed text-ivory/70">{steps[active].text}</span>
               </motion.div>
             </AnimatePresence>
@@ -181,7 +189,12 @@ export function FeedbackLoop({ steps }: { steps: Step[] }) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="flex flex-col gap-1 pt-1.5">
-                  <span className={cn("font-display text-lg font-bold transition-colors", isActive ? "text-marigold" : "text-ivory")}>
+                  <span
+                    className={cn(
+                      "font-display text-lg font-bold transition-colors",
+                      isActive ? "text-marigold" : "text-ivory",
+                    )}
+                  >
                     {s.title}
                   </span>
                   <span className="text-[0.9375rem] leading-relaxed text-ivory/70">{s.text}</span>

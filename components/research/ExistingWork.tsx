@@ -35,6 +35,8 @@ const groups: Group[] = [
   },
 ];
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 // Numbering follows reading order so [01]…[06] read as one reference list.
 const numbered = groups.map((group, gi) => {
   const offset = groups.slice(0, gi).reduce((sum, g) => sum + g.ids.length, 0);
@@ -46,6 +48,12 @@ const numbered = groups.map((group, gi) => {
       .map((source, i) => ({ source, number: offset + i + 1 })),
   };
 });
+
+/** The [NN] reference number a source carries on this page, for in-text citations elsewhere on it. */
+export const referenceNumber = (id: Source["id"]) => {
+  const hit = numbered.flatMap((g) => g.items).find((item) => item.source.id === id);
+  return hit ? pad(hit.number) : "";
+};
 
 export function ExistingWork() {
   return (
@@ -67,6 +75,13 @@ export function ExistingWork() {
                     {group.title}
                   </h3>
                   <p className="max-w-[44ch] leading-relaxed text-ink-muted">{group.text}</p>
+                  {group.items.length > 0 && (
+                  <p className="mt-1 font-display text-sm font-semibold text-forest tabular-nums">
+                    {group.items.length === 1
+                      ? `Reference [${pad(group.items[0].number)}]`
+                      : `References [${pad(group.items[0].number)}]–[${pad(group.items[group.items.length - 1].number)}]`}
+                  </p>
+                  )}
                 </Reveal>
               </div>
               <ul aria-labelledby={group.id} className="flex flex-col gap-5 lg:col-span-8">

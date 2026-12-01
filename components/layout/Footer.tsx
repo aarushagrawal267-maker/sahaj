@@ -24,29 +24,30 @@ export async function Footer() {
             <p className="max-w-md font-display text-2xl leading-snug font-semibold tracking-tight text-ivory md:text-[1.75rem]">
               {site.tagline}
             </p>
-            <p className="max-w-md text-[0.9375rem] leading-relaxed text-ivory/70">
-              {site.meaning} We design adaptive tools around the household objects Indian families use every day.
+            <p className="max-w-md text-[0.9375rem] leading-relaxed text-ivory/75">
+              Sahaj (<span lang="hi">सहज</span>) means “easy” or “effortless” in Hindi. We design adaptive tools around
+              the household objects Indian families use every day.
             </p>
             {site.contactEmail && (
               <a
                 href={`mailto:${site.contactEmail}`}
-                className="w-fit text-[0.9375rem] font-medium text-marigold underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-medium text-marigold underline-offset-4 hover:underline"
               >
                 {site.contactEmail}
               </a>
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-10 lg:col-span-7">
             {footerNav.map((group) => (
               <nav key={group.title} aria-label={group.title}>
-                <h2 className="eyebrow mb-5 text-ivory/60">{group.title}</h2>
-                <ul className="flex flex-col gap-3">
+                <h2 className="eyebrow mb-3 text-ivory/70">{group.title}</h2>
+                <ul className="flex flex-col">
                   {group.items.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-[0.9375rem] text-ivory/85 transition-colors hover:text-marigold"
+                        className="inline-flex min-h-10 items-center py-1 text-[0.9375rem] leading-snug text-ivory/85 transition-colors hover:text-marigold"
                       >
                         {item.label}
                       </Link>
@@ -72,7 +73,7 @@ export async function Footer() {
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-ivory/10 pt-8 text-sm text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-ivory/10 pt-8 text-sm text-ivory/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.name}. {site.supportingTagline}
           </p>

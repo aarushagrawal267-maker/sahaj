@@ -1,83 +1,94 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
 
 export type RoadmapPhase = {
   title: string;
   text: string;
-  /** Optional extra label shown alongside "Planned", e.g. "Starting point". */
+  /** Optional extra label shown beside the phase number, e.g. "Starting point". */
   label?: string;
 };
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/* Dashed connectors read as "planned", not as progress already made. */
+const dashedX = { backgroundImage: "repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 12px)" };
+const dashedY = { backgroundImage: "repeating-linear-gradient(to bottom, currentColor 0 6px, transparent 6px 12px)" };
+
 /**
- * Growth roadmap. The connecting line draws as the section scrolls through
- * the viewport and each phase reveals once. Vertical on small screens,
- * horizontal from `lg`. With reduced motion everything is shown statically.
+ * Growth roadmap. Each phase reveals in turn and a dashed connector draws
+ * to the next one, once, as the timeline enters the viewport. The drawing is
+ * deliberately not tied to scroll position, so it never suggests a phase is
+ * complete. Vertical up to `xl`, horizontal from `xl`. With reduced motion,
+ * everything appears without movement.
  */
 export function RoadmapTimeline({ phases }: { phases: RoadmapPhase[] }) {
-  const ref = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 55%"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const viewport = { once: true, margin: "0px 0px -15% 0px" } as const;
 
   return (
-    <ol ref={ref} className="relative grid gap-10 pl-14 lg:grid-cols-5 lg:gap-6 lg:pt-16 lg:pl-0">
-      {/* Track + drawn line — vertical (mobile) */}
-      <div aria-hidden="true" className="absolute top-2 bottom-2 left-[1.1875rem] w-px bg-line-strong lg:hidden">
-        <motion.div
-          className="absolute inset-0 origin-top bg-forest"
-          style={reduce ? undefined : { scaleY: progress }}
-        />
-      </div>
-      {/* Track + drawn line — horizontal (desktop) */}
-      <div aria-hidden="true" className="absolute top-[1.1875rem] right-0 left-0 hidden h-px bg-line-strong lg:block">
-        <motion.div
-          className="absolute inset-0 origin-left bg-forest"
-          style={reduce ? undefined : { scaleX: progress }}
-        />
-      </div>
-
+    <ol className="relative grid max-w-3xl gap-10 pl-14 md:gap-12 xl:max-w-none xl:grid-cols-5 xl:gap-6 xl:pt-16 xl:pl-0">
       {phases.map((phase, i) => {
         const first = i === 0;
+        const last = i === phases.length - 1;
+        const delay = reduce ? 0 : 0.12 * i;
         return (
           <motion.li
             key={phase.title}
             className="relative flex flex-col gap-4"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: reduce ? 0 : 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-            transition={{ duration: 0.7, delay: reduce ? 0 : 0.08 * i, ease: [0.22, 1, 0.36, 1] }}
+            viewport={viewport}
+            transition={{ duration: reduce ? 0 : 0.7, delay, ease: EASE }}
           >
+            {/* Connector to the next phase */}
+            {!last && (
+              <>
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute top-12 -bottom-8 -left-[2.25rem] w-px text-forest/40 md:-bottom-10 xl:hidden"
+                  style={dashedY}
+                  initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
+                  whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                  viewport={viewport}
+                  transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : delay + 0.25, ease: EASE }}
+                />
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute -top-[2.8125rem] -right-4 left-12 hidden h-px text-forest/40 xl:block"
+                  style={dashedX}
+                  initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
+                  whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                  viewport={viewport}
+                  transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : delay + 0.25, ease: EASE }}
+                />
+              </>
+            )}
+
             {/* Node */}
             <span
               aria-hidden="true"
               className={cn(
-                "absolute top-0 -left-14 flex size-10 items-center justify-center rounded-full font-display text-sm font-bold ring-[6px] ring-ivory lg:-top-16 lg:left-0",
-                first ? "bg-forest text-marigold" : "bg-ivory text-forest ring-offset-0 outline outline-1 outline-line-strong",
+                "absolute top-0 -left-14 flex size-10 items-center justify-center rounded-full font-display text-sm font-bold xl:-top-16 xl:left-0",
+                first ? "bg-forest text-marigold" : "bg-ivory text-forest ring-1 ring-line-strong ring-inset",
               )}
             >
               {i + 1}
             </span>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1.5 lg:pt-4">
-              <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-subtle">
+            <div className="flex flex-wrap items-center gap-2 pt-1.5 xl:pt-4">
+              <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
                 Phase {i + 1}
-              </span>
-              <span aria-hidden="true" className="text-line-strong">
-                ·
-              </span>
-              <span className="inline-flex items-center rounded-full bg-cream px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-muted ring-1 ring-inset ring-line-strong">
-                Planned
+                <span className="sr-only"> (planned)</span>
               </span>
               {phase.label && (
-                <span className="inline-flex items-center rounded-full bg-forest px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-marigold lg:absolute lg:-top-[3.45rem] lg:left-[3.25rem] lg:ring-[6px] lg:ring-ivory">
+                <span className="inline-flex items-center rounded-full bg-forest px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-marigold xl:absolute xl:-top-[3.45rem] xl:left-[3.25rem] xl:ring-[6px] xl:ring-ivory">
                   {phase.label}
                 </span>
               )}
             </div>
-            <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-forest lg:text-[1.3125rem] lg:leading-snug">
+            <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-forest xl:text-[1.3125rem] xl:leading-snug">
               {phase.title}
             </h3>
             <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{phase.text}</p>

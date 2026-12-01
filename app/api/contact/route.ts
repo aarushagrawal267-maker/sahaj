@@ -10,17 +10,84 @@ import { contactReasons, validateContact, type ContactPayload } from "@/lib/cont
  * When neither is configured the endpoint answers 503 {error:"not_configured"}
  * so the form can tell the visitor honestly that nothing was sent.
  *
- * Privacy: message bodies and email addresses are never written to logs.
+ * Robustness: JSON only, bodies over 20 KB are rejected, upstream calls time
+ * out after 10 s, and a light per-client limit slows down repeated posting.
+ *
+ * Privacy: message bodies, names, email addresses and IP addresses are never
+ * written to logs. Only upstream status codes and error class names are.
  */
 
-const json = (body: unknown, status = 200) =>
-  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
 const TIMEOUT_MS = 10_000;
+const MAX_BODY_BYTES = 20 * 1024;
+
+/* ---------- Light in-memory rate limit (best effort, per server instance) ---------- */
+
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 8;
+const RATE_TRACKED_MAX = 5_000;
+const hits = new Map<string, number[]>();
+
+function clientKey(request: Request) {
+  // Only used as an in-memory map key; never logged or forwarded.
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const real = request.headers.get("x-real-ip")?.trim();
+  return (forwarded || real || "unknown").slice(0, 64);
+}
+
+function rateLimited(key: string, now: number) {
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) {
+    hits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > RATE_TRACKED_MAX) {
+    // Drop the oldest entries so the map cannot grow without bound.
+    const excess = hits.size - RATE_TRACKED_MAX;
+    let i = 0;
+    for (const k of hits.keys()) {
+      if (i++ >= excess) break;
+      hits.delete(k);
+    }
+  }
+  return false;
+}
+
+/* ---------- Sanitising ---------- */
+
+/** Single-line values: no CR/LF or other control characters (header-injection safe). */
+const oneLine = (v: string) =>
+  v
+    .replace(/[\u0000-\u001F\u007F\u2028\u2029]+/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
+/** Multi-line values: keep newlines and tabs, drop other control characters. */
+const multiLine = (v: string) =>
+  v
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .trim();
+
+function sanitise(data: ContactPayload): ContactPayload {
+  return {
+    name: oneLine(data.name),
+    email: oneLine(data.email),
+    organisation: data.organisation ? oneLine(data.organisation) : undefined,
+    reason: data.reason,
+    message: multiLine(data.message),
+  };
+}
 
 function reasonLabel(reason: ContactPayload["reason"]) {
-  return contactReasons.find((r) => r.value === reason)?.label ?? reason;
+  return contactReasons.find((r) => r.value === reason)?.label ?? "Something else";
 }
+
+/* ---------- Delivery ---------- */
 
 async function deliverToWebhook(url: string, data: ContactPayload) {
   const res = await fetch(url, {
@@ -36,18 +103,14 @@ async function deliverToWebhook(url: string, data: ContactPayload) {
       submittedAt: new Date().toISOString(),
       source: "sahaj-kit-website",
     }),
+    redirect: "error",
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: "no-store",
   });
   return res.ok ? null : res.status;
 }
 
-async function deliverWithResend(
-  apiKey: string,
-  to: string,
-  from: string,
-  data: ContactPayload,
-) {
+async function deliverWithResend(apiKey: string, to: string, from: string, data: ContactPayload) {
   const label = reasonLabel(data.reason);
   const text = [
     `Name: ${data.name}`,
@@ -70,8 +133,13 @@ async function deliverWithResend(
     },
     body: JSON.stringify({
       from,
-      to: to.split(",").map((s) => s.trim()).filter(Boolean),
+      to: to
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
+      // Already validated (no whitespace) and stripped of control characters.
       reply_to: data.email,
+      // The subject uses only a fixed label, never visitor-supplied text.
       subject: `Sahaj Kit enquiry — ${label}`,
       text,
     }),
@@ -81,10 +149,31 @@ async function deliverWithResend(
   return res.ok ? null : res.status;
 }
 
+/* ---------- Handler ---------- */
+
 export async function POST(request: Request) {
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!/^application\/json\b/i.test(contentType)) {
+    return json({ error: "unsupported_media_type" }, 415);
+  }
+
+  const declared = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+
+  // Read the body with a hard cap, in case content-length is absent or wrong.
+  let raw: string;
+  try {
+    raw = await readCapped(request, MAX_BODY_BYTES);
+  } catch (err) {
+    if (err instanceof PayloadTooLarge) return json({ error: "payload_too_large" }, 413);
+    return json({ error: "invalid_json" }, 400);
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(raw);
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
@@ -108,20 +197,28 @@ export async function POST(request: Request) {
   });
   if (!ok || !data) return json({ errors }, 400);
 
+  const clean = sanitise(data);
   const webhook = process.env.CONTACT_WEBHOOK_URL;
+  const useWebhook = Boolean(webhook && /^https:\/\//i.test(webhook));
   const resendKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
+  const useResend = Boolean(resendKey && to && from);
+
+  if (!useWebhook && !useResend) {
+    if (webhook) console.error("[contact] CONTACT_WEBHOOK_URL must start with https://");
+    return json({ error: "not_configured" }, 503);
+  }
+
+  // Only rate-limit when something would actually be delivered.
+  if (rateLimited(clientKey(request), Date.now())) {
+    return json({ error: "rate_limited" }, 429, { "Retry-After": String(RATE_WINDOW_MS / 1000) });
+  }
 
   try {
-    let failedStatus: number | null;
-    if (webhook) {
-      failedStatus = await deliverToWebhook(webhook, data);
-    } else if (resendKey && to && from) {
-      failedStatus = await deliverWithResend(resendKey, to, from, data);
-    } else {
-      return json({ error: "not_configured" }, 503);
-    }
+    const failedStatus = useWebhook
+      ? await deliverToWebhook(webhook!, clean)
+      : await deliverWithResend(resendKey!, to!, from!, clean);
 
     if (failedStatus !== null) {
       // Log only the upstream status — never the message or the sender's details.
@@ -135,4 +232,30 @@ export async function POST(request: Request) {
   }
 
   return json({ ok: true });
+}
+
+class PayloadTooLarge extends Error {}
+
+async function readCapped(request: Request, limit: number) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel().catch(() => {});
+      throw new PayloadTooLarge();
+    }
+    chunks.push(value);
+  }
+  const buf = new Uint8Array(size);
+  let offset = 0;
+  for (const c of chunks) {
+    buf.set(c, offset);
+    offset += c.byteLength;
+  }
+  return new TextDecoder("utf-8", { fatal: false }).decode(buf);
 }

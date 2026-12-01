@@ -56,15 +56,28 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-const organisationJsonLd = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: site.url,
-  logo: `${site.url}/icon.svg`,
-  slogan: site.tagline,
-  description: site.description,
-  ...(site.contactEmail ? { email: site.contactEmail } : {}),
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/icon.svg`,
+      slogan: site.tagline,
+      description: site.description,
+      ...(site.contactEmail ? { email: site.contactEmail } : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -73,13 +86,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-forest px-5 py-3 font-display text-sm font-semibold text-ivory transition-transform focus:translate-y-0"
+          className="fixed top-3 left-3 z-[100] -translate-y-[calc(100%+1.5rem)] rounded-full bg-forest px-5 py-3 font-display text-sm font-semibold text-ivory shadow-lift transition-transform focus:translate-y-0"
         >
           Skip to main content
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
         <Navbar />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">

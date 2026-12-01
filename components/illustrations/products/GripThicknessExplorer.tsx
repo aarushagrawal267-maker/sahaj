@@ -56,8 +56,7 @@ const DIM_Y = SLEEVE_TOP + SLEEVE_LEN + 22; // dimension line, local space
 /* Large visual                                                        */
 /* ------------------------------------------------------------------ */
 
-function Stage({ object, mm }: { object: GripObject; mm: GripThickness }) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+function Stage({ id, object, mm }: { id: string; object: GripObject; mm: GripThickness }) {
   const reduce = useReducedMotion();
   const k = sleeveScale(mm);
   const half = SLEEVE_MAX_R * 0.9 * k; // sleeve half-width at its foot
@@ -316,7 +315,7 @@ function ObjectSwitch({
 
 function Label({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <p id={id} className="eyebrow mb-3 text-forest/70">
+    <p id={id} className="eyebrow mb-3 text-ink-muted">
       {children}
     </p>
   );
@@ -329,7 +328,11 @@ function Label({ id, children }: { id?: string; children: ReactNode }) {
 export function GripThicknessExplorer({ className }: { className?: string }) {
   const [mm, setMm] = useState<GripThickness>(30);
   const [object, setObject] = useState<GripObject>("spoon");
-  const uid = useId();
+  // A fixed id base (the explorer appears once per page). useId() would be
+  // tied to the shape of the tree above, which can differ between the server
+  // render and hydration (e.g. reduced-motion wrappers), and every SVG gradient
+  // id below would then mismatch.
+  const uid = "grip-explorer";
   const thicknessLabel = `${uid}-thickness`;
   const objectLabel = `${uid}-object`;
   const current = gripThicknesses.find((g) => g.mm === mm) ?? gripThicknesses[2];
@@ -341,7 +344,7 @@ export function GripThicknessExplorer({ className }: { className?: string }) {
         <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-white/45 ring-1 ring-forest/10">
           <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative px-4 pt-6 pb-2 sm:px-10 sm:pt-10">
-            <Stage object={object} mm={mm} />
+            <Stage id={`${uid}-stage`} object={object} mm={mm} />
           </div>
         </div>
         <figcaption className="sr-only">
@@ -350,16 +353,16 @@ export function GripThicknessExplorer({ className }: { className?: string }) {
       </figure>
 
       <div className="min-w-0">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow text-forest/70">Sleeve diameter</p>
-            <p className="mt-2 font-display text-display-lg font-bold text-forest tabular-nums">
-              {mm}
-              <span className="ml-1.5 text-[0.45em] font-semibold tracking-normal text-ink-muted">mm</span>
-            </p>
-          </div>
-          <p className="pb-2 font-display text-lg font-semibold text-forest">{current.label}</p>
-        </div>
+        <p className="eyebrow text-ink-muted">Sleeve diameter</p>
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <span className="font-display text-display-lg font-bold text-forest tabular-nums">
+            {mm}
+            <span className="ml-1.5 text-[0.45em] font-semibold tracking-normal text-ink-muted">mm</span>
+          </span>
+          <span className="relative -top-1.5 rounded-full bg-sage px-3 py-1 font-display text-sm font-semibold text-forest">
+            {current.label}
+          </span>
+        </p>
 
         <div className="mt-6">
           <Label id={thicknessLabel}>Choose a thickness</Label>
@@ -373,7 +376,7 @@ export function GripThicknessExplorer({ className }: { className?: string }) {
 
         <div className="mt-7 rounded-2xl border border-dashed border-forest/25 bg-white/50 px-4 pt-4 pb-3">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="eyebrow text-forest/70">Fitting template</p>
+            <p className="eyebrow text-ink-muted">Fitting template</p>
             <p className="text-xs text-ink-muted">Relative scale, mm</p>
           </div>
           <div className="mx-auto mt-2 max-w-[22rem]">

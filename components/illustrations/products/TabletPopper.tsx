@@ -310,7 +310,7 @@ function Badge({ x, y, n, label }: { x: number; y: number; n: number; label: str
 /** Palm resting flat on the dome (render space, cap lowered by `press`). */
 function PalmOnDome({ uid, press }: { uid: string; press: number }) {
   const url = (n: string) => `url(#${uid}-${n})`;
-  const top = CAP.plane + press - CAP.h + 6; // dome apex (hand sinks slightly onto it)
+  const top = CAP.plane + press - CAP.h + 18; // dome apex + palm sinking onto it, so the press reads
   return (
     <g>
       {/* soft shadow cast on the dome */}
@@ -353,18 +353,18 @@ function PalmOnDome({ uid, press }: { uid: string; press: number }) {
 
 export function TabletPopperSteps({ className, title }: IllustrationProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const S = 0.5;
+  const S = 0.6;
   const W = 240;
   const tx = (i: number) => i * W + W / 2 - 196 * S;
-  const ty = 66 - 80 * S;
+  const ty = 56 - 80 * S;
   const press = 8;
   const arrow = { stroke: FOREST, strokeWidth: 1.6, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
-    <Svg uid={uid} title={title} viewBox="0 0 720 270" className={className}>
+    <Svg uid={uid} title={title} viewBox="0 0 720 300" className={className}>
       <Defs uid={uid} />
 
       {[W, W * 2].map((x) => (
-        <line key={x} x1={x} y1="20" x2={x} y2="212" stroke="#CFC8B8" strokeWidth="1" strokeDasharray="2 5" strokeLinecap="round" />
+        <line key={x} x1={x} y1="20" x2={x} y2="236" stroke="#CFC8B8" strokeWidth="1" strokeDasharray="2 5" strokeLinecap="round" />
       ))}
 
       {/* 1 — place: strip slides into the guide */}
@@ -379,7 +379,15 @@ export function TabletPopperSteps({ className, title }: IllustrationProps) {
       {/* 2 — press: palm on the dome */}
       <g transform={`translate(${tx(1)} ${ty}) scale(${S})`}>
         <Device uid={uid} press={press} tablet={false} />
-        <PalmOnDome uid={uid} press={press} />
+      </g>
+      {/* the forearm is clipped to its own frame so it never crosses the divider */}
+      <clipPath id={`${uid}-frame2`}>
+        <rect x={W + 1} y="0" width={W - 2} height="300" />
+      </clipPath>
+      <g clipPath={`url(#${uid}-frame2)`}>
+        <g transform={`translate(${tx(1)} ${ty}) scale(${S})`}>
+          <PalmOnDome uid={uid} press={press} />
+        </g>
       </g>
       <g {...arrow}>
         <path d={`M${tx(1) + 14} ${ty + 20}V${ty + 58}`} />
@@ -394,10 +402,10 @@ export function TabletPopperSteps({ className, title }: IllustrationProps) {
         <circle cx={tx(2) + (TRAY.cx - 2) * S} cy={ty + (TRAY.cy + 2) * S} r="15" fill="none" stroke={FOREST} strokeWidth="1.4" strokeDasharray="3 3" />
       </g>
 
-      <Badge x={66} y={236} n={1} label="Place" />
-      <Badge x={W + 66} y={236} n={2} label="Press" />
-      <Badge x={W * 2 + 60} y={236} n={3} label="Collect" />
-      <text x="360" y="264" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={MUTED} style={{ fontFamily: "inherit", letterSpacing: "0.08em" }}>
+      <Badge x={66} y={262} n={1} label="Place" />
+      <Badge x={W + 66} y={262} n={2} label="Press" />
+      <Badge x={W * 2 + 60} y={262} n={3} label="Collect" />
+      <text x="360" y="294" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={MUTED} style={{ fontFamily: "inherit", letterSpacing: "0.08em" }}>
         CONCEPTUAL ILLUSTRATION
       </text>
     </Svg>

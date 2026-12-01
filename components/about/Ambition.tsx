@@ -10,7 +10,7 @@ const horizons = [
   {
     when: "Next",
     title: "A supervised pilot",
-    text: "Small, consented trials with elderly participants and caregivers, with findings published as they come.",
+    text: "Small, consented pilot sessions with elderly participants and caregivers, with findings published as they come.",
     state: "planned",
   },
   {
@@ -32,77 +32,87 @@ const points = Array.from({ length: 84 }, (_, i) => {
 
 export function Ambition() {
   return (
-    <section id="ambition" aria-labelledby="ambition-title" className="section-y pt-0!">
-      <div className="container-page">
-        <div
-          data-tone="dark"
-          className="grain relative isolate overflow-hidden rounded-[var(--radius-panel)] bg-forest-deep px-6 py-14 text-ivory sm:px-10 md:py-20 lg:px-16 lg:py-24"
-        >
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 560 240"
-            className="pointer-events-none absolute top-0 right-0 -z-10 hidden w-[44rem] max-w-none opacity-90 [mask-image:linear-gradient(to_left,black_35%,transparent)] md:block md:w-[58%] md:max-w-[52rem]"
-          >
-            {points.map((p, i) => (
-              <circle
-                key={i}
-                cx={p.x}
-                cy={p.y}
-                r={p.lit ? 3.2 : 1.6}
-                fill={p.lit ? "#E9BD63" : "rgb(248 246 239 / 0.18)"}
-              />
-            ))}
-          </svg>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-forest-deep via-forest-deep/95 to-transparent"
+    <section id="ambition" aria-labelledby="ambition-title" className="section-y relative isolate overflow-hidden pt-0!">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 560 240"
+        className="pointer-events-none absolute top-24 right-0 md:top-40 -z-10 hidden w-[56%] max-w-[52rem] [mask-image:linear-gradient(to_left,black_30%,transparent)] md:block"
+      >
+        {points.map((p, i) => (
+          <circle
+            key={i}
+            cx={p.x}
+            cy={p.y}
+            r={p.lit ? 3.4 : 1.6}
+            fill={p.lit ? "#E9BD63" : "rgb(23 61 50 / 0.16)"}
           />
+        ))}
+      </svg>
 
-          <Reveal className="flex max-w-3xl flex-col gap-6">
-            <p className="eyebrow inline-flex items-center gap-2.5 text-marigold">
-              <span aria-hidden="true" className="h-px w-6 bg-marigold/60" />
-              Long-term ambition
-            </p>
-            <h2 id="ambition-title" className="font-display text-display-xl font-bold text-ivory">
-              An open library of everyday adaptations, fitted close to home.
-            </h2>
-            <p className="max-w-[56ch] text-lead text-ivory/75">
-              This is where we hope to go, not where we are. We are an early-stage team, and every step below depends on
-              doing the previous one carefully.
-            </p>
-          </Reveal>
+      <div className="container-page">
+        <div aria-hidden="true" className="mb-6 h-px bg-line max-lg:bg-transparent lg:mb-24" />
+        <Reveal className="flex max-w-3xl flex-col gap-6">
+          <p className="eyebrow inline-flex items-center gap-2.5 text-terracotta-ink">
+            <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
+            Long-term ambition
+          </p>
+          <h2 id="ambition-title" className="font-display text-display-xl font-bold text-forest">
+            An open library of everyday adaptations, fitted close to home.
+          </h2>
+          <p className="max-w-[56ch] text-lead text-ink-muted">
+            This is where we hope to go, not where we are. We are an early-stage team, and every step below depends on
+            doing the previous one carefully.
+          </p>
+        </Reveal>
 
-          <ol className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-5">
-            {horizons.map((h, i) => (
-              <Reveal as="li" key={h.when} delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col gap-4 rounded-[var(--radius-card)] bg-ivory/[0.05] p-6 ring-1 ring-ivory/10 md:p-8">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-display text-sm font-bold tracking-[0.04em] text-marigold uppercase">{h.when}</span>
-                    <span className="text-xs text-ivory/70">
-                      {h.state === "current" ? "In progress" : h.state === "planned" ? "Planned" : "Ambition"}
-                    </span>
-                  </div>
-                  <div aria-hidden="true" className="flex items-center gap-1.5">
-                    {[0, 1, 2].map((d) => (
-                      <span
-                        key={d}
-                        className={
-                          d <= i
-                            ? "h-1 flex-1 rounded-full bg-marigold"
-                            : "h-1 flex-1 rounded-full bg-ivory/15"
-                        }
-                        style={{ opacity: d <= i ? 1 - (i - d) * 0.3 : 1 }}
-                      />
-                    ))}
-                  </div>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-ivory">{h.title}</h3>
-                  <p className="leading-relaxed text-ivory/75">{h.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+        <ol className="relative mt-14 grid gap-10 md:mt-20 md:max-w-2xl lg:max-w-none lg:grid-cols-3 lg:gap-0">
+          {/* Track: solid for where we are, dashed for what is still ahead */}
+          <span
+            aria-hidden="true"
+            className="absolute top-[0.6875rem] left-[0.6875rem] hidden h-px w-[calc(100%/3)] bg-forest lg:block"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute top-[0.6875rem] right-0 left-[calc(100%/3+0.6875rem)] hidden border-t border-dashed border-forest/30 lg:block"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-[0.6875rem] border-l border-dashed border-forest/30 lg:hidden"
+          />
+          {horizons.map((h, i) => (
+            <Reveal as="li" key={h.when} delay={i * 0.08} className="relative pl-12 lg:pr-10 lg:pl-0">
+              <span
+                aria-hidden="true"
+                className={
+                  h.state === "current"
+                    ? "absolute top-0 left-0 flex size-[1.375rem] items-center justify-center rounded-full bg-forest ring-4 ring-ivory lg:relative"
+                    : "absolute top-0 left-0 flex size-[1.375rem] items-center justify-center rounded-full bg-ivory ring-2 ring-forest/35 outline-4 outline-ivory lg:relative"
+                }
+              >
+                <span
+                  className={
+                    h.state === "current" ? "size-2 rounded-full bg-marigold" : "size-2 rounded-full bg-forest/35"
+                  }
+                />
+              </span>
+              <div className="flex flex-col gap-3 lg:mt-8">
+                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-display text-sm font-bold tracking-[0.04em] text-terracotta-ink uppercase">
+                    {h.when}
+                  </span>
+                  <span className="text-sm text-ink-muted">
+                    {h.state === "current" ? "In progress" : h.state === "planned" ? "Planned" : "Ambition"}
+                  </span>
+                </p>
+                <h3 className="font-display text-2xl font-bold tracking-[-0.015em] text-forest md:text-[1.75rem]">
+                  {h.title}
+                </h3>
+                <p className="max-w-[36ch] leading-relaxed text-ink-muted">{h.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

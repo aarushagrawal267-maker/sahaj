@@ -47,7 +47,8 @@ async function loadGoogleFont(family: string, weight: number, text: string): Pro
 
 async function loadFonts(): Promise<FontSpec[]> {
   const displayText = `SAHAJKIT${HEADLINE}`;
-  const bodyText = `${SUPPORT}${EYEBROW}`;
+  // The eyebrow is rendered uppercase, so subset both cases of its glyphs.
+  const bodyText = `${SUPPORT}${EYEBROW}${EYEBROW.toUpperCase()}`;
   const [m800, m700, dm400, dm500] = await Promise.all([
     loadGoogleFont("Manrope", 800, displayText),
     loadGoogleFont("Manrope", 700, displayText),

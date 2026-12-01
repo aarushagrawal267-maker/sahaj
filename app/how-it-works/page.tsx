@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { HandMeasureDiagram } from "@/components/illustrations/scenes/HandMeasureDiagram";
 import { MethodExplorer } from "@/components/how/MethodExplorer";
-import { UnderstandVisual, MeasureVisual, FeedbackPrompts } from "@/components/how/StageVisuals";
+import { UnderstandVisual, UnderstandSheet, MeasureVisual, FeedbackPrompts } from "@/components/how/StageVisuals";
 import { ParametricPreview } from "@/components/how/ParametricPreview";
 import { PrintVisual } from "@/components/how/PrintVisual";
 import { FeedbackLoop } from "@/components/how/FeedbackLoop";
@@ -21,9 +21,21 @@ export const metadata = pageMetadata({
 
 export default function HowItWorksPage() {
   const visuals = [
-    { node: <UnderstandVisual />, caption: "Example observation sheet — illustrative, not real participant data" },
-    { node: <MeasureVisual />, caption: "Preliminary design measurements — not a clinical assessment" },
-    { node: <ParametricPreview />, caption: "Illustrative preview — not a fitting tool" },
+    {
+      node: <UnderstandVisual />,
+      mobileNode: <UnderstandSheet />,
+      caption: "Example observation sheet — illustrative, not real participant data",
+    },
+    {
+      node: <MeasureVisual />,
+      // A separate element so its SVG gets its own ids (see HandMeasureDiagram).
+      mobileNode: <MeasureVisual />,
+      caption: "Preliminary design measurements — not a clinical assessment",
+    },
+    {
+      node: <ParametricPreview />,
+      caption: "Illustrative preview — not a fitting tool",
+    },
     {
       node: (
         <div className="grid w-full items-center gap-6 sm:grid-cols-[1.3fr_1fr]">
@@ -43,13 +55,13 @@ export default function HowItWorksPage() {
         intro={
           <p>
             Most aids come in one size. Our proposed method starts with the person and the object they want to use,
-            takes two simple measurements, and adapts a parametric design to fit — then improves it with them, one
-            print at a time.
+            takes two simple measurements, and adapts a parametric design to fit — then improves it with them, one print
+            at a time.
           </p>
         }
         visual={
           <figure className="relative">
-            <div className="blueprint relative overflow-hidden rounded-[var(--radius-panel)] bg-white/80 p-6 shadow-lift ring-1 ring-line sm:p-8">
+            <div className="blueprint relative overflow-hidden rounded-[var(--radius-panel)] bg-white/80 p-4 shadow-lift ring-1 ring-line sm:p-8">
               <HandMeasureDiagram
                 className="h-auto w-full"
                 title="Diagram of a hand marked with its width across the knuckles and the length of the index finger."
@@ -74,14 +86,14 @@ export default function HowItWorksPage() {
                 <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
                 Four stages
               </p>
-              <h2 id="method-title" className="font-display text-display-lg font-bold text-forest">
+              <h2 id="method-title" className="font-display text-display-lg font-bold text-balance text-forest">
                 From a conversation at home to a part that fits.
               </h2>
             </Reveal>
             <Reveal delay={0.08} className="max-w-md">
               <p className="text-lead text-ink-muted">
-                This is the method we are proposing and refining. It has not yet been evaluated in a pilot — the
-                pilot is how we will find out what needs to change.
+                This is the method we are proposing and refining. It has not yet been evaluated in a pilot — the pilot
+                is how we will find out what needs to change.
               </p>
             </Reveal>
           </div>
@@ -107,9 +119,9 @@ export default function HowItWorksPage() {
             title={<span id="feedback-title">Built through continuous feedback.</span>}
             intro={
               <p>
-                No design is finished on its first print. Each version goes back to the person it was made for, and
-                what they tell us changes the next one — the shape, the size, sometimes the whole idea. We would
-                rather make five honest versions than one confident guess.
+                No design is finished on its first print. Each version goes back to the person it was made for, and what
+                they tell us changes the next one — the shape, the size, sometimes the whole idea. We would rather make
+                five honest versions than one confident guess.
               </p>
             }
             aside={
@@ -133,8 +145,14 @@ export default function HowItWorksPage() {
             and designers willing to challenge how we measure and adapt.
           </p>
         }
-        primary={{ label: "Join the pilot", href: "/contact?reason=pilot#contact-form" }}
-        secondary={{ label: "Review our method", href: "/contact?reason=clinical#contact-form" }}
+        primary={{
+          label: "Join the pilot",
+          href: "/contact?reason=pilot#contact-form",
+        }}
+        secondary={{
+          label: "Review our method",
+          href: "/contact?reason=clinical#contact-form",
+        }}
       />
     </>
   );

@@ -18,9 +18,9 @@ export function ProductSafetyList() {
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
               <span className="font-display text-lg font-bold tracking-[-0.015em] text-forest md:text-xl">{p.name}</span>
-              <span className="flex items-center gap-3">
+              <span className="flex shrink-0 items-center gap-3">
                 <StatusBadge stage={p.stage} />
-                <span className="hidden text-sm text-ink-subtle sm:inline">
+                <span className="hidden text-sm whitespace-nowrap text-ink-muted sm:inline">
                   {p.safety.length} considerations
                 </span>
               </span>
@@ -54,7 +54,7 @@ export function ProductSafetyList() {
               </Link>
             </div>
             <div className="md:col-span-7">
-              <p className="mb-3 eyebrow text-ink-subtle">Must be addressed before any real-world use</p>
+              <p className="mb-3 eyebrow text-ink-muted">Must be addressed before any real-world use</p>
               <ul className="flex flex-col">
                 {p.safety.map((s) => (
                   <li

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -6,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { StageBoard } from "@/components/safety/StageBoard";
 import { ProductSafetyList } from "@/components/safety/ProductSafetyList";
 import { pageMetadata } from "@/lib/metadata";
+import { ClipboardCheck, Coffee, Flame, Pill, Stethoscope, UserRound, type LucideIcon } from "lucide-react";
 
 export const metadata = pageMetadata({
   title: "Safety & Transparency",
@@ -14,30 +16,39 @@ export const metadata = pageMetadata({
   path: "/safety",
 });
 
-const principles = [
+const principles: { title: string; text: string; Icon: LucideIcon; appliesTo?: { name: string; slug: string } }[] = [
   {
     title: "Suitability is individual",
     text: "Product suitability depends on the individual and on the specific household object. A tool that helps one person, on one stove or one tumbler, may not suit another.",
+    Icon: UserRound,
   },
   {
     title: "Validation before use",
     text: "Products require appropriate design validation and user testing before anyone relies on them in daily life.",
+    Icon: ClipboardCheck,
   },
   {
     title: "Gas-stove accessories",
     text: "Gas-stove accessories require qualified appliance-safety assessment before any real-world use. We will not advertise any stove accessory as safe without it.",
+    Icon: Flame,
+    appliesTo: { name: "Gas-Knob Lever", slug: "gas-knob-lever" },
   },
   {
     title: "Hot-liquid accessories",
-    text: "Anything used with tea, milk or hot water requires appropriate thermal and mechanical testing — including how it behaves when full, warm and handled repeatedly.",
+    text: "Anything used with tea, milk or hot water requires appropriate thermal and mechanical testing, including how it behaves when full, warm and handled repeatedly.",
+    Icon: Coffee,
+    appliesTo: { name: "Tumbler Handle", slug: "tumbler-handle" },
   },
   {
     title: "Medication accessories",
     text: "Medication accessories require compatibility and medication-handling evaluation, so tablets are released intact, identifiable and without confusion.",
+    Icon: Pill,
+    appliesTo: { name: "Tablet Popper", slug: "tablet-popper" },
   },
   {
     title: "Professional input",
     text: "Occupational-therapy or other relevant clinical input should be sought where appropriate. Our tools are not a substitute for professional advice.",
+    Icon: Stethoscope,
   },
 ];
 
@@ -91,23 +102,40 @@ export default function SafetyPage() {
             title={<span id="principles-title">Six commitments we design within.</span>}
             intro="These apply to every concept, whatever stage it has reached. They are the reason our products are described so carefully."
           />
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-14 lg:gap-y-16">
             {principles.map((p, i) => (
               <Reveal
                 as="li"
                 key={p.title}
                 delay={(i % 3) * 0.06}
-                className="flex flex-col gap-6 rounded-[var(--radius-card)] bg-ivory p-6 ring-1 ring-line md:gap-10 md:p-8"
+                className="flex flex-col gap-5 border-t border-line-strong pt-7"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-display text-4xl leading-none font-extrabold tracking-[-0.04em] text-forest/15 md:text-5xl"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="mt-auto flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-12 items-center justify-center rounded-2xl bg-ivory text-forest ring-1 ring-line-strong"
+                  >
+                    <p.Icon className="size-[1.375rem]" strokeWidth={1.75} />
+                  </span>
+                  <span aria-hidden="true" className="font-display text-sm font-semibold tabular-nums text-ink-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-3">
                   <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-forest">{p.title}</h3>
                   <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{p.text}</p>
+                  {p.appliesTo && (
+                    <p className="text-sm text-ink-muted">
+                      Applies to the{" "}
+                      <Link
+                        href={`/products#${p.appliesTo.slug}`}
+                        className="font-semibold text-forest underline decoration-terracotta/60 decoration-2 underline-offset-4 hover:decoration-terracotta"
+                      >
+                        {p.appliesTo.name}
+                      </Link>{" "}
+                      concept
+                    </p>
+                  )}
                 </div>
               </Reveal>
             ))}
@@ -134,8 +162,8 @@ export default function SafetyPage() {
                     A heat rating is not a safety rating.
                   </h2>
                   <p className="text-lead text-ivory/75">
-                    It is tempting to say a part is safe near a stove because it is printed in PETG rather than PLA,
-                    which softens at a higher temperature. That comparison is real, but it is only one input.
+                    It is tempting to call a part safe near a stove because it is printed in PETG, which softens at a
+                    higher temperature than PLA. That difference is real, but it is only one input.
                   </p>
                   <p className="text-[0.9375rem] leading-relaxed text-ivory/70">
                     A material’s heat-resistance rating does not, by itself, make a part safe for a given use. We will
@@ -154,7 +182,7 @@ export default function SafetyPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <p className="mb-2 font-display text-lg font-bold text-ivory">What actually determines safety</p>
+                  <h3 className="mb-2 font-display text-lg font-bold text-ivory">What actually determines safety</h3>
                   <p className="mb-6 text-sm text-ivory/65">All of these together — none of them alone.</p>
                   <ul className="grid gap-px overflow-hidden rounded-2xl bg-ivory/10 ring-1 ring-ivory/10 sm:grid-cols-2">
                     {materialFactors.map((f, i) => (
@@ -162,8 +190,8 @@ export default function SafetyPage() {
                         key={f.name}
                         className={
                           i === materialFactors.length - 1
-                            ? "flex flex-col gap-1.5 bg-forest-soft p-5 sm:col-span-2"
-                            : "flex flex-col gap-1.5 bg-forest p-5"
+                            ? "flex flex-col gap-1.5 bg-forest-soft p-4 sm:col-span-2 sm:p-5"
+                            : "flex flex-col gap-1.5 bg-forest p-4 sm:p-5"
                         }
                       >
                         <span className="flex items-center gap-3">
@@ -185,9 +213,9 @@ export default function SafetyPage() {
 
       {/* Product-by-product */}
       <section aria-labelledby="product-safety-title" className="section-y pt-0!">
-        <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32">
+        <div className="container-page grid gap-12 xl:grid-cols-12 xl:gap-16">
+          <div className="xl:col-span-4">
+            <div className="xl:sticky xl:top-32">
               <SectionHeading
                 eyebrow="Product by product"
                 title={<span id="product-safety-title">What each concept must prove first.</span>}
@@ -195,7 +223,7 @@ export default function SafetyPage() {
               />
             </div>
           </div>
-          <Reveal className="lg:col-span-8">
+          <Reveal className="xl:col-span-8">
             <ProductSafetyList />
           </Reveal>
         </div>
@@ -222,7 +250,8 @@ export default function SafetyPage() {
                   </h2>
                   <p className="text-[1.0625rem] leading-relaxed text-ink-muted">
                     Clinicians, engineers, families and anyone with lived experience: if something on this site looks
-                    unsafe, overstated or unclear, we want to hear it. We will correct the page and the design.
+                    unsafe, overstated or unclear, we want to hear it. We will look into it, and correct the page or the
+                    design where it needs correcting.
                   </p>
                 </div>
                 <ButtonLink href="/contact?reason=general#contact-form" size="lg" arrow className="w-full shrink-0 sm:w-auto">

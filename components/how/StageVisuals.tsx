@@ -9,20 +9,30 @@ import { cn } from "@/lib/cn";
 
 const label = "font-sans fill-ink";
 
+const sheetRows = [
+  {
+    n: "1",
+    title: "The object",
+    note: "Steel tumbler, gas knob, blister pack",
+  },
+  {
+    n: "2",
+    title: "How it is used now",
+    note: "Two hands on the tumbler; wrist turns knob",
+  },
+  {
+    n: "3",
+    title: "What is difficult",
+    note: "Grip slips when the steel is wet",
+  },
+  { n: "4", title: "Preferred way", note: "Would rather lift with a handle" },
+];
+
 /** Stage 1 — an example observation sheet beside the household objects it describes. */
 export function UnderstandVisual({ className }: { className?: string }) {
-  const rows = [
-    { n: "1", title: "The object", note: "Steel tumbler, gas knob, blister pack" },
-    { n: "2", title: "How it is used now", note: "Two hands on the tumbler; wrist turns knob" },
-    { n: "3", title: "What is difficult", note: "Grip slips when the steel is wet" },
-    { n: "4", title: "Preferred way", note: "Would rather lift with a handle" },
-  ];
+  const rows = sheetRows;
   return (
-    <svg
-      viewBox="0 0 600 480"
-      className={cn("h-auto w-full", className)}
-      role="img"
-    >
+    <svg viewBox="0 0 600 480" className={cn("h-auto w-full", className)} role="img">
       <title>
         Illustration: an example observation sheet with four prompts, beside a steel tumbler, a gas-stove knob and a
         tablet blister pack.
@@ -42,13 +52,27 @@ export function UnderstandVisual({ className }: { className?: string }) {
           Example · Visit 1 · with consent
         </text>
         <circle cx="300" cy="78" r="12" fill="none" stroke="#C77B5B" strokeWidth="2" />
-        <path d="M294 78 l4 4 l8 -8" fill="none" stroke="#C77B5B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M294 78 l4 4 l8 -8"
+          fill="none"
+          stroke="#C77B5B"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
         {rows.map((r, i) => {
           const y = 140 + i * 74;
           return (
             <g key={r.n}>
               <circle cx="66" cy={y} r="12" fill="#173D32" />
-              <text x="66" y={y + 4} textAnchor="middle" className="font-display fill-ivory" fontSize="11" fontWeight="800">
+              <text
+                x="66"
+                y={y + 4}
+                textAnchor="middle"
+                className="font-display fill-ivory"
+                fontSize="11"
+                fontWeight="800"
+              >
                 {r.n}
               </text>
               <text x="88" y={y + 5} className="font-display fill-forest" fontSize="13.5" fontWeight="700">
@@ -88,8 +112,22 @@ export function UnderstandVisual({ className }: { className?: string }) {
         <circle cx="520" cy="316" r="36" fill="#3A433F" />
         <rect x="512" y="282" width="16" height="68" rx="8" fill="#2B322F" stroke="#545D59" />
         <circle cx="520" cy="290" r="3" fill="#E9BD63" />
-        <path d="M466 270 a62 62 0 0 1 32 -16" fill="none" stroke="#C77B5B" strokeWidth="2" strokeDasharray="2 5" strokeLinecap="round" />
-        <path d="M494 250 l6 4 l-6 5" fill="none" stroke="#C77B5B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M466 270 a62 62 0 0 1 32 -16"
+          fill="none"
+          stroke="#C77B5B"
+          strokeWidth="2"
+          strokeDasharray="2 5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M494 250 l6 4 l-6 5"
+          fill="none"
+          stroke="#C77B5B"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </g>
       <g>
         <rect x="472" y="372" width="96" height="26" rx="13" fill="#FFFFFF" stroke="#E2DDD0" />
@@ -122,6 +160,66 @@ export function UnderstandVisual({ className }: { className?: string }) {
   );
 }
 
+/**
+ * Stage 1, small screens — the same example sheet as real text, so it stays
+ * legible on a phone instead of shrinking an SVG to 6px labels.
+ */
+export function UnderstandSheet({ className }: { className?: string }) {
+  return (
+    <div className={cn("flex flex-col gap-4", className)}>
+      <div className="overflow-hidden rounded-2xl bg-[#FFFDF8] shadow-soft ring-1 ring-line">
+        <div className="flex items-center justify-between gap-3 bg-cream px-4 py-3">
+          <div className="flex flex-col">
+            <p className="font-display text-[0.9375rem] font-extrabold text-forest">Observation sheet</p>
+            <p className="text-xs text-ink-muted">Example · Visit 1 · with consent</p>
+          </div>
+          <span
+            aria-hidden="true"
+            className="inline-flex size-7 items-center justify-center rounded-full ring-2 ring-terracotta text-terracotta-ink"
+          >
+            <svg viewBox="0 0 16 16" className="size-3.5" fill="none">
+              <path
+                d="M3 8.5l3 3 7-7"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </div>
+        <ol className="divide-y divide-dashed divide-line px-4">
+          {sheetRows.map((r) => (
+            <li key={r.n} className="flex gap-3 py-3">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-forest font-display text-[0.6875rem] font-extrabold text-ivory"
+              >
+                {r.n}
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="font-display text-sm font-bold text-forest">{r.title}</span>
+                <span className="text-sm leading-snug text-ink-muted">{r.note}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <ul aria-label="Objects observed in this example" className="flex flex-wrap gap-2">
+        {["Steel tumbler", "Gas knob", "Blister pack"].map((o) => (
+          <li
+            key={o}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-line"
+          >
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-terracotta" />
+            {o}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Stage 2 — the hand-measure diagram with the four grip reference circles. */
 export function MeasureVisual({ className }: { className?: string }) {
   const scale = 1.55; // px per mm in the reference strip (illustrative, not to scale on screen)
@@ -134,9 +232,9 @@ export function MeasureVisual({ className }: { className?: string }) {
         />
       </div>
       <div className="rounded-2xl bg-white/80 px-4 py-3.5 ring-1 ring-line">
-        <p className="mb-2 flex items-baseline justify-between gap-3 text-xs">
-          <span className="font-display font-bold text-forest">Grip reference circles</span>
-          <span className="text-ink-subtle">Printed template · diameter</span>
+        <p className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs">
+          <span className="font-display text-[0.8125rem] font-bold text-forest">Grip reference circles</span>
+          <span className="text-ink-muted">Printed on the template · diameter</span>
         </p>
         <ul className="flex items-end justify-between gap-2">
           {gripThicknesses.map((g) => (
@@ -157,8 +255,8 @@ export function MeasureVisual({ className }: { className?: string }) {
                   strokeDasharray={g.mm === 30 ? undefined : "3 3"}
                 />
               </svg>
-              <span className="text-[0.6875rem] leading-none font-semibold text-forest tabular-nums">{g.mm} mm</span>
-              <span className="text-[0.625rem] leading-none text-ink-subtle">{g.label}</span>
+              <span className="text-xs leading-none font-semibold text-forest tabular-nums">{g.mm} mm</span>
+              <span className="text-[0.6875rem] leading-none text-ink-muted">{g.label}</span>
             </li>
           ))}
         </ul>
@@ -171,20 +269,23 @@ export function MeasureVisual({ className }: { className?: string }) {
 export function FeedbackPrompts({ className }: { className?: string }) {
   const prompts = [
     { k: "Comfort", q: "Does it still feel comfortable after a few minutes?" },
-    { k: "Ease", q: "Can you do the task without bracing with the other hand?" },
+    {
+      k: "Ease",
+      q: "Can you do the task without bracing with the other hand?",
+    },
     { k: "Function", q: "Does it work with your own tumbler, knob or key?" },
     { k: "Next", q: "What would you change in the next version?" },
   ];
   return (
     <div className={cn("flex flex-col gap-2.5", className)}>
-      <p className="eyebrow text-[0.625rem] text-ink-muted">Questions we ask at every fitting</p>
+      <p className="eyebrow text-[0.6875rem] text-ink-muted">Questions we ask at every fitting</p>
       <ul className="flex flex-col gap-2">
         {prompts.map((p, i) => (
           <li
             key={p.k}
             className={cn(
               "rounded-2xl bg-white px-4 py-3 shadow-soft ring-1 ring-line",
-              i % 2 === 1 ? "lg:translate-x-4" : "",
+              i % 2 === 1 ? "xl:ml-4" : "xl:mr-4",
             )}
           >
             <span className="block font-display text-[0.6875rem] font-bold tracking-[0.12em] text-terracotta-ink uppercase">

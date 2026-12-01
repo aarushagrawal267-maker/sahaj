@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 
 type Field = keyof ContactPayload;
 type Values = Record<Field, string> & { website: string };
-type Status = "idle" | "submitting" | "success" | "not_configured" | "error";
+type Status = "idle" | "submitting" | "success" | "not_configured" | "rate_limited" | "error";
 
 const FIELD_ORDER: Field[] = ["name", "email", "organisation", "reason", "message"];
 const FIELD_LABELS: Record<Field, string> = {
@@ -86,7 +86,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
       const { errors: all } = validateContact(next);
       if (!all[field]) setErrors((e) => ({ ...e, [field]: undefined }));
     }
-    if (status === "not_configured" || status === "error") setStatus("idle");
+    if (status === "not_configured" || status === "rate_limited" || status === "error") setStatus("idle");
   };
 
   const onBlur = (field: Field) => {
@@ -141,7 +141,13 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
         showErrors(body.errors);
         return;
       }
-      setStatus(res.status === 503 && body.error === "not_configured" ? "not_configured" : "error");
+      setStatus(
+        res.status === 503 && body.error === "not_configured"
+          ? "not_configured"
+          : res.status === 429
+            ? "rate_limited"
+            : "error",
+      );
     } catch {
       setStatus("error");
     }
@@ -244,7 +250,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
         </div>
       )}
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <TextField
           field="name"
           label="Full name"
@@ -350,7 +356,7 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
                 aria-hidden="true"
                 className={cn(
                   "shrink-0 font-display text-sm tabular-nums",
-                  messageLength > CONTACT_LIMITS.message ? "font-bold text-terracotta-ink" : "text-ink-subtle",
+                  messageLength > CONTACT_LIMITS.message ? "font-bold text-terracotta-ink" : "text-ink-muted",
                 )}
               >
                 {messageLength.toLocaleString("en-IN")} / {CONTACT_LIMITS.message.toLocaleString("en-IN")}
@@ -381,25 +387,29 @@ function ContactFormView({ urlReason }: { urlReason: string }) {
         />
       </div>
 
-      {(status === "not_configured" || status === "error") && (
+      {(status === "not_configured" || status === "rate_limited" || status === "error") && (
         <div
           ref={statusRef}
           tabIndex={-1}
           role="alert"
           className="flex flex-col gap-4 rounded-2xl bg-cream p-5 ring-1 ring-line-strong outline-none focus-visible:ring-2 focus-visible:ring-forest md:p-6"
         >
-          {status === "not_configured" ? <NotConfigured values={values} /> : <GenericError />}
+          {status === "not_configured" ? (
+            <NotConfigured values={values} />
+          ) : (
+            <GenericError rateLimited={status === "rate_limited"} />
+          )}
         </div>
       )}
 
       <div className="flex flex-col-reverse items-stretch gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm text-sm leading-relaxed text-ink-subtle">
+        <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
           We use your details only to reply to this message. We never sell or share them.
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="group/btn inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-forest px-7 font-display font-semibold text-ivory shadow-[0_10px_24px_-12px_rgb(23_61_50/0.6)] transition-[background-color,transform] duration-300 ease-[var(--ease-out-soft)] hover:bg-forest-soft active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
+          className="group/btn inline-flex h-13 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-forest px-7 font-display font-semibold text-ivory shadow-[0_10px_24px_-12px_rgb(23_61_50/0.6)] transition-[background-color,transform] duration-300 ease-[var(--ease-out-soft)] hover:bg-forest-soft active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
         >
           {submitting ? (
             <>
@@ -437,7 +447,7 @@ function NotConfigured({ values }: { values: Values }) {
     <>
       <p className="flex items-start gap-2.5 font-display font-bold text-forest">
         <AlertCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-terracotta-ink" />
-        Our contact form isn’t connected yet, so your message has NOT been sent.
+        Your message has not been sent — our contact form isn’t connected yet.
       </p>
       <p className="pl-7.5 text-[0.9375rem] leading-relaxed text-ink-muted">
         {mailto ? (
@@ -462,16 +472,19 @@ function NotConfigured({ values }: { values: Values }) {
   );
 }
 
-function GenericError() {
+function GenericError({ rateLimited }: { rateLimited?: boolean }) {
   return (
     <>
       <p className="flex items-start gap-2.5 font-display font-bold text-forest">
         <AlertCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-terracotta-ink" />
-        Something went wrong, and your message has not been sent.
+        {rateLimited
+          ? "We’ve received several messages from this connection, so this one has not been sent."
+          : "Something went wrong, and your message has not been sent."}
       </p>
       <p className="pl-7.5 text-[0.9375rem] leading-relaxed text-ink-muted">
-        This is likely a temporary problem on our side or with the connection. Everything you wrote is still here —
-        please try again in a moment.
+        {rateLimited
+          ? "This limit helps protect us from automated spam. Everything you wrote is still here — please try again in about ten minutes."
+          : "This is likely a temporary problem on our side or with the connection. Everything you wrote is still here — please try again in a moment."}
         {site.contactEmail && (
           <>
             {" "}
@@ -531,7 +544,7 @@ function FieldShell({
             *
           </span>
         )}
-        {optional && <span className="text-sm font-medium text-ink-subtle">(optional)</span>}
+        {optional && <span className="text-sm font-medium text-ink-muted">(optional)</span>}
       </label>
       {hint && hintFirst && (
         <p id={hintId} className="-mt-1 text-sm leading-relaxed text-ink-muted">
@@ -540,7 +553,7 @@ function FieldShell({
       )}
       {children(describedBy)}
       {hint && !hintFirst && (
-        <p id={hintId} className="text-sm leading-relaxed text-ink-subtle">
+        <p id={hintId} className="text-sm leading-relaxed text-ink-muted">
           {hint}
         </p>
       )}

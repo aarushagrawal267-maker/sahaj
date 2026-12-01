@@ -1,10 +1,18 @@
 import { Reveal } from "@/components/ui/Reveal";
-import { KitchenScene, MedicationScene, MobilityScene } from "@/components/illustrations/scenes/ProblemIllustrations";
+import { KitchenScene, MobilityScene } from "@/components/illustrations/scenes/ProblemIllustrations";
 
+/** The two scenes the story names: a knob and a tumbler at the stove, and a stiff door bolt. */
 const moments = [
-  { Scene: KitchenScene, caption: "Turning a gas-stove knob", title: "Concept illustration of a kitchen with a gas stove" },
-  { Scene: MedicationScene, caption: "Pressing a tablet from its strip", title: "Concept illustration of a tablet blister strip" },
-  { Scene: MobilityScene, caption: "Sliding a stiff door bolt", title: "Concept illustration of a door with a tower bolt" },
+  {
+    Scene: KitchenScene,
+    caption: "At the stove: a small knob to turn, a smooth steel tumbler to hold.",
+    title: "Illustration: a hand turning a small gas-stove knob, with a steel tumbler beside the stove",
+  },
+  {
+    Scene: MobilityScene,
+    caption: "At the door: a stiff tower bolt that needs a firm pinch to slide.",
+    title: "Illustration: a hand pinching the small knob of a tower bolt on a door",
+  },
 ];
 
 /** The founding narrative, set as a long-form editorial column. */
@@ -74,17 +82,26 @@ export function Story() {
           </div>
         </div>
 
-        {/* The three everyday moments named in the story */}
-        <ul className="mt-16 grid gap-4 sm:grid-cols-3 md:mt-24 md:gap-5">
+        {/* The everyday moments named in the story, set as captioned figures */}
+        <ul className="mt-16 grid gap-10 md:mt-24 md:grid-cols-2 md:gap-6 lg:grid-cols-12">
           {moments.map(({ Scene, caption, title }, i) => (
-            <Reveal as="li" key={caption} delay={i * 0.06}>
-              <figure className="overflow-hidden rounded-[var(--radius-card)] bg-cream/70 ring-1 ring-line">
-                <div className="px-6 pt-6">
-                  <Scene className="h-auto w-full" title={title} />
+            <Reveal
+              as="li"
+              key={caption}
+              delay={i * 0.08}
+              className={i === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-24"}
+            >
+              <figure className="flex flex-col gap-4">
+                <div className="overflow-hidden rounded-[var(--radius-card)] bg-cream/70 px-6 pt-6 ring-1 ring-line md:px-10 md:pt-10">
+                  <Scene className="mx-auto h-auto w-full max-w-xl" title={title} />
                 </div>
-                <figcaption className="flex items-center justify-between gap-3 border-t border-line/80 px-6 py-4">
-                  <span className="font-display text-[0.9375rem] font-semibold text-forest">{caption}</span>
-                  <span className="text-xs text-ink-subtle">Illustration</span>
+                <figcaption className="grid grid-cols-[auto_1fr] gap-x-4 border-t border-line-strong pt-4">
+                  <span className="font-display text-sm font-bold text-terracotta-ink tabular-nums">
+                    Fig. {i + 1}
+                  </span>
+                  <span className="max-w-[44ch] text-[0.9375rem] leading-relaxed text-ink-muted">
+                    {caption} <span className="text-ink-subtle">Illustration.</span>
+                  </span>
                 </figcaption>
               </figure>
             </Reveal>

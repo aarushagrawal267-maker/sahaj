@@ -47,7 +47,7 @@ export function SetupNotice() {
             fallback {publicEmail ? "(currently set)." : "(currently not set)."}
           </p>
         </div>
-        <dl className="flex flex-col gap-3 font-mono text-[0.8125rem]">
+        <dl className="flex min-w-0 flex-col gap-3 font-mono text-[0.8125rem] [overflow-wrap:anywhere]">
           <div className="rounded-xl bg-white p-3 ring-1 ring-steel-200">
             <dt className="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-ink-muted">
               Option A — any JSON webhook

@@ -3,10 +3,12 @@ import type { Source, SourceKind } from "@/lib/sources";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 
+// Matches the key in the hero ("How to read this page"): published studies
+// are sage, other existing work (open-source, programmes, market) is neutral.
 const tagKind: Record<SourceKind, "research" | "neutral"> = {
   "Existing research": "research",
-  "Existing open-source work": "research",
-  "Existing work in India": "research",
+  "Existing open-source work": "neutral",
+  "Existing work in India": "neutral",
   "Existing market": "neutral",
 };
 
@@ -39,51 +41,64 @@ export function ResearchCard({
         className,
       )}
     >
-      <div className="flex flex-col gap-6 p-6 sm:p-8 md:p-10">
+      <div className="flex flex-col gap-6 p-5 sm:p-8 md:p-10">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <span className="font-display text-sm font-bold tracking-[0.04em] text-forest tabular-nums">
             <span aria-hidden="true" className="text-terracotta-ink">
               [
             </span>
+            <span className="sr-only">Reference </span>
             {ref}
             <span aria-hidden="true" className="text-terracotta-ink">
               ]
             </span>
           </span>
           <Tag kind={tagKind[source.kind]}>{source.kind}</Tag>
-          <span className="ml-auto text-sm font-medium text-ink-subtle tabular-nums">{source.year}</span>
+          <span className="ml-auto text-sm font-medium text-ink-muted tabular-nums">{source.year}</span>
         </div>
 
         <div className="flex flex-col gap-3">
-          <Heading id={titleId} className="font-display text-[1.375rem] leading-[1.2] font-bold tracking-[-0.015em] text-forest md:text-2xl">
+          <Heading
+            id={titleId}
+            className="font-display text-[1.3125rem] leading-[1.2] font-bold tracking-[-0.015em] text-forest sm:text-[1.375rem] md:text-2xl"
+          >
             {source.title}
           </Heading>
-          <p className="text-[0.9375rem] leading-relaxed text-ink-subtle">{source.publisher}</p>
+          <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{source.publisher}</p>
         </div>
 
         <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink">{source.summary}</p>
 
-        <div className="rounded-2xl bg-sage/45 p-5 md:p-6">
-          <p className="eyebrow text-forest">Why it matters</p>
-          <p className="mt-2.5 max-w-[62ch] leading-relaxed text-ink">{source.relevance}</p>
-        </div>
-
-        {source.keyPoints && source.keyPoints.length > 0 && (
-          <div>
-            <p className="eyebrow text-ink-muted">Key points from the source</p>
-            <ul className="mt-4 flex flex-col divide-y divide-line border-y border-line">
-              {source.keyPoints.map((point) => (
-                <li key={point} className="flex gap-4 py-3.5 text-[0.9375rem] leading-relaxed text-ink-muted">
-                  <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-terracotta" />
-                  <span className="max-w-[62ch]">{point}</span>
-                </li>
-              ))}
-            </ul>
+        <dl className="flex flex-col border-t border-line">
+          <div className="grid gap-2 py-5 md:grid-cols-[9.5rem_1fr] md:gap-6">
+            <dt className="eyebrow pt-1 text-forest">Why it matters</dt>
+            <dd className="max-w-[60ch] border-l-2 border-sage-deep pl-4 leading-relaxed text-ink md:border-l-0 md:pl-0">
+              {source.relevance}
+            </dd>
           </div>
-        )}
+
+          {source.keyPoints && source.keyPoints.length > 0 && (
+            <div className="grid gap-2 border-t border-line pt-5 md:grid-cols-[9.5rem_1fr] md:gap-6">
+              <dt className="eyebrow pt-1 text-ink-muted">Key points from the source</dt>
+              <dd>
+                <ul className="flex flex-col divide-y divide-line">
+                  {source.keyPoints.map((point) => (
+                    <li
+                      key={point}
+                      className="flex gap-3.5 py-3 text-[0.9375rem] leading-relaxed text-ink-muted first:pt-0 last:pb-0"
+                    >
+                      <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-terracotta" />
+                      <span className="max-w-[60ch]">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
       </div>
 
-      <div className="mt-auto border-t border-line px-6 sm:px-8 md:px-10">
+      <div className="mt-auto border-t border-line px-5 sm:px-8 md:px-10">
         <a
           href={source.url}
           target="_blank"

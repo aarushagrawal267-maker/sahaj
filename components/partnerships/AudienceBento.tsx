@@ -83,7 +83,7 @@ export function AudienceBento() {
               data-tone={dark ? "dark" : undefined}
               className={cn(
                 "relative flex w-full flex-col gap-6 p-6 md:p-8",
-                hero && "min-h-[22rem] md:min-h-[24rem] md:flex-row md:items-end md:justify-between md:gap-10",
+                hero && "min-h-[22rem] md:min-h-[17rem] md:flex-row md:items-end md:justify-between md:gap-10 lg:min-h-[24rem]",
               )}
             >
               {dark && <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-70" />}
@@ -97,10 +97,10 @@ export function AudienceBento() {
               >
                 <a.Motif className={cn("h-full", hero ? "w-full md:ml-auto" : "w-auto")} />
               </div>
-              <div className={cn("relative flex flex-col gap-3", hero ? "mt-auto md:max-w-sm" : "mt-auto")}>
+              <div className={cn("relative flex flex-col gap-3", hero && "mt-auto md:max-w-sm", i === 1 && "lg:mt-auto")}>
                 <span
                   aria-hidden="true"
-                  className={cn("font-display text-sm font-semibold tabular-nums", dark ? "text-ivory/50" : "text-ink-subtle")}
+                  className={cn("font-display text-sm font-semibold tabular-nums", dark ? "text-ivory/60" : "text-ink-muted")}
                 >
                   0{i + 1}
                 </span>

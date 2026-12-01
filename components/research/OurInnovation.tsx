@@ -128,8 +128,9 @@ export function OurInnovation() {
                     </li>
                   ))}
                 </ul>
-                <p className="border-t border-line px-6 py-3 text-xs text-ink-subtle sm:px-8">
-                  Concept illustrations of designs in development. Not tested products.
+                <p className="border-t border-line px-6 py-3.5 text-[0.8125rem] leading-snug text-ink-muted sm:px-8">
+                  Concept illustrations of designs in development, not tested products. Any gas-stove adaptation would
+                  need review by a qualified appliance-safety professional before use.
                 </p>
               </div>
             }
@@ -175,16 +176,22 @@ export function OurInnovation() {
             className="lg:col-span-3"
             delay={0.08}
             visual={
-              <ol className="mt-auto grid grid-cols-3 border-t border-line">
+              <ol className="mt-auto grid border-t border-line sm:grid-cols-3">
                 {[
                   { k: "Measure", v: "the hand and the object" },
                   { k: "Print", v: "on a common desktop machine, nearby" },
                   { k: "Fit", v: "and adjust in person" },
                 ].map((step, i) => (
-                  <li key={step.k} className={cn("flex flex-col gap-1 px-4 py-5 sm:px-6", i > 0 && "border-l border-line")}>
+                  <li
+                    key={step.k}
+                    className={cn(
+                      "grid grid-cols-[2rem_5rem_1fr] items-baseline gap-x-2 px-6 py-4 sm:flex sm:flex-col sm:gap-1 sm:py-5",
+                      i > 0 && "border-t border-line sm:border-t-0 sm:border-l",
+                    )}
+                  >
                     <span className="font-display text-xs font-bold text-terracotta-ink tabular-nums">0{i + 1}</span>
                     <span className="font-display text-lg font-bold text-forest">{step.k}</span>
-                    <span className="text-[0.8125rem] leading-snug text-ink-muted">{step.v}</span>
+                    <span className="text-[0.875rem] leading-snug text-ink-muted sm:text-[0.8125rem]">{step.v}</span>
                   </li>
                 ))}
               </ol>
@@ -267,36 +274,59 @@ export function OurInnovation() {
         </ol>
 
         {/* Comparison */}
-        <Reveal className="mt-20 md:mt-28">
-          <div className="overflow-hidden rounded-[var(--radius-panel)] ring-1 ring-line">
-            <div className="grid md:grid-cols-2">
-              <div className="flex flex-col gap-3 bg-cream/60 px-6 py-8 sm:px-10">
-                <Tag kind="research">What already exists</Tag>
-                <h3 className="font-display text-display-md font-bold text-forest">Valuable, and worth building on.</h3>
-              </div>
-              <div data-tone="dark" className="flex flex-col gap-3 bg-forest px-6 py-8 sm:px-10">
-                <span className="inline-flex w-fit items-center rounded-full bg-ivory/10 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ivory uppercase ring-1 ring-ivory/20 ring-inset">
-                  Where we are focusing
-                </span>
-                <h3 className="font-display text-display-md font-bold text-ivory">What we hope to add.</h3>
-              </div>
+        <div className="mt-20 md:mt-28">
+          <Reveal className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div className="flex flex-col gap-4">
+              <p className="eyebrow inline-flex items-center gap-2.5 text-terracotta-ink">
+                <span aria-hidden="true" className="h-px w-6 bg-terracotta/70" />
+                A conceptual comparison
+              </p>
+              <h3 id="comparison-title" className="font-display text-display-md font-bold text-forest">
+                What exists, and what we hope to add.
+              </h3>
             </div>
-            <dl>
-              {comparison.map((row) => (
-                <div key={row.exists} className="grid border-t border-line md:grid-cols-2 md:border-t-0">
-                  <dt className="bg-[#fffdf8] px-6 py-6 leading-relaxed text-ink-muted sm:px-10 md:border-t md:border-line">
-                    <span className="eyebrow mb-2 block text-ink-subtle md:hidden">Exists</span>
-                    {row.exists}
-                  </dt>
-                  <dd className="bg-forest px-6 py-6 leading-relaxed text-ivory/85 sm:px-10 md:border-t md:border-ivory/10">
-                    <span className="eyebrow mb-2 block text-marigold md:hidden">Our focus</span>
-                    {row.focus}
-                  </dd>
+            <p className="max-w-[44ch] text-[0.9375rem] leading-relaxed text-ink-muted">
+              A comparison of approaches, not a test of products. Many existing projects also personalise their
+              designs; our aim is to add a particular focus, not to replace them.
+            </p>
+          </Reveal>
+          <Reveal>
+            <div className="overflow-hidden rounded-[var(--radius-card)] ring-1 ring-line md:rounded-[var(--radius-panel)]">
+              <div aria-hidden="true" className="hidden md:grid md:grid-cols-2">
+                <div className="flex flex-col gap-3 bg-cream/60 px-10 py-7">
+                  <Tag kind="research">What already exists</Tag>
+                  <p className="font-display text-xl font-bold text-forest">Valuable, and worth building on.</p>
                 </div>
-              ))}
-            </dl>
-          </div>
-        </Reveal>
+                <div data-tone="dark" className="flex flex-col gap-3 bg-forest px-10 py-7">
+                  <span className="inline-flex w-fit items-center rounded-full bg-ivory/10 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-ivory uppercase ring-1 ring-ivory/20 ring-inset">
+                    Where we are focusing
+                  </span>
+                  <p className="font-display text-xl font-bold text-ivory">What we hope to add.</p>
+                </div>
+              </div>
+              <dl>
+                {comparison.map((row, i) => (
+                  <div
+                    key={row.exists}
+                    className={cn("grid md:grid-cols-2", i > 0 && "border-t-8 border-ivory md:border-t-0")}
+                  >
+                    <dt className="bg-[#fffdf8] px-5 py-5 leading-relaxed text-ink-muted sm:px-8 md:border-t md:border-line md:px-10 md:py-6">
+                      <span className="eyebrow mb-2 block text-ink-muted md:sr-only">What exists</span>
+                      {row.exists}
+                    </dt>
+                    <dd
+                      data-tone="dark"
+                      className="bg-forest px-5 py-5 leading-relaxed text-ivory/85 sm:px-8 md:border-t md:border-ivory/10 md:px-10 md:py-6"
+                    >
+                      <span className="eyebrow mb-2 block text-marigold md:sr-only">Our focus</span>
+                      {row.focus}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

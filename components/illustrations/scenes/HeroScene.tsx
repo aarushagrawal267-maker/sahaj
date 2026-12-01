@@ -10,7 +10,7 @@ import { useId, type ReactNode } from "react";
 type Props = { className?: string; title?: string };
 
 const SKIN = { hi: "#D7A27A", light: "#C8916A", base: "#B07A55", dark: "#8E5C3D", deep: "#744628" };
-const HAIR = { hi: "#EEEDE8", light: "#D3D3CD", base: "#AEB1AC", dark: "#7F847F" };
+const HAIR = { hi: "#F1F0EB", light: "#CFD1CC", base: "#9EA39E", dark: "#666C67" };
 const TC = { light: "#D98E6E", base: "#C77B5B", dark: "#A65F42", deep: "#8A4C33" };
 const MG = { light: "#F4D892", base: "#E9BD63", mid: "#DDAE52", dark: "#C3953A", deep: "#A97E2C" };
 const FOREST = { soft: "#2C5A47", base: "#24513F", deep: "#173D32" };
@@ -30,6 +30,7 @@ function Svg({ uid, title, className, children }: { uid: string; title?: string;
   return (
     <svg
       viewBox="0 0 400 500"
+      preserveAspectRatio="xMidYMax slice"
       xmlns="http://www.w3.org/2000/svg"
       className={className ?? "block h-auto w-full"}
       role={title ? "img" : undefined}
@@ -120,14 +121,16 @@ export function HeroScene({ className, title }: Props) {
           <stop offset="0.55" stopColor={SKIN.base} />
           <stop offset="1" stopColor={SKIN.dark} />
         </linearGradient>
-        <linearGradient id={id("hair")} x1="0.2" x2="0.8" y1="0" y2="1">
-          <stop offset="0" stopColor={HAIR.light} />
-          <stop offset="0.35" stopColor={HAIR.hi} />
-          <stop offset="0.7" stopColor={HAIR.base} />
+        {/* Silver hair: lit from the window (front/top), deepening towards the nape */}
+        <linearGradient id={id("hair")} x1="0.85" x2="0.15" y1="0.05" y2="0.95">
+          <stop offset="0" stopColor={HAIR.hi} />
+          <stop offset="0.3" stopColor={HAIR.light} />
+          <stop offset="0.72" stopColor={HAIR.base} />
           <stop offset="1" stopColor={HAIR.dark} />
         </linearGradient>
-        <radialGradient id={id("bun")} cx="0.45" cy="0.3" r="0.8">
+        <radialGradient id={id("bun")} cx="0.6" cy="0.3" r="0.85">
           <stop offset="0" stopColor={HAIR.light} />
+          <stop offset="0.6" stopColor={HAIR.base} />
           <stop offset="1" stopColor={HAIR.dark} />
         </radialGradient>
         <linearGradient id={id("blouse")} x1="0" x2="1" y1="0" y2="1">
@@ -255,7 +258,7 @@ export function HeroScene({ className, title }: Props) {
 
       {/* ── Figure ── */}
       {/* neck */}
-      <path d="M174 226C175 248 172 266 164 282H226C216 266 212 250 216 236Z" fill={url("neck")} />
+      <path d="M178 228C179 248 176 266 168 282H224C214 267 211 251 214 238Z" fill={url("neck")} />
 
       {/* torso: blouse */}
       <path d="M170 270C150 276 116 282 96 296C74 312 66 344 62 388L54 500H366L352 386C346 334 330 300 304 288C280 278 244 272 222 270Z" fill={url("blouse")} />
@@ -297,10 +300,24 @@ export function HeroScene({ className, title }: Props) {
       {/* low bun at the nape, partly hidden behind the head */}
       <ellipse cx="161" cy="228" rx="15.5" ry="13" fill={url("bun")} />
       <g fill="none" strokeLinecap="round" strokeWidth="0.9">
-        <path d="M146 222C152 216 164 215 172 220" stroke={HAIR.hi} opacity="0.85" />
-        <path d="M146 230C153 225 165 225 172 229" stroke={HAIR.hi} opacity="0.6" />
-        <path d="M148 216C154 212 162 212 168 214" stroke={HAIR.dark} opacity="0.5" />
-        <path d="M150 236C156 233 164 233 170 236" stroke={HAIR.dark} opacity="0.45" />
+        <path d="M147 221C153 215 165 214 173 219" stroke={HAIR.hi} opacity="0.75" />
+        <path d="M146 229C153 224 165 224 173 228" stroke={HAIR.hi} opacity="0.5" />
+        <path d="M148 216C154 212 162 211 168 213" stroke={HAIR.dark} opacity="0.6" />
+        <path d="M148 225C155 220 163 220 170 223" stroke={HAIR.dark} opacity="0.45" />
+        <path d="M150 236C156 233 164 233 170 236" stroke={HAIR.dark} opacity="0.55" />
+      </g>
+      {/* a small string of jasmine (gajra) curled around the bun */}
+      <g>
+        <path d="M151 213C143 219 142 233 150 241" fill="none" stroke="#7E9A7E" strokeWidth="1" opacity="0.7" />
+        {[
+          [151, 212.5], [146.5, 216.5], [144, 222], [143.5, 228], [145, 234], [149, 239.5],
+        ].map(([x, y], k) => (
+          <g key={k}>
+            <circle cx={x} cy={y} r="2.7" fill="#FFFDF6" stroke="#D9D3C2" strokeWidth="0.6" />
+            <circle cx={x + 0.4} cy={y - 0.4} r="0.8" fill="#F3E3B5" />
+          </g>
+        ))}
+        <ellipse cx="141" cy="225" rx="1.6" ry="3.2" transform="rotate(-20 141 225)" fill="#8FAE8F" />
       </g>
       {/* face */}
       <path d="M168 176C170 156 188 146 206 148C224 150 234 166 234 184C235 190 236 196 240 204C242 208 240 211 236 212C236 216 237 220 235 223C236 227 235 232 231 236C228 244 220 250 208 251C196 252 184 246 177 236C171 228 167 214 168 196Z" fill={url("face")} />
@@ -334,7 +351,12 @@ export function HeroScene({ className, title }: Props) {
         <path d="M226 158C210 155 193 161 183 174C177 182 173 192 172 202" stroke="#6E736E" opacity="0.35" />
         <path d="M200 139C184 141 171 150 164 164C160 172 159 182 159 192" stroke="#6E736E" opacity="0.3" />
         <path d="M218 153C202 151 186 158 176 171" stroke={HAIR.hi} opacity="0.7" />
+        <path d="M228 160C212 156 194 160 182 172C175 180 170 192 168 206" stroke={HAIR.dark} strokeWidth="0.7" opacity="0.4" />
+        <path d="M210 143C193 144 178 153 169 168C164 177 162 188 162 198" stroke={HAIR.dark} strokeWidth="0.7" opacity="0.35" />
+        <path d="M203 140C188 142 175 150 167 162" stroke="#FFFFFF" strokeWidth="1.2" opacity="0.55" />
       </g>
+      {/* soft shadow where the hair meets the nape */}
+      <path d="M163 214C165 224 168 231 171 236" stroke={HAIR.dark} strokeWidth="3" fill="none" opacity="0.25" filter={url("blur")} />
       <path d="M231 164C220 162 206 163 196 168" stroke={HAIR.dark} strokeWidth="0.8" fill="none" opacity="0.45" />
       {/* ear + earring */}
       <ellipse cx="172" cy="208" rx="6.5" ry="10" fill={SKIN.base} />

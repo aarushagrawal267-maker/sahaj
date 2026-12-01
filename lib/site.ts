@@ -11,7 +11,7 @@ export const site = {
   tagline: "Everyday independence, thoughtfully redesigned.",
   supportingTagline: "Small innovations. Greater independence.",
   description:
-    "Sahaj Kit creates affordable, personalised, 3D-printed assistive tools that help elderly people and individuals with limited hand strength use everyday Indian household objects more independently.",
+    "Sahaj Kit is designing affordable, personalised, 3D-printed assistive tools — currently at concept and prototype stage — to help elderly people and people with limited hand strength use everyday Indian household objects more independently.",
   meaning: "Sahaj (सहज) means “easy” or “effortless” in Hindi.",
   mission:
     "To make everyday life easier, safer and more independent for people who struggle with ordinary household activities because of arthritis, stroke-related limitations, reduced grip strength or age-related changes.",

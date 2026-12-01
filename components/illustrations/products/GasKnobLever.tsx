@@ -79,19 +79,27 @@ export function GasKnobLever({ className, title }: IllustrationProps) {
   const url = (n: string) => `url(#${id(n)})`;
 
   // Geometry (oblique projection: depth runs toward the viewer, down-right)
-  const B = { x: 166, y: 252 }; // knob base on the fascia
+  const B = { x: 160, y: 246 }; // knob base on the fascia
   const D = { x: 0.6, y: 0.8 }; // depth direction (unit)
   const at = (t: number) => ({ x: B.x + D.x * t, y: B.y + D.y * t });
-  const S0 = at(17); // sleeve back
-  const F = at(40); // sleeve face centre
-  const R = 50; // sleeve radius
-  const pa = (-16 * Math.PI) / 180; // paddle angle
-  const L = 92; // paddle length (short — no snag)
+  // The stove's own black knob runs from the fascia (t=0) to K1 (t=50).
+  // The printed sleeve is a collar around its middle (t=12 → 30); the knob's
+  // ridged front stands proud of the collar, so the fit reads at any size.
+  const RK = 33; // knob radius
+  const K1 = at(50); // knob front face
+  const S0 = at(12); // sleeve back
+  const F = at(30); // sleeve front face centre
+  const R = 49; // sleeve outer radius
+  const HOLE = 36.5; // sleeve opening (knob + clearance)
+  const pa = (-14 * Math.PI) / 180; // paddle angle
+  const L = 98; // paddle length from the knob axis (short — less to snag)
   const Tip = { x: F.x + L * Math.cos(pa), y: F.y + L * Math.sin(pa) };
-  const paddle = hull(F.x, F.y, 30, Tip.x, Tip.y, 22);
+  const paddle = hull(F.x, F.y, 30, Tip.x, Tip.y, 20);
   const depthAng = Math.atan2(D.y, D.x);
-  const layers = Array.from({ length: 7 }, (_, i) => at(17 + ((i + 1) * 23) / 8));
-  const extrude = Array.from({ length: 9 }, (_, i) => 20 - i * 2.5); // paddle depth copies (back → front)
+  const layers = Array.from({ length: 5 }, (_, i) => at(12 + ((i + 1) * 18) / 6));
+  const extrude = Array.from({ length: 8 }, (_, i) => 18 - i * 2.4); // paddle depth copies (back → front)
+  // Knurled ribs on the visible (upper-left) side of the knob.
+  const ribs = Array.from({ length: 11 }, (_, i) => depthAng + Math.PI + ((i - 5) * 0.24));
 
   // Flame tongues around the burner
   const flames = Array.from({ length: 14 }, (_, i) => {
@@ -155,11 +163,16 @@ export function GasKnobLever({ className, title }: IllustrationProps) {
           <stop offset="0.5" stopColor="#D3D8D6" />
           <stop offset="1" stopColor="#8E9793" />
         </radialGradient>
-        <linearGradient id={id("knob")} gradientUnits="userSpaceOnUse" x1={B.x - 40} y1={B.y + 30} x2={B.x + 40} y2={B.y - 30}>
+        <linearGradient id={id("knob")} gradientUnits="userSpaceOnUse" x1={F.x - 34} y1={F.y + 26} x2={F.x + 34} y2={F.y - 26}>
           <stop offset="0" stopColor="#3A403D" />
           <stop offset="0.5" stopColor="#1E2321" />
           <stop offset="1" stopColor="#2E3431" />
         </linearGradient>
+        <radialGradient id={id("knobFace")} cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#4A514E" />
+          <stop offset="0.55" stopColor="#2A302D" />
+          <stop offset="1" stopColor="#151917" />
+        </radialGradient>
         <linearGradient id={id("side")} gradientUnits="userSpaceOnUse" x1={F.x - 44} y1={F.y + 30} x2={F.x + 44} y2={F.y - 30}>
           <stop offset="0" stopColor={TC.mid} />
           <stop offset="0.5" stopColor={TC.deep} />
@@ -230,24 +243,17 @@ export function GasKnobLever({ className, title }: IllustrationProps) {
 
       {/* ---------- knob + lever ---------- */}
       {/* cast shadows on the fascia */}
-      <g filter={url("blur")} fill="#1d2420" opacity="0.32">
-        <circle cx={F.x + 14} cy={F.y + 12} r={R - 4} />
-        <path d={paddle} transform="translate(16 18)" />
+      <g filter={url("blur")} fill="#1d2420" opacity="0.3">
+        <circle cx={F.x + 16} cy={F.y + 14} r={R - 4} />
+        <path d={paddle} transform="translate(18 20)" />
       </g>
 
-      {/* chrome bezel + black knob skirt */}
-      <circle cx={B.x} cy={B.y} r="57" fill={url("bezel")} />
-      <circle cx={B.x} cy={B.y} r="57" fill="none" stroke="#7E8783" strokeWidth="0.8" />
-      <circle cx={B.x + 1} cy={B.y + 1} r="49" fill="#202523" />
-      <line x1={B.x} y1={B.y} x2={at(22).x} y2={at(22).y} stroke={url("knob")} strokeWidth="92" strokeLinecap="round" />
-      {[-62, -48, -34, -20].map((deg) => {
-        const a = ((deg - 90 + 53) * Math.PI) / 180;
-        const x = B.x + 44 * Math.cos(a - Math.PI / 2);
-        const y = B.y + 44 * Math.sin(a - Math.PI / 2);
-        return <line key={deg} x1={r2(x)} y1={r2(y)} x2={r2(x + D.x * 9)} y2={r2(y + D.y * 9)} stroke="#5B625F" strokeWidth="1.4" strokeLinecap="round" opacity="0.8" />;
-      })}
+      {/* chrome bezel around the stove's knob */}
+      <circle cx={B.x} cy={B.y} r="56" fill={url("bezel")} />
+      <circle cx={B.x} cy={B.y} r="56" fill="none" stroke="#7E8783" strokeWidth="0.8" />
+      <circle cx={B.x + 1} cy={B.y + 1} r="48" fill="#202523" />
 
-      {/* sleeve body */}
+      {/* sleeve collar (side wall) */}
       <line x1={S0.x} y1={S0.y} x2={F.x} y2={F.y} stroke={url("side")} strokeWidth={R * 2} strokeLinecap="round" />
       <g fill="none" stroke="#4A2414" strokeWidth="0.8" opacity="0.16">
         {layers.map((c, i) => (
@@ -260,37 +266,51 @@ export function GasKnobLever({ className, title }: IllustrationProps) {
         <use key={t} href={`#${id("paddle")}`} fill={TC.dark} transform={`translate(${r2(-D.x * t)} ${r2(-D.y * t)})`} />
       ))}
       <g fill="none" stroke="#4A2414" strokeWidth="0.8" opacity="0.14">
-        {[5, 10, 15].map((t) => (
-          <path key={t} d={paddle} transform={`translate(${r2(-D.x * t)} ${r2(-D.y * t)})`} clipPath={undefined} />
+        {[6, 12].map((t) => (
+          <path key={t} d={paddle} transform={`translate(${r2(-D.x * t)} ${r2(-D.y * t)})`} />
         ))}
       </g>
 
-      {/* face: rim highlight then gradient body */}
+      {/* sleeve face: rim highlight, then gradient body */}
       <use href={`#${id("faceShape")}`} fill={TC.rim} transform="translate(-1.6 -1.6)" />
       <use href={`#${id("faceShape")}`} fill={url("face")} />
-      {/* soft specular */}
-      <ellipse cx={F.x - 22} cy={F.y - 24} rx="22" ry="12" fill="#fff" opacity="0.22" filter={url("soft")} transform={`rotate(-30 ${F.x - 22} ${F.y - 24})`} />
+      {/* smooth, softly domed paddle — a broad highlight instead of ridges */}
+      <path
+        d={hull(F.x + 58 * Math.cos(pa), F.y + 58 * Math.sin(pa), 11, Tip.x - 6, Tip.y + 1.5, 9)}
+        fill="#fff"
+        opacity="0.16"
+        filter={url("soft")}
+      />
+      <ellipse cx={F.x - 26} cy={F.y - 26} rx="16" ry="8" fill="#fff" opacity="0.2" filter={url("soft")} transform={`rotate(-40 ${F.x - 26} ${F.y - 26})`} />
 
-      {/* grip grooves near the paddle tip */}
-      {[0, 11, 22].map((o) => {
-        const cx = F.x + (L - 26 + o) * Math.cos(pa);
-        const cy = F.y + (L - 26 + o) * Math.sin(pa);
-        const nx = -Math.sin(pa);
-        const ny = Math.cos(pa);
-        const h = 13 - o * 0.12;
-        return (
-          <g key={o}>
-            <line x1={r2(cx - nx * h)} y1={r2(cy - ny * h)} x2={r2(cx + nx * h)} y2={r2(cy + ny * h)} stroke={TC.dark} strokeWidth="2" strokeLinecap="round" opacity="0.55" />
-            <line x1={r2(cx - nx * h + 1.4)} y1={r2(cy - ny * h + 0.4)} x2={r2(cx + nx * h + 1.4)} y2={r2(cy + ny * h + 0.4)} stroke={TC.rim} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-          </g>
-        );
-      })}
+      {/* opening in the sleeve, shadowed */}
+      <circle cx={F.x} cy={F.y} r={HOLE + 1.4} fill={TC.deep} opacity="0.55" />
+      <circle cx={F.x} cy={F.y} r={HOLE} fill="#141816" />
 
-      {/* push indicator: a shallow dimple with a centre dot */}
-      <circle cx={F.x} cy={F.y} r="19" fill={url("dimple")} />
-      <circle cx={F.x} cy={F.y} r="19" fill="none" stroke={TC.rim} strokeWidth="1.2" strokeDasharray="0 0" opacity="0.5" transform={`rotate(0 ${F.x} ${F.y})`} />
-      <circle cx={F.x} cy={F.y} r="11.5" fill="none" stroke={TC.dark} strokeWidth="1" opacity="0.35" />
-      <circle cx={F.x} cy={F.y} r="3.4" fill={INK_TC} />
+      {/* the stove's own knob, standing proud of the sleeve */}
+      <line x1={F.x} y1={F.y} x2={K1.x} y2={K1.y} stroke={url("knob")} strokeWidth={RK * 2} strokeLinecap="round" />
+      <g stroke="#6B7370" strokeWidth="1.6" strokeLinecap="round" opacity="0.75">
+        {ribs.map((a, i) => (
+          <line
+            key={i}
+            x1={r2(F.x + (RK - 0.8) * Math.cos(a) + D.x * 3)}
+            y1={r2(F.y + (RK - 0.8) * Math.sin(a) + D.y * 3)}
+            x2={r2(K1.x + (RK - 0.8) * Math.cos(a))}
+            y2={r2(K1.y + (RK - 0.8) * Math.sin(a))}
+          />
+        ))}
+      </g>
+      {/* knob front face with its pointer */}
+      <circle cx={K1.x} cy={K1.y} r={RK} fill={url("knobFace")} />
+      <circle cx={K1.x} cy={K1.y} r={RK - 0.8} fill="none" stroke="#5E6663" strokeWidth="1.2" opacity="0.8" />
+      <circle cx={K1.x} cy={K1.y} r={RK - 9} fill="none" stroke="#000" strokeWidth="1" opacity="0.35" />
+      <path
+        d={`M${r2(K1.x - 4)} ${r2(K1.y - 4)} L${r2(K1.x - 21)} ${r2(K1.y - 21)}`}
+        stroke="#E7EAE8"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+      />
+      <ellipse cx={K1.x - 12} cy={K1.y - 14} rx="12" ry="6" fill="#fff" opacity="0.1" transform={`rotate(-35 ${K1.x - 12} ${K1.y - 14})`} />
     </Svg>
   );
 }
@@ -462,13 +482,17 @@ export function GasKnobBeforeAfter({ className, title }: IllustrationProps) {
         <Pill x={360} y={24} w={86} text="Concept" filled />
         <g transform="translate(244 0)">
           <StoveSide uid={uid} />
-          {/* same knob, now inside the lever sleeve */}
+          {/* same knob, now inside the lever sleeve (shown cut away) */}
           <rect x="100" y={KY - 26} width="6" height="52" rx="2" fill="#C5CBC8" />
-          <rect x="105" y={KY - 22} width="10" height="44" rx="3" fill={url("knobV")} />
           {/* sleeve + short paddle pointing down (clear of the flame) */}
-          <path d={`M112 ${KY - 30}h22q8 0 8 8v62q0 6 -4 10l-0 0v20q0 9 -9 9h-4q-9 0 -9-9v-22q-4 -2 -4 -8v-62q0-8 0-8Z`} fill={url("tcV")} />
+          <path d={`M112 ${KY - 30}h22q8 0 8 8v62q0 6 -4 10v20q0 9 -9 9h-4q-9 0 -9-9v-22q-4 -2 -4 -8v-62Z`} fill={url("tcV")} />
           <path d={`M112 ${KY - 30}h22q8 0 8 8v62q0 6 -4 10v20q0 9 -9 9h-4q-9 0 -9-9v-22q-4 -2 -4 -8v-62Z`} fill={url("layers")} />
           <path d={`M114 ${KY - 27}h19q6 0 6 6`} stroke={TC.rim} strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.8" />
+          {/* cut-away: the cavity, and the stove's own knob sitting in it */}
+          <rect x="111" y={KY - 23.5} width="25" height="47" rx="3" fill={TC.deep} />
+          <rect x="105" y={KY - 22} width="27" height="44" rx="5" fill={url("knobV")} />
+          <rect x="108" y={KY - 19} width="21" height="3" rx="1.5" fill="#fff" opacity="0.18" />
+          <path d={`M117 ${KY - 15}v30M122 ${KY - 15}v30M127 ${KY - 15}v30`} stroke="#5B625F" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
 
           {/* open palm pressing the lever face (seen from the thumb side) */}
           <g mask={url("fadeR")}>

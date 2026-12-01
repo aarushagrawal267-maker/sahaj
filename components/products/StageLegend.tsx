@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
  */
 export function StageLegend() {
   return (
-    <section aria-labelledby="stages-title" className="relative pb-20 md:pb-28">
+    <section aria-labelledby="stages-title" className="relative pb-16 md:pb-20">
       <div className="container-page">
         <div className="grid gap-8 border-t border-line-strong/70 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-16">
           <Reveal className="flex flex-col gap-4 lg:col-span-4">
